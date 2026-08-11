@@ -1,0 +1,221 @@
+{
+  "accepted_slice_id": null,
+  "action_capabilities": [],
+  "authoritative_bills": [],
+  "authorization_effect": "none",
+  "capability_profiles": [],
+  "diagnostics": {
+    "billing_overlap_pairs": [],
+    "counter_ambiguities": 0,
+    "counter_resets_detected": 0,
+    "duplicate_bills_ignored": 0,
+    "duplicate_events_ignored": 0,
+    "duplicate_pricing_ignored": 0,
+    "filtered_other_task": {
+      "bills": 0,
+      "capabilities": 0,
+      "events": 0,
+      "pricing": 0,
+      "receipts": 0
+    },
+    "invalid_time_records": [],
+    "rejected_billing_records": [],
+    "rejected_capability_profiles": [],
+    "rejected_missing_task_allocation": {
+      "bills": 0,
+      "capabilities": 0,
+      "events": 0,
+      "pricing": 0,
+      "receipts": 0
+    },
+    "rejected_pricing_records": []
+  },
+  "events": [
+    {
+      "adapter_maturity": "generic_contract",
+      "adapter_name": "codex-lifecycle-contract",
+      "adapter_version": "0.3",
+      "agent_role": "manager",
+      "batch_mode": "unknown",
+      "bucket_semantics": "unknown",
+      "bucket_semantics_source": "unknown",
+      "bucket_semantics_version": "unknown",
+      "categories": [
+        "development",
+        "manager"
+      ],
+      "counter_ambiguity": false,
+      "counter_domain_id": null,
+      "counter_reset_detected": false,
+      "counter_reset_id": null,
+      "counter_sequence": null,
+      "endpoint": "unknown",
+      "event_id": "25eac4e6c08d3a1334b31a4a194637eb9d1bc910d5d414ff7300a0cf7a13e388#1",
+      "event_kind": "session_token_report",
+      "evidence_state": "unknown",
+      "forked_from_id": null,
+      "inference_profile": "unknown",
+      "lineage_type": "root",
+      "model_call_id": "25eac4e6c08d3a1334b31a4a194637eb9d1bc910d5d414ff7300a0cf7a13e388#1",
+      "model_id": "unknown",
+      "model_version": "unknown",
+      "occurred_at": "2026-08-10T00:00:00Z",
+      "parent_session_id": null,
+      "provider": "codex",
+      "provider_specific_usage": {},
+      "reasoning_effort": "unknown",
+      "region": "unknown",
+      "runtime": "codex-cli",
+      "service_tier": "unknown",
+      "session_id": "missing-s1",
+      "source": {
+        "collected_at": "2026-08-11T04:55:27.368967Z",
+        "path_or_uri": "fixture://token-roi-report/missing-telemetry.json",
+        "record_index": 1,
+        "sha256": "25eac4e6c08d3a1334b31a4a194637eb9d1bc910d5d414ff7300a0cf7a13e388"
+      },
+      "source_event_id": "25eac4e6c08d3a1334b31a4a194637eb9d1bc910d5d414ff7300a0cf7a13e388#1",
+      "stable_task_id": "roi-missing",
+      "stage": "development",
+      "terminal_snapshot_id": null,
+      "terminal_snapshot_sequence": null,
+      "usage": {
+        "cached_input_tokens": {
+          "state": "measured",
+          "value": 900
+        },
+        "input_tokens": {
+          "state": "measured",
+          "value": 1200
+        },
+        "output_tokens": {
+          "state": "unknown",
+          "value": null
+        }
+      },
+      "usage_attribution_scope": "event_dimensions",
+      "usage_semantics": "event_delta"
+    },
+    {
+      "adapter_maturity": "generic_contract",
+      "adapter_name": "generic-json-contract",
+      "adapter_version": "0.3",
+      "agent_role": "worker",
+      "batch_mode": "unknown",
+      "bucket_semantics": "unknown",
+      "bucket_semantics_source": "unknown",
+      "bucket_semantics_version": "unknown",
+      "categories": [
+        "worker"
+      ],
+      "counter_ambiguity": false,
+      "counter_domain_id": null,
+      "counter_reset_detected": false,
+      "counter_reset_id": null,
+      "counter_sequence": null,
+      "endpoint": "unknown",
+      "event_id": "25eac4e6c08d3a1334b31a4a194637eb9d1bc910d5d414ff7300a0cf7a13e388#2",
+      "event_kind": "model_usage",
+      "evidence_state": "unknown",
+      "forked_from_id": null,
+      "inference_profile": "unknown",
+      "lineage_type": "root",
+      "model_call_id": "25eac4e6c08d3a1334b31a4a194637eb9d1bc910d5d414ff7300a0cf7a13e388#2",
+      "model_id": "unknown",
+      "model_version": "unknown",
+      "occurred_at": "2026-08-10T00:01:00Z",
+      "parent_session_id": null,
+      "provider": "openhands",
+      "provider_specific_usage": {},
+      "reasoning_effort": "unknown",
+      "region": "unknown",
+      "runtime": "openhands",
+      "service_tier": "unknown",
+      "session_id": "missing-s2",
+      "source": {
+        "collected_at": "2026-08-11T04:55:27.368967Z",
+        "path_or_uri": "fixture://token-roi-report/missing-telemetry.json",
+        "record_index": 2,
+        "sha256": "25eac4e6c08d3a1334b31a4a194637eb9d1bc910d5d414ff7300a0cf7a13e388"
+      },
+      "source_event_id": "25eac4e6c08d3a1334b31a4a194637eb9d1bc910d5d414ff7300a0cf7a13e388#2",
+      "stable_task_id": "roi-missing",
+      "stage": "unknown",
+      "terminal_snapshot_id": null,
+      "terminal_snapshot_sequence": null,
+      "usage": {
+        "cached_input_tokens": {
+          "state": "unknown",
+          "value": null
+        },
+        "input_tokens": {
+          "state": "unknown",
+          "value": null
+        },
+        "output_tokens": {
+          "state": "unknown",
+          "value": null
+        }
+      },
+      "usage_attribution_scope": "event_dimensions",
+      "usage_semantics": "event_delta"
+    }
+  ],
+  "evidence_as_of": "2026-08-10T02:00:00Z",
+  "identity": {
+    "project": "token-roi-candidate",
+    "stable_task_id": "roi-missing"
+  },
+  "plan": {
+    "model_seats": [],
+    "money_budget": null,
+    "money_budget_currency": null,
+    "size_tier": "unknown",
+    "stages": [],
+    "token_budget": null
+  },
+  "pricing_records": [],
+  "receipts": [
+    {
+      "evidence_at": null,
+      "evidence_hash": null,
+      "evidence_version": null,
+      "kind": "handoff",
+      "source": {
+        "collected_at": "2026-08-11T04:55:27.368967Z",
+        "path_or_uri": "fixture://token-roi-report/missing-telemetry.json",
+        "sha256": "25eac4e6c08d3a1334b31a4a194637eb9d1bc910d5d414ff7300a0cf7a13e388"
+      },
+      "stable_task_id": "roi-missing",
+      "status": "received",
+      "temporal_errors": [],
+      "valid_until": null
+    },
+    {
+      "evidence_at": null,
+      "evidence_hash": null,
+      "evidence_version": null,
+      "kind": "bootstrap",
+      "source": {
+        "collected_at": "2026-08-11T04:55:27.368967Z",
+        "path_or_uri": "fixture://token-roi-report/missing-telemetry.json",
+        "sha256": "25eac4e6c08d3a1334b31a4a194637eb9d1bc910d5d414ff7300a0cf7a13e388"
+      },
+      "stable_task_id": "roi-missing",
+      "status": "complete",
+      "temporal_errors": [],
+      "valid_until": null
+    }
+  ],
+  "report_only": true,
+  "schema_version": "token-roi-input.v0.4",
+  "sources": [
+    {
+      "collected_at": "2026-08-11T04:55:27.368967Z",
+      "mtime_ns": 1786424010405761025,
+      "path": "fixture://token-roi-report/missing-telemetry.json",
+      "sha256": "25eac4e6c08d3a1334b31a4a194637eb9d1bc910d5d414ff7300a0cf7a13e388",
+      "size_bytes": 1229
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Token ROI Report"
+  short_description: "多 Agent、模型、会话与 Git 工作树的本地只读复盘报告"
+  default_prompt: "Use $token-roi-report to create a report-only three-form retrospective from explicit local evidence."

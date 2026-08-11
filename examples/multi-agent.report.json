@@ -1,0 +1,1909 @@
+{
+  "action_capabilities": [],
+  "actual": {
+    "authoritative_monetary_cost": {
+      "known_sum": null,
+      "reason": "no authoritative billing source with identity, allocation, version, and time range",
+      "state": "unknown",
+      "unit": "currency",
+      "value": null
+    },
+    "by_category": {
+      "artifact_reread": {
+        "cached_input_tokens": {
+          "known_sum": 0,
+          "reason": "missing telemetry propagates",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "input_tokens": {
+          "known_sum": 0,
+          "reason": "missing telemetry propagates",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "output_tokens": {
+          "known_sum": 0,
+          "reason": "missing telemetry propagates",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "total_tokens": {
+          "known_sum": 0,
+          "reason": "input or output telemetry is unknown",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        }
+      },
+      "audit": {
+        "cached_input_tokens": {
+          "known_sum": 0,
+          "reason": "missing telemetry propagates",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "input_tokens": {
+          "known_sum": 0,
+          "reason": "missing telemetry propagates",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "output_tokens": {
+          "known_sum": 0,
+          "reason": "missing telemetry propagates",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "total_tokens": {
+          "known_sum": 0,
+          "reason": "input or output telemetry is unknown",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        }
+      },
+      "bootstrap": {
+        "cached_input_tokens": {
+          "known_sum": 0,
+          "reason": "missing telemetry propagates",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "input_tokens": {
+          "known_sum": 0,
+          "reason": "missing telemetry propagates",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "output_tokens": {
+          "known_sum": 0,
+          "reason": "missing telemetry propagates",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "total_tokens": {
+          "known_sum": 0,
+          "reason": "input or output telemetry is unknown",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        }
+      },
+      "context": {
+        "cached_input_tokens": {
+          "known_sum": 0,
+          "reason": "missing telemetry propagates",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "input_tokens": {
+          "known_sum": 0,
+          "reason": "missing telemetry propagates",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "output_tokens": {
+          "known_sum": 0,
+          "reason": "missing telemetry propagates",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "total_tokens": {
+          "known_sum": 0,
+          "reason": "input or output telemetry is unknown",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        }
+      },
+      "coordination": {
+        "cached_input_tokens": {
+          "known_sum": 40,
+          "reason": null,
+          "state": "measured",
+          "unit": "tokens",
+          "value": 40
+        },
+        "input_tokens": {
+          "known_sum": 100,
+          "reason": null,
+          "state": "measured",
+          "unit": "tokens",
+          "value": 100
+        },
+        "output_tokens": {
+          "known_sum": 10,
+          "reason": null,
+          "state": "measured",
+          "unit": "tokens",
+          "value": 10
+        },
+        "total_tokens": {
+          "known_sum": 110,
+          "reason": "input_tokens + output_tokens",
+          "state": "derived",
+          "unit": "tokens",
+          "value": 110
+        }
+      },
+      "development": {
+        "cached_input_tokens": {
+          "known_sum": 120,
+          "reason": null,
+          "state": "measured",
+          "unit": "tokens",
+          "value": 120
+        },
+        "input_tokens": {
+          "known_sum": 260,
+          "reason": null,
+          "state": "measured",
+          "unit": "tokens",
+          "value": 260
+        },
+        "output_tokens": {
+          "known_sum": 26,
+          "reason": null,
+          "state": "measured",
+          "unit": "tokens",
+          "value": 26
+        },
+        "total_tokens": {
+          "known_sum": 286,
+          "reason": "input_tokens + output_tokens",
+          "state": "derived",
+          "unit": "tokens",
+          "value": 286
+        }
+      },
+      "handoff": {
+        "cached_input_tokens": {
+          "known_sum": 0,
+          "reason": "missing telemetry propagates",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "input_tokens": {
+          "known_sum": 0,
+          "reason": "missing telemetry propagates",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "output_tokens": {
+          "known_sum": 0,
+          "reason": "missing telemetry propagates",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "total_tokens": {
+          "known_sum": 0,
+          "reason": "input or output telemetry is unknown",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        }
+      },
+      "manager": {
+        "cached_input_tokens": {
+          "known_sum": 40,
+          "reason": null,
+          "state": "measured",
+          "unit": "tokens",
+          "value": 40
+        },
+        "input_tokens": {
+          "known_sum": 100,
+          "reason": null,
+          "state": "measured",
+          "unit": "tokens",
+          "value": 100
+        },
+        "output_tokens": {
+          "known_sum": 10,
+          "reason": null,
+          "state": "measured",
+          "unit": "tokens",
+          "value": 10
+        },
+        "total_tokens": {
+          "known_sum": 110,
+          "reason": "input_tokens + output_tokens",
+          "state": "derived",
+          "unit": "tokens",
+          "value": 110
+        }
+      },
+      "rework": {
+        "cached_input_tokens": {
+          "known_sum": 0,
+          "reason": "missing telemetry propagates",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "input_tokens": {
+          "known_sum": 0,
+          "reason": "missing telemetry propagates",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "output_tokens": {
+          "known_sum": 0,
+          "reason": "missing telemetry propagates",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "total_tokens": {
+          "known_sum": 0,
+          "reason": "input or output telemetry is unknown",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        }
+      },
+      "testing": {
+        "cached_input_tokens": {
+          "known_sum": 150,
+          "reason": null,
+          "state": "measured",
+          "unit": "tokens",
+          "value": 150
+        },
+        "input_tokens": {
+          "known_sum": 300,
+          "reason": null,
+          "state": "measured",
+          "unit": "tokens",
+          "value": 300
+        },
+        "output_tokens": {
+          "known_sum": 30,
+          "reason": null,
+          "state": "measured",
+          "unit": "tokens",
+          "value": 30
+        },
+        "total_tokens": {
+          "known_sum": 330,
+          "reason": "input_tokens + output_tokens",
+          "state": "derived",
+          "unit": "tokens",
+          "value": 330
+        }
+      },
+      "verification": {
+        "cached_input_tokens": {
+          "known_sum": 0,
+          "reason": "missing telemetry propagates",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "input_tokens": {
+          "known_sum": 50,
+          "reason": null,
+          "state": "estimated",
+          "unit": "tokens",
+          "value": 50
+        },
+        "output_tokens": {
+          "known_sum": 5,
+          "reason": null,
+          "state": "estimated",
+          "unit": "tokens",
+          "value": 5
+        },
+        "total_tokens": {
+          "known_sum": 55,
+          "reason": "input_tokens + output_tokens",
+          "state": "estimated",
+          "unit": "tokens",
+          "value": 55
+        }
+      },
+      "worker": {
+        "cached_input_tokens": {
+          "known_sum": 270,
+          "reason": "missing telemetry propagates",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "input_tokens": {
+          "known_sum": 610,
+          "reason": "missing telemetry propagates",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "output_tokens": {
+          "known_sum": 61,
+          "reason": "missing telemetry propagates",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "total_tokens": {
+          "known_sum": 671,
+          "reason": "input or output telemetry is unknown",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        }
+      }
+    },
+    "by_model": [
+      {
+        "dimensions": {
+          "model_id": "claude-example",
+          "model_version": "1",
+          "provider": "claude"
+        },
+        "usage": {
+          "cached_input_tokens": {
+            "known_sum": 100,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 100
+          },
+          "input_tokens": {
+            "known_sum": 200,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 200
+          },
+          "output_tokens": {
+            "known_sum": 20,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 20
+          },
+          "total_tokens": {
+            "known_sum": 220,
+            "reason": "input_tokens + output_tokens",
+            "state": "derived",
+            "unit": "tokens",
+            "value": 220
+          }
+        }
+      },
+      {
+        "dimensions": {
+          "model_id": "generic-model",
+          "model_version": "1",
+          "provider": "generic"
+        },
+        "usage": {
+          "cached_input_tokens": {
+            "known_sum": 40,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 40
+          },
+          "input_tokens": {
+            "known_sum": 100,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 100
+          },
+          "output_tokens": {
+            "known_sum": 10,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 10
+          },
+          "total_tokens": {
+            "known_sum": 110,
+            "reason": "input_tokens + output_tokens",
+            "state": "derived",
+            "unit": "tokens",
+            "value": 110
+          }
+        }
+      },
+      {
+        "dimensions": {
+          "model_id": "k3-example",
+          "model_version": "1",
+          "provider": "k3"
+        },
+        "usage": {
+          "cached_input_tokens": {
+            "known_sum": 0,
+            "reason": "missing telemetry propagates",
+            "state": "unknown",
+            "unit": "tokens",
+            "value": null
+          },
+          "input_tokens": {
+            "known_sum": 0,
+            "reason": "missing telemetry propagates",
+            "state": "unknown",
+            "unit": "tokens",
+            "value": null
+          },
+          "output_tokens": {
+            "known_sum": 0,
+            "reason": "missing telemetry propagates",
+            "state": "unknown",
+            "unit": "tokens",
+            "value": null
+          },
+          "total_tokens": {
+            "known_sum": 0,
+            "reason": "input or output telemetry is unknown",
+            "state": "unknown",
+            "unit": "tokens",
+            "value": null
+          }
+        }
+      },
+      {
+        "dimensions": {
+          "model_id": "mimo-example",
+          "model_version": "1",
+          "provider": "mimo"
+        },
+        "usage": {
+          "cached_input_tokens": {
+            "known_sum": 0,
+            "reason": "missing telemetry propagates",
+            "state": "unknown",
+            "unit": "tokens",
+            "value": null
+          },
+          "input_tokens": {
+            "known_sum": 50,
+            "reason": null,
+            "state": "estimated",
+            "unit": "tokens",
+            "value": 50
+          },
+          "output_tokens": {
+            "known_sum": 5,
+            "reason": null,
+            "state": "estimated",
+            "unit": "tokens",
+            "value": 5
+          },
+          "total_tokens": {
+            "known_sum": 55,
+            "reason": "input_tokens + output_tokens",
+            "state": "estimated",
+            "unit": "tokens",
+            "value": 55
+          }
+        }
+      },
+      {
+        "dimensions": {
+          "model_id": "multi-example",
+          "model_version": "1",
+          "provider": "multica"
+        },
+        "usage": {
+          "cached_input_tokens": {
+            "known_sum": 150,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 150
+          },
+          "input_tokens": {
+            "known_sum": 300,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 300
+          },
+          "output_tokens": {
+            "known_sum": 30,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 30
+          },
+          "total_tokens": {
+            "known_sum": 330,
+            "reason": "input_tokens + output_tokens",
+            "state": "derived",
+            "unit": "tokens",
+            "value": 330
+          }
+        }
+      },
+      {
+        "dimensions": {
+          "model_id": "oh-example",
+          "model_version": "1",
+          "provider": "openhands"
+        },
+        "usage": {
+          "cached_input_tokens": {
+            "known_sum": 20,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 20
+          },
+          "input_tokens": {
+            "known_sum": 60,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 60
+          },
+          "output_tokens": {
+            "known_sum": 6,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 6
+          },
+          "total_tokens": {
+            "known_sum": 66,
+            "reason": "input_tokens + output_tokens",
+            "state": "derived",
+            "unit": "tokens",
+            "value": 66
+          }
+        }
+      }
+    ],
+    "by_model_and_role": [
+      {
+        "dimensions": {
+          "agent_role": "worker",
+          "model_id": "claude-example",
+          "model_version": "1",
+          "provider": "claude"
+        },
+        "usage": {
+          "cached_input_tokens": {
+            "known_sum": 100,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 100
+          },
+          "input_tokens": {
+            "known_sum": 200,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 200
+          },
+          "output_tokens": {
+            "known_sum": 20,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 20
+          },
+          "total_tokens": {
+            "known_sum": 220,
+            "reason": "input_tokens + output_tokens",
+            "state": "derived",
+            "unit": "tokens",
+            "value": 220
+          }
+        }
+      },
+      {
+        "dimensions": {
+          "agent_role": "manager",
+          "model_id": "generic-model",
+          "model_version": "1",
+          "provider": "generic"
+        },
+        "usage": {
+          "cached_input_tokens": {
+            "known_sum": 40,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 40
+          },
+          "input_tokens": {
+            "known_sum": 100,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 100
+          },
+          "output_tokens": {
+            "known_sum": 10,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 10
+          },
+          "total_tokens": {
+            "known_sum": 110,
+            "reason": "input_tokens + output_tokens",
+            "state": "derived",
+            "unit": "tokens",
+            "value": 110
+          }
+        }
+      },
+      {
+        "dimensions": {
+          "agent_role": "worker",
+          "model_id": "k3-example",
+          "model_version": "1",
+          "provider": "k3"
+        },
+        "usage": {
+          "cached_input_tokens": {
+            "known_sum": 0,
+            "reason": "missing telemetry propagates",
+            "state": "unknown",
+            "unit": "tokens",
+            "value": null
+          },
+          "input_tokens": {
+            "known_sum": 0,
+            "reason": "missing telemetry propagates",
+            "state": "unknown",
+            "unit": "tokens",
+            "value": null
+          },
+          "output_tokens": {
+            "known_sum": 0,
+            "reason": "missing telemetry propagates",
+            "state": "unknown",
+            "unit": "tokens",
+            "value": null
+          },
+          "total_tokens": {
+            "known_sum": 0,
+            "reason": "input or output telemetry is unknown",
+            "state": "unknown",
+            "unit": "tokens",
+            "value": null
+          }
+        }
+      },
+      {
+        "dimensions": {
+          "agent_role": "worker",
+          "model_id": "mimo-example",
+          "model_version": "1",
+          "provider": "mimo"
+        },
+        "usage": {
+          "cached_input_tokens": {
+            "known_sum": 0,
+            "reason": "missing telemetry propagates",
+            "state": "unknown",
+            "unit": "tokens",
+            "value": null
+          },
+          "input_tokens": {
+            "known_sum": 50,
+            "reason": null,
+            "state": "estimated",
+            "unit": "tokens",
+            "value": 50
+          },
+          "output_tokens": {
+            "known_sum": 5,
+            "reason": null,
+            "state": "estimated",
+            "unit": "tokens",
+            "value": 5
+          },
+          "total_tokens": {
+            "known_sum": 55,
+            "reason": "input_tokens + output_tokens",
+            "state": "estimated",
+            "unit": "tokens",
+            "value": 55
+          }
+        }
+      },
+      {
+        "dimensions": {
+          "agent_role": "worker",
+          "model_id": "multi-example",
+          "model_version": "1",
+          "provider": "multica"
+        },
+        "usage": {
+          "cached_input_tokens": {
+            "known_sum": 150,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 150
+          },
+          "input_tokens": {
+            "known_sum": 300,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 300
+          },
+          "output_tokens": {
+            "known_sum": 30,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 30
+          },
+          "total_tokens": {
+            "known_sum": 330,
+            "reason": "input_tokens + output_tokens",
+            "state": "derived",
+            "unit": "tokens",
+            "value": 330
+          }
+        }
+      },
+      {
+        "dimensions": {
+          "agent_role": "worker",
+          "model_id": "oh-example",
+          "model_version": "1",
+          "provider": "openhands"
+        },
+        "usage": {
+          "cached_input_tokens": {
+            "known_sum": 20,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 20
+          },
+          "input_tokens": {
+            "known_sum": 60,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 60
+          },
+          "output_tokens": {
+            "known_sum": 6,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 6
+          },
+          "total_tokens": {
+            "known_sum": 66,
+            "reason": "input_tokens + output_tokens",
+            "state": "derived",
+            "unit": "tokens",
+            "value": 66
+          }
+        }
+      }
+    ],
+    "by_model_and_stage": [
+      {
+        "dimensions": {
+          "model_id": "claude-example",
+          "model_version": "1",
+          "provider": "claude",
+          "stage": "development"
+        },
+        "usage": {
+          "cached_input_tokens": {
+            "known_sum": 100,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 100
+          },
+          "input_tokens": {
+            "known_sum": 200,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 200
+          },
+          "output_tokens": {
+            "known_sum": 20,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 20
+          },
+          "total_tokens": {
+            "known_sum": 220,
+            "reason": "input_tokens + output_tokens",
+            "state": "derived",
+            "unit": "tokens",
+            "value": 220
+          }
+        }
+      },
+      {
+        "dimensions": {
+          "model_id": "generic-model",
+          "model_version": "1",
+          "provider": "generic",
+          "stage": "coordination"
+        },
+        "usage": {
+          "cached_input_tokens": {
+            "known_sum": 40,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 40
+          },
+          "input_tokens": {
+            "known_sum": 100,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 100
+          },
+          "output_tokens": {
+            "known_sum": 10,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 10
+          },
+          "total_tokens": {
+            "known_sum": 110,
+            "reason": "input_tokens + output_tokens",
+            "state": "derived",
+            "unit": "tokens",
+            "value": 110
+          }
+        }
+      },
+      {
+        "dimensions": {
+          "model_id": "k3-example",
+          "model_version": "1",
+          "provider": "k3",
+          "stage": "audit"
+        },
+        "usage": {
+          "cached_input_tokens": {
+            "known_sum": 0,
+            "reason": "missing telemetry propagates",
+            "state": "unknown",
+            "unit": "tokens",
+            "value": null
+          },
+          "input_tokens": {
+            "known_sum": 0,
+            "reason": "missing telemetry propagates",
+            "state": "unknown",
+            "unit": "tokens",
+            "value": null
+          },
+          "output_tokens": {
+            "known_sum": 0,
+            "reason": "missing telemetry propagates",
+            "state": "unknown",
+            "unit": "tokens",
+            "value": null
+          },
+          "total_tokens": {
+            "known_sum": 0,
+            "reason": "input or output telemetry is unknown",
+            "state": "unknown",
+            "unit": "tokens",
+            "value": null
+          }
+        }
+      },
+      {
+        "dimensions": {
+          "model_id": "mimo-example",
+          "model_version": "1",
+          "provider": "mimo",
+          "stage": "verification"
+        },
+        "usage": {
+          "cached_input_tokens": {
+            "known_sum": 0,
+            "reason": "missing telemetry propagates",
+            "state": "unknown",
+            "unit": "tokens",
+            "value": null
+          },
+          "input_tokens": {
+            "known_sum": 50,
+            "reason": null,
+            "state": "estimated",
+            "unit": "tokens",
+            "value": 50
+          },
+          "output_tokens": {
+            "known_sum": 5,
+            "reason": null,
+            "state": "estimated",
+            "unit": "tokens",
+            "value": 5
+          },
+          "total_tokens": {
+            "known_sum": 55,
+            "reason": "input_tokens + output_tokens",
+            "state": "estimated",
+            "unit": "tokens",
+            "value": 55
+          }
+        }
+      },
+      {
+        "dimensions": {
+          "model_id": "multi-example",
+          "model_version": "1",
+          "provider": "multica",
+          "stage": "testing"
+        },
+        "usage": {
+          "cached_input_tokens": {
+            "known_sum": 150,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 150
+          },
+          "input_tokens": {
+            "known_sum": 300,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 300
+          },
+          "output_tokens": {
+            "known_sum": 30,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 30
+          },
+          "total_tokens": {
+            "known_sum": 330,
+            "reason": "input_tokens + output_tokens",
+            "state": "derived",
+            "unit": "tokens",
+            "value": 330
+          }
+        }
+      },
+      {
+        "dimensions": {
+          "model_id": "oh-example",
+          "model_version": "1",
+          "provider": "openhands",
+          "stage": "development"
+        },
+        "usage": {
+          "cached_input_tokens": {
+            "known_sum": 20,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 20
+          },
+          "input_tokens": {
+            "known_sum": 60,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 60
+          },
+          "output_tokens": {
+            "known_sum": 6,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 6
+          },
+          "total_tokens": {
+            "known_sum": 66,
+            "reason": "input_tokens + output_tokens",
+            "state": "derived",
+            "unit": "tokens",
+            "value": 66
+          }
+        }
+      }
+    ],
+    "by_provider": [
+      {
+        "dimensions": {
+          "provider": "claude"
+        },
+        "usage": {
+          "cached_input_tokens": {
+            "known_sum": 100,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 100
+          },
+          "input_tokens": {
+            "known_sum": 200,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 200
+          },
+          "output_tokens": {
+            "known_sum": 20,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 20
+          },
+          "total_tokens": {
+            "known_sum": 220,
+            "reason": "input_tokens + output_tokens",
+            "state": "derived",
+            "unit": "tokens",
+            "value": 220
+          }
+        }
+      },
+      {
+        "dimensions": {
+          "provider": "generic"
+        },
+        "usage": {
+          "cached_input_tokens": {
+            "known_sum": 40,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 40
+          },
+          "input_tokens": {
+            "known_sum": 100,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 100
+          },
+          "output_tokens": {
+            "known_sum": 10,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 10
+          },
+          "total_tokens": {
+            "known_sum": 110,
+            "reason": "input_tokens + output_tokens",
+            "state": "derived",
+            "unit": "tokens",
+            "value": 110
+          }
+        }
+      },
+      {
+        "dimensions": {
+          "provider": "k3"
+        },
+        "usage": {
+          "cached_input_tokens": {
+            "known_sum": 0,
+            "reason": "missing telemetry propagates",
+            "state": "unknown",
+            "unit": "tokens",
+            "value": null
+          },
+          "input_tokens": {
+            "known_sum": 0,
+            "reason": "missing telemetry propagates",
+            "state": "unknown",
+            "unit": "tokens",
+            "value": null
+          },
+          "output_tokens": {
+            "known_sum": 0,
+            "reason": "missing telemetry propagates",
+            "state": "unknown",
+            "unit": "tokens",
+            "value": null
+          },
+          "total_tokens": {
+            "known_sum": 0,
+            "reason": "input or output telemetry is unknown",
+            "state": "unknown",
+            "unit": "tokens",
+            "value": null
+          }
+        }
+      },
+      {
+        "dimensions": {
+          "provider": "mimo"
+        },
+        "usage": {
+          "cached_input_tokens": {
+            "known_sum": 0,
+            "reason": "missing telemetry propagates",
+            "state": "unknown",
+            "unit": "tokens",
+            "value": null
+          },
+          "input_tokens": {
+            "known_sum": 50,
+            "reason": null,
+            "state": "estimated",
+            "unit": "tokens",
+            "value": 50
+          },
+          "output_tokens": {
+            "known_sum": 5,
+            "reason": null,
+            "state": "estimated",
+            "unit": "tokens",
+            "value": 5
+          },
+          "total_tokens": {
+            "known_sum": 55,
+            "reason": "input_tokens + output_tokens",
+            "state": "estimated",
+            "unit": "tokens",
+            "value": 55
+          }
+        }
+      },
+      {
+        "dimensions": {
+          "provider": "multica"
+        },
+        "usage": {
+          "cached_input_tokens": {
+            "known_sum": 150,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 150
+          },
+          "input_tokens": {
+            "known_sum": 300,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 300
+          },
+          "output_tokens": {
+            "known_sum": 30,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 30
+          },
+          "total_tokens": {
+            "known_sum": 330,
+            "reason": "input_tokens + output_tokens",
+            "state": "derived",
+            "unit": "tokens",
+            "value": 330
+          }
+        }
+      },
+      {
+        "dimensions": {
+          "provider": "openhands"
+        },
+        "usage": {
+          "cached_input_tokens": {
+            "known_sum": 20,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 20
+          },
+          "input_tokens": {
+            "known_sum": 60,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 60
+          },
+          "output_tokens": {
+            "known_sum": 6,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 6
+          },
+          "total_tokens": {
+            "known_sum": 66,
+            "reason": "input_tokens + output_tokens",
+            "state": "derived",
+            "unit": "tokens",
+            "value": 66
+          }
+        }
+      }
+    ],
+    "by_runtime": [
+      {
+        "dimensions": {
+          "runtime": "claude-code"
+        },
+        "usage": {
+          "cached_input_tokens": {
+            "known_sum": 100,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 100
+          },
+          "input_tokens": {
+            "known_sum": 200,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 200
+          },
+          "output_tokens": {
+            "known_sum": 20,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 20
+          },
+          "total_tokens": {
+            "known_sum": 220,
+            "reason": "input_tokens + output_tokens",
+            "state": "derived",
+            "unit": "tokens",
+            "value": 220
+          }
+        }
+      },
+      {
+        "dimensions": {
+          "runtime": "custom-runner"
+        },
+        "usage": {
+          "cached_input_tokens": {
+            "known_sum": 40,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 40
+          },
+          "input_tokens": {
+            "known_sum": 100,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 100
+          },
+          "output_tokens": {
+            "known_sum": 10,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 10
+          },
+          "total_tokens": {
+            "known_sum": 110,
+            "reason": "input_tokens + output_tokens",
+            "state": "derived",
+            "unit": "tokens",
+            "value": 110
+          }
+        }
+      },
+      {
+        "dimensions": {
+          "runtime": "k3-cli"
+        },
+        "usage": {
+          "cached_input_tokens": {
+            "known_sum": 0,
+            "reason": "missing telemetry propagates",
+            "state": "unknown",
+            "unit": "tokens",
+            "value": null
+          },
+          "input_tokens": {
+            "known_sum": 0,
+            "reason": "missing telemetry propagates",
+            "state": "unknown",
+            "unit": "tokens",
+            "value": null
+          },
+          "output_tokens": {
+            "known_sum": 0,
+            "reason": "missing telemetry propagates",
+            "state": "unknown",
+            "unit": "tokens",
+            "value": null
+          },
+          "total_tokens": {
+            "known_sum": 0,
+            "reason": "input or output telemetry is unknown",
+            "state": "unknown",
+            "unit": "tokens",
+            "value": null
+          }
+        }
+      },
+      {
+        "dimensions": {
+          "runtime": "mimo-cli"
+        },
+        "usage": {
+          "cached_input_tokens": {
+            "known_sum": 0,
+            "reason": "missing telemetry propagates",
+            "state": "unknown",
+            "unit": "tokens",
+            "value": null
+          },
+          "input_tokens": {
+            "known_sum": 50,
+            "reason": null,
+            "state": "estimated",
+            "unit": "tokens",
+            "value": 50
+          },
+          "output_tokens": {
+            "known_sum": 5,
+            "reason": null,
+            "state": "estimated",
+            "unit": "tokens",
+            "value": 5
+          },
+          "total_tokens": {
+            "known_sum": 55,
+            "reason": "input_tokens + output_tokens",
+            "state": "estimated",
+            "unit": "tokens",
+            "value": 55
+          }
+        }
+      },
+      {
+        "dimensions": {
+          "runtime": "multica-runner"
+        },
+        "usage": {
+          "cached_input_tokens": {
+            "known_sum": 150,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 150
+          },
+          "input_tokens": {
+            "known_sum": 300,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 300
+          },
+          "output_tokens": {
+            "known_sum": 30,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 30
+          },
+          "total_tokens": {
+            "known_sum": 330,
+            "reason": "input_tokens + output_tokens",
+            "state": "derived",
+            "unit": "tokens",
+            "value": 330
+          }
+        }
+      },
+      {
+        "dimensions": {
+          "runtime": "openhands"
+        },
+        "usage": {
+          "cached_input_tokens": {
+            "known_sum": 20,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 20
+          },
+          "input_tokens": {
+            "known_sum": 60,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 60
+          },
+          "output_tokens": {
+            "known_sum": 6,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 6
+          },
+          "total_tokens": {
+            "known_sum": 66,
+            "reason": "input_tokens + output_tokens",
+            "state": "derived",
+            "unit": "tokens",
+            "value": 66
+          }
+        }
+      }
+    ],
+    "canonical_usage": {
+      "cached_input_tokens": {
+        "known_sum": 310,
+        "reason": "missing telemetry propagates",
+        "state": "unknown",
+        "unit": "tokens",
+        "value": null
+      },
+      "input_tokens": {
+        "known_sum": 710,
+        "reason": "missing telemetry propagates",
+        "state": "unknown",
+        "unit": "tokens",
+        "value": null
+      },
+      "output_tokens": {
+        "known_sum": 71,
+        "reason": "missing telemetry propagates",
+        "state": "unknown",
+        "unit": "tokens",
+        "value": null
+      },
+      "total_tokens": {
+        "known_sum": 781,
+        "reason": "input or output telemetry is unknown",
+        "state": "unknown",
+        "unit": "tokens",
+        "value": null
+      }
+    },
+    "estimated_monetary_cost": {
+      "known_sum": null,
+      "reason": "no explicit versioned pricing evidence",
+      "state": "unknown",
+      "unit": "currency",
+      "value": null
+    },
+    "model_capability_annotations": [],
+    "model_switches": [],
+    "observation_plan": {
+      "domains": [
+        {
+          "attributable_dimensions": [
+            "provider",
+            "runtime",
+            "model_id",
+            "model_version",
+            "agent_role",
+            "stage",
+            "categories"
+          ],
+          "attribution_scope": "event_dimensions",
+          "domain_id": "event/roi-multi/claude/claude-code/c1/c-event",
+          "event_ids": [
+            "roi-multi/claude/claude-code/c1/c-event"
+          ],
+          "reasons": [],
+          "selected_event_ids": [
+            "roi-multi/claude/claude-code/c1/c-event"
+          ],
+          "state": "selected",
+          "usage_semantics": [
+            "event_delta"
+          ]
+        },
+        {
+          "attributable_dimensions": [
+            "provider",
+            "runtime",
+            "model_id",
+            "model_version",
+            "agent_role",
+            "stage",
+            "categories"
+          ],
+          "attribution_scope": "event_dimensions",
+          "domain_id": "event/roi-multi/generic/custom-runner/g1/g-event",
+          "event_ids": [
+            "roi-multi/generic/custom-runner/g1/g-event"
+          ],
+          "reasons": [],
+          "selected_event_ids": [
+            "roi-multi/generic/custom-runner/g1/g-event"
+          ],
+          "state": "selected",
+          "usage_semantics": [
+            "event_delta"
+          ]
+        },
+        {
+          "attributable_dimensions": [
+            "provider",
+            "runtime",
+            "model_id",
+            "model_version",
+            "agent_role",
+            "stage",
+            "categories"
+          ],
+          "attribution_scope": "event_dimensions",
+          "domain_id": "event/roi-multi/k3/k3-cli/k1/k-event",
+          "event_ids": [
+            "roi-multi/k3/k3-cli/k1/k-event"
+          ],
+          "reasons": [],
+          "selected_event_ids": [
+            "roi-multi/k3/k3-cli/k1/k-event"
+          ],
+          "state": "selected",
+          "usage_semantics": [
+            "event_delta"
+          ]
+        },
+        {
+          "attributable_dimensions": [
+            "provider",
+            "runtime",
+            "model_id",
+            "model_version",
+            "agent_role",
+            "stage",
+            "categories"
+          ],
+          "attribution_scope": "event_dimensions",
+          "domain_id": "event/roi-multi/mimo/mimo-cli/mi1/mi-event",
+          "event_ids": [
+            "roi-multi/mimo/mimo-cli/mi1/mi-event"
+          ],
+          "reasons": [],
+          "selected_event_ids": [
+            "roi-multi/mimo/mimo-cli/mi1/mi-event"
+          ],
+          "state": "selected",
+          "usage_semantics": [
+            "event_delta"
+          ]
+        },
+        {
+          "attributable_dimensions": [
+            "provider",
+            "runtime",
+            "model_id",
+            "model_version",
+            "agent_role",
+            "stage",
+            "categories"
+          ],
+          "attribution_scope": "event_dimensions",
+          "domain_id": "event/roi-multi/multica/multica-runner/mrun-1/m-event",
+          "event_ids": [
+            "roi-multi/multica/multica-runner/mrun-1/m-event"
+          ],
+          "reasons": [],
+          "selected_event_ids": [
+            "roi-multi/multica/multica-runner/mrun-1/m-event"
+          ],
+          "state": "selected",
+          "usage_semantics": [
+            "event_delta"
+          ]
+        },
+        {
+          "attributable_dimensions": [
+            "provider",
+            "runtime",
+            "model_id",
+            "model_version",
+            "agent_role",
+            "stage",
+            "categories"
+          ],
+          "attribution_scope": "event_dimensions",
+          "domain_id": "event/roi-multi/openhands/openhands/o1/o-event",
+          "event_ids": [
+            "roi-multi/openhands/openhands/o1/o-event"
+          ],
+          "reasons": [],
+          "selected_event_ids": [
+            "roi-multi/openhands/openhands/o1/o-event"
+          ],
+          "state": "selected",
+          "usage_semantics": [
+            "event_delta"
+          ]
+        }
+      ],
+      "selected_event_ids": [
+        "roi-multi/claude/claude-code/c1/c-event",
+        "roi-multi/generic/custom-runner/g1/g-event",
+        "roi-multi/k3/k3-cli/k1/k-event",
+        "roi-multi/mimo/mimo-cli/mi1/mi-event",
+        "roi-multi/multica/multica-runner/mrun-1/m-event",
+        "roi-multi/openhands/openhands/o1/o-event"
+      ]
+    },
+    "unknown_model_usage": {
+      "cached_input_tokens": {
+        "known_sum": 0,
+        "reason": "missing telemetry propagates",
+        "state": "unknown",
+        "unit": "tokens",
+        "value": null
+      },
+      "input_tokens": {
+        "known_sum": 0,
+        "reason": "missing telemetry propagates",
+        "state": "unknown",
+        "unit": "tokens",
+        "value": null
+      },
+      "output_tokens": {
+        "known_sum": 0,
+        "reason": "missing telemetry propagates",
+        "state": "unknown",
+        "unit": "tokens",
+        "value": null
+      },
+      "total_tokens": {
+        "known_sum": 0,
+        "reason": "input or output telemetry is unknown",
+        "state": "unknown",
+        "unit": "tokens",
+        "value": null
+      }
+    }
+  },
+  "authorization_effect": "none",
+  "budget": {
+    "money_currency": null,
+    "money_limit": null,
+    "reasons": [
+      "未设置预算上限"
+    ],
+    "status": "not_set",
+    "token_limit": null
+  },
+  "business_outcome": {
+    "accepted_business_slice": null,
+    "accepted_slice_id": null,
+    "basis": "缺少显式 business_acceptance 证据",
+    "state": "unknown"
+  },
+  "disclaimers": [
+    "本报告工具没有管理权限，也不会自行安装或启用其他组件。",
+    "provider、runtime、model 与 agent role 是不同维度；provider-specific token 不强行等同。",
+    "cached input 与累计 input 不直接换算真实费用。",
+    "模型能力只展示显式、版本化 capability profile 注释，不评分、不调度、不建议自动替换。",
+    "换新会话是否节省总 Token 尚未证明；单任务数据不能作为经济 A/B。",
+    "报告不调度 Agent，不唤醒模型，不创建或切换任务，不改变 gate、权限、测试、审计或任务终止。"
+  ],
+  "evidence": {
+    "confidence": "low",
+    "confidence_reasons": [
+      "canonical usage 为 unknown"
+    ],
+    "diagnostics": {
+      "billing_overlap_pairs": [],
+      "counter_ambiguities": 0,
+      "counter_resets_detected": 0,
+      "duplicate_bills_ignored": 0,
+      "duplicate_events_ignored": 0,
+      "duplicate_pricing_ignored": 0,
+      "filtered_other_task": {
+        "bills": 0,
+        "capabilities": 0,
+        "events": 0,
+        "pricing": 0,
+        "receipts": 0
+      },
+      "invalid_time_records": [],
+      "rejected_billing_records": [],
+      "rejected_capability_profiles": [],
+      "rejected_missing_task_allocation": {
+        "bills": 0,
+        "capabilities": 0,
+        "events": 0,
+        "pricing": 0,
+        "receipts": 0
+      },
+      "rejected_pricing_records": []
+    },
+    "four_axes": {},
+    "four_axis_assessment": {
+      "axes": {},
+      "reasons": [
+        "缺少四轴证据或有效 evidence_as_of"
+      ],
+      "state": "unknown"
+    },
+    "sources": [
+      {
+        "collected_at": "2026-08-11T04:55:27.489766Z",
+        "mtime_ns": 1786424010406098735,
+        "path": "fixture://token-roi-report/multi-agent.json",
+        "sha256": "71d9c6e4f21735e184a06ffcf5c8efe63bb2827650dd13ed5c554d020417ac90",
+        "size_bytes": 2951
+      }
+    ]
+  },
+  "identity": {
+    "generated_at": "2026-08-10T02:00:00Z",
+    "project": "token-roi-candidate",
+    "stable_task_id": "roi-multi"
+  },
+  "lineage": {
+    "counter_ambiguities": 0,
+    "counter_resets_detected": 0,
+    "economic_ab_eligibility_reasons": [
+      "本报告只观察一个 stable_task_id，不能自行证明真实独立匹配 A/B",
+      "A/B 必须按 stable_task_id 与 accepted business slice 比较，不能按 session/reentry 数量比较",
+      "canonical telemetry 不完整",
+      "accepted business slice 未得到明确一致确认"
+    ],
+    "economic_ab_eligible": false,
+    "providers": [
+      "claude",
+      "generic",
+      "k3",
+      "mimo",
+      "multica",
+      "openhands"
+    ],
+    "runtimes": [
+      "claude-code",
+      "custom-runner",
+      "k3-cli",
+      "mimo-cli",
+      "multica-runner",
+      "openhands"
+    ],
+    "sessions": [
+      {
+        "adapter_name": "generic-json-contract",
+        "adapter_version": "0.3",
+        "agent_role": "manager",
+        "forked_from_id": null,
+        "lineage_type": "root",
+        "model_id": "generic-model",
+        "model_version": "1",
+        "parent_session_id": null,
+        "provider": "generic",
+        "runtime": "custom-runner",
+        "session_id": "g1"
+      },
+      {
+        "adapter_name": "claude-code-contract",
+        "adapter_version": "0.3",
+        "agent_role": "worker",
+        "forked_from_id": null,
+        "lineage_type": "root",
+        "model_id": "claude-example",
+        "model_version": "1",
+        "parent_session_id": null,
+        "provider": "claude",
+        "runtime": "claude-code",
+        "session_id": "c1"
+      },
+      {
+        "adapter_name": "multica-contract",
+        "adapter_version": "0.3",
+        "agent_role": "worker",
+        "forked_from_id": null,
+        "lineage_type": "root",
+        "model_id": "multi-example",
+        "model_version": "1",
+        "parent_session_id": null,
+        "provider": "multica",
+        "runtime": "multica-runner",
+        "session_id": "mrun-1"
+      },
+      {
+        "adapter_name": "k3-explicit-contract",
+        "adapter_version": "0.3",
+        "agent_role": "worker",
+        "forked_from_id": null,
+        "lineage_type": "root",
+        "model_id": "k3-example",
+        "model_version": "1",
+        "parent_session_id": null,
+        "provider": "k3",
+        "runtime": "k3-cli",
+        "session_id": "k1"
+      },
+      {
+        "adapter_name": "mimo-explicit-contract",
+        "adapter_version": "0.3",
+        "agent_role": "worker",
+        "forked_from_id": null,
+        "lineage_type": "root",
+        "model_id": "mimo-example",
+        "model_version": "1",
+        "parent_session_id": null,
+        "provider": "mimo",
+        "runtime": "mimo-cli",
+        "session_id": "mi1"
+      },
+      {
+        "adapter_name": "openhands-explicit-contract",
+        "adapter_version": "0.3",
+        "agent_role": "worker",
+        "forked_from_id": null,
+        "lineage_type": "root",
+        "model_id": "oh-example",
+        "model_version": "1",
+        "parent_session_id": null,
+        "provider": "openhands",
+        "runtime": "openhands",
+        "session_id": "o1"
+      }
+    ],
+    "subagent_or_fork_present": false
+  },
+  "plan": {
+    "model_seats": [],
+    "size_tier": "medium",
+    "stages": [
+      "development",
+      "audit"
+    ]
+  },
+  "recommendations": [
+    "补齐对应 provider/runtime 的 usage；缺失值继续保留 unknown。",
+    "如需货币 ROI，提供去重、非重叠且明确分配到 stable task 的真实账单。",
+    "人工指定 slice ID，并提供带时间、版本和 hash 的一致业务验收证据。",
+    "如需接入新的 runtime，先提供版本化 telemetry 样本并通过适配器回归。"
+  ],
+  "report_only": true,
+  "schema_version": "token-roi-report.v0.4"
+}

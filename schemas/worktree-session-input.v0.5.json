@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "worktree-session-input.v0.5.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "report_only", "action_capabilities", "authorization_effect", "identity", "snapshots", "sources", "diagnostics"],
+  "properties": {
+    "schema_version": {"const": "worktree-session-input.v0.5"},
+    "report_only": {"const": true},
+    "action_capabilities": {"type": "array", "maxItems": 0},
+    "authorization_effect": {"const": "none"},
+    "identity": {"type": "object", "additionalProperties": false, "required": ["stable_task_id", "observed_as_of"], "properties": {"stable_task_id": {"type": "string", "minLength": 1}, "observed_as_of": {"type": "string", "format": "date-time"}}},
+    "snapshots": {"type": "array", "items": {"$ref": "worktree-session-snapshot.v0.5.json"}},
+    "sources": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["source_ref", "sha256", "size_bytes"], "properties": {"source_ref": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "size_bytes": {"type": "integer", "minimum": 0}}}},
+    "diagnostics": {
+      "type": "object", "additionalProperties": false,
+      "required": ["input_rows", "accepted_rows", "selected_snapshots", "rejected_invalid", "rejected_wrong_task", "duplicate_snapshots", "conflicting_snapshot_ids", "ambiguous_latest_sessions"],
+      "properties": {
+        "input_rows": {"type": "integer", "minimum": 0}, "accepted_rows": {"type": "integer", "minimum": 0}, "selected_snapshots": {"type": "integer", "minimum": 0},
+        "rejected_invalid": {"type": "integer", "minimum": 0}, "rejected_wrong_task": {"type": "integer", "minimum": 0}, "duplicate_snapshots": {"type": "integer", "minimum": 0},
+        "conflicting_snapshot_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}, "ambiguous_latest_sessions": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+      }
+    }
+  }
+}

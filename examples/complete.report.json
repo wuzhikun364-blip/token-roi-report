@@ -1,0 +1,956 @@
+{
+  "action_capabilities": [],
+  "actual": {
+    "authoritative_monetary_cost": {
+      "known_sum": 1.25,
+      "reason": "deduplicated, non-overlapping authoritative task allocations",
+      "state": "measured",
+      "unit": "USD",
+      "value": 1.25
+    },
+    "by_category": {
+      "artifact_reread": {
+        "cached_input_tokens": {
+          "known_sum": 0,
+          "reason": "missing telemetry propagates",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "input_tokens": {
+          "known_sum": 0,
+          "reason": "missing telemetry propagates",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "output_tokens": {
+          "known_sum": 0,
+          "reason": "missing telemetry propagates",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "total_tokens": {
+          "known_sum": 0,
+          "reason": "input or output telemetry is unknown",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        }
+      },
+      "audit": {
+        "cached_input_tokens": {
+          "known_sum": 0,
+          "reason": "missing telemetry propagates",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "input_tokens": {
+          "known_sum": 0,
+          "reason": "missing telemetry propagates",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "output_tokens": {
+          "known_sum": 0,
+          "reason": "missing telemetry propagates",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "total_tokens": {
+          "known_sum": 0,
+          "reason": "input or output telemetry is unknown",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        }
+      },
+      "bootstrap": {
+        "cached_input_tokens": {
+          "known_sum": 0,
+          "reason": "missing telemetry propagates",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "input_tokens": {
+          "known_sum": 0,
+          "reason": "missing telemetry propagates",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "output_tokens": {
+          "known_sum": 0,
+          "reason": "missing telemetry propagates",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "total_tokens": {
+          "known_sum": 0,
+          "reason": "input or output telemetry is unknown",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        }
+      },
+      "context": {
+        "cached_input_tokens": {
+          "known_sum": 0,
+          "reason": "missing telemetry propagates",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "input_tokens": {
+          "known_sum": 0,
+          "reason": "missing telemetry propagates",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "output_tokens": {
+          "known_sum": 0,
+          "reason": "missing telemetry propagates",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "total_tokens": {
+          "known_sum": 0,
+          "reason": "input or output telemetry is unknown",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        }
+      },
+      "coordination": {
+        "cached_input_tokens": {
+          "known_sum": 0,
+          "reason": "missing telemetry propagates",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "input_tokens": {
+          "known_sum": 0,
+          "reason": "missing telemetry propagates",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "output_tokens": {
+          "known_sum": 0,
+          "reason": "missing telemetry propagates",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "total_tokens": {
+          "known_sum": 0,
+          "reason": "input or output telemetry is unknown",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        }
+      },
+      "development": {
+        "cached_input_tokens": {
+          "known_sum": 1100,
+          "reason": "counter-domain usage lacks explicit category attribution",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "input_tokens": {
+          "known_sum": 1800,
+          "reason": "counter-domain usage lacks explicit category attribution",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "output_tokens": {
+          "known_sum": 180,
+          "reason": "counter-domain usage lacks explicit category attribution",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "total_tokens": {
+          "known_sum": 1980,
+          "reason": "input or output telemetry is unknown",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        }
+      },
+      "handoff": {
+        "cached_input_tokens": {
+          "known_sum": 0,
+          "reason": "missing telemetry propagates",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "input_tokens": {
+          "known_sum": 0,
+          "reason": "missing telemetry propagates",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "output_tokens": {
+          "known_sum": 0,
+          "reason": "missing telemetry propagates",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "total_tokens": {
+          "known_sum": 0,
+          "reason": "input or output telemetry is unknown",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        }
+      },
+      "manager": {
+        "cached_input_tokens": {
+          "known_sum": 1100,
+          "reason": "counter-domain usage lacks explicit category attribution",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "input_tokens": {
+          "known_sum": 1800,
+          "reason": "counter-domain usage lacks explicit category attribution",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "output_tokens": {
+          "known_sum": 180,
+          "reason": "counter-domain usage lacks explicit category attribution",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "total_tokens": {
+          "known_sum": 1980,
+          "reason": "input or output telemetry is unknown",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        }
+      },
+      "rework": {
+        "cached_input_tokens": {
+          "known_sum": 0,
+          "reason": "missing telemetry propagates",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "input_tokens": {
+          "known_sum": 0,
+          "reason": "missing telemetry propagates",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "output_tokens": {
+          "known_sum": 0,
+          "reason": "missing telemetry propagates",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "total_tokens": {
+          "known_sum": 0,
+          "reason": "input or output telemetry is unknown",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        }
+      },
+      "testing": {
+        "cached_input_tokens": {
+          "known_sum": 500,
+          "reason": null,
+          "state": "measured",
+          "unit": "tokens",
+          "value": 500
+        },
+        "input_tokens": {
+          "known_sum": 700,
+          "reason": null,
+          "state": "measured",
+          "unit": "tokens",
+          "value": 700
+        },
+        "output_tokens": {
+          "known_sum": 90,
+          "reason": null,
+          "state": "measured",
+          "unit": "tokens",
+          "value": 90
+        },
+        "total_tokens": {
+          "known_sum": 790,
+          "reason": "input_tokens + output_tokens",
+          "state": "derived",
+          "unit": "tokens",
+          "value": 790
+        }
+      },
+      "verification": {
+        "cached_input_tokens": {
+          "known_sum": 0,
+          "reason": "missing telemetry propagates",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "input_tokens": {
+          "known_sum": 0,
+          "reason": "missing telemetry propagates",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "output_tokens": {
+          "known_sum": 0,
+          "reason": "missing telemetry propagates",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "total_tokens": {
+          "known_sum": 0,
+          "reason": "input or output telemetry is unknown",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        }
+      },
+      "worker": {
+        "cached_input_tokens": {
+          "known_sum": 500,
+          "reason": null,
+          "state": "measured",
+          "unit": "tokens",
+          "value": 500
+        },
+        "input_tokens": {
+          "known_sum": 700,
+          "reason": null,
+          "state": "measured",
+          "unit": "tokens",
+          "value": 700
+        },
+        "output_tokens": {
+          "known_sum": 90,
+          "reason": null,
+          "state": "measured",
+          "unit": "tokens",
+          "value": 90
+        },
+        "total_tokens": {
+          "known_sum": 790,
+          "reason": "input_tokens + output_tokens",
+          "state": "derived",
+          "unit": "tokens",
+          "value": 790
+        }
+      }
+    },
+    "by_model": [
+      {
+        "dimensions": {
+          "model_id": "gpt-worker",
+          "model_version": "2026-08",
+          "provider": "codex"
+        },
+        "usage": {
+          "cached_input_tokens": {
+            "known_sum": 500,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 500
+          },
+          "input_tokens": {
+            "known_sum": 700,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 700
+          },
+          "output_tokens": {
+            "known_sum": 90,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 90
+          },
+          "total_tokens": {
+            "known_sum": 790,
+            "reason": "input_tokens + output_tokens",
+            "state": "derived",
+            "unit": "tokens",
+            "value": 790
+          }
+        }
+      },
+      {
+        "dimensions": {
+          "model_id": "unknown",
+          "model_version": "unknown",
+          "provider": "codex"
+        },
+        "usage": {
+          "cached_input_tokens": {
+            "known_sum": 1100,
+            "reason": "counter-domain usage lacks explicit attribution for this split",
+            "state": "unknown",
+            "unit": "tokens",
+            "value": null
+          },
+          "input_tokens": {
+            "known_sum": 1800,
+            "reason": "counter-domain usage lacks explicit attribution for this split",
+            "state": "unknown",
+            "unit": "tokens",
+            "value": null
+          },
+          "output_tokens": {
+            "known_sum": 180,
+            "reason": "counter-domain usage lacks explicit attribution for this split",
+            "state": "unknown",
+            "unit": "tokens",
+            "value": null
+          },
+          "total_tokens": {
+            "known_sum": 1980,
+            "reason": "input or output telemetry is unknown",
+            "state": "unknown",
+            "unit": "tokens",
+            "value": null
+          }
+        }
+      }
+    ],
+    "by_model_and_role": [
+      {
+        "dimensions": {
+          "agent_role": "worker",
+          "model_id": "gpt-worker",
+          "model_version": "2026-08",
+          "provider": "codex"
+        },
+        "usage": {
+          "cached_input_tokens": {
+            "known_sum": 500,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 500
+          },
+          "input_tokens": {
+            "known_sum": 700,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 700
+          },
+          "output_tokens": {
+            "known_sum": 90,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 90
+          },
+          "total_tokens": {
+            "known_sum": 790,
+            "reason": "input_tokens + output_tokens",
+            "state": "derived",
+            "unit": "tokens",
+            "value": 790
+          }
+        }
+      },
+      {
+        "dimensions": {
+          "agent_role": "unknown",
+          "model_id": "unknown",
+          "model_version": "unknown",
+          "provider": "codex"
+        },
+        "usage": {
+          "cached_input_tokens": {
+            "known_sum": 1100,
+            "reason": "counter-domain usage lacks explicit attribution for this split",
+            "state": "unknown",
+            "unit": "tokens",
+            "value": null
+          },
+          "input_tokens": {
+            "known_sum": 1800,
+            "reason": "counter-domain usage lacks explicit attribution for this split",
+            "state": "unknown",
+            "unit": "tokens",
+            "value": null
+          },
+          "output_tokens": {
+            "known_sum": 180,
+            "reason": "counter-domain usage lacks explicit attribution for this split",
+            "state": "unknown",
+            "unit": "tokens",
+            "value": null
+          },
+          "total_tokens": {
+            "known_sum": 1980,
+            "reason": "input or output telemetry is unknown",
+            "state": "unknown",
+            "unit": "tokens",
+            "value": null
+          }
+        }
+      }
+    ],
+    "by_model_and_stage": [
+      {
+        "dimensions": {
+          "model_id": "gpt-worker",
+          "model_version": "2026-08",
+          "provider": "codex",
+          "stage": "testing"
+        },
+        "usage": {
+          "cached_input_tokens": {
+            "known_sum": 500,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 500
+          },
+          "input_tokens": {
+            "known_sum": 700,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 700
+          },
+          "output_tokens": {
+            "known_sum": 90,
+            "reason": null,
+            "state": "measured",
+            "unit": "tokens",
+            "value": 90
+          },
+          "total_tokens": {
+            "known_sum": 790,
+            "reason": "input_tokens + output_tokens",
+            "state": "derived",
+            "unit": "tokens",
+            "value": 790
+          }
+        }
+      },
+      {
+        "dimensions": {
+          "model_id": "unknown",
+          "model_version": "unknown",
+          "provider": "codex",
+          "stage": "unknown"
+        },
+        "usage": {
+          "cached_input_tokens": {
+            "known_sum": 1100,
+            "reason": "counter-domain usage lacks explicit attribution for this split",
+            "state": "unknown",
+            "unit": "tokens",
+            "value": null
+          },
+          "input_tokens": {
+            "known_sum": 1800,
+            "reason": "counter-domain usage lacks explicit attribution for this split",
+            "state": "unknown",
+            "unit": "tokens",
+            "value": null
+          },
+          "output_tokens": {
+            "known_sum": 180,
+            "reason": "counter-domain usage lacks explicit attribution for this split",
+            "state": "unknown",
+            "unit": "tokens",
+            "value": null
+          },
+          "total_tokens": {
+            "known_sum": 1980,
+            "reason": "input or output telemetry is unknown",
+            "state": "unknown",
+            "unit": "tokens",
+            "value": null
+          }
+        }
+      }
+    ],
+    "by_provider": [
+      {
+        "dimensions": {
+          "provider": "codex"
+        },
+        "usage": {
+          "cached_input_tokens": {
+            "known_sum": 1600,
+            "reason": null,
+            "state": "derived",
+            "unit": "tokens",
+            "value": 1600
+          },
+          "input_tokens": {
+            "known_sum": 2500,
+            "reason": null,
+            "state": "derived",
+            "unit": "tokens",
+            "value": 2500
+          },
+          "output_tokens": {
+            "known_sum": 270,
+            "reason": null,
+            "state": "derived",
+            "unit": "tokens",
+            "value": 270
+          },
+          "total_tokens": {
+            "known_sum": 2770,
+            "reason": "input_tokens + output_tokens",
+            "state": "derived",
+            "unit": "tokens",
+            "value": 2770
+          }
+        }
+      }
+    ],
+    "by_runtime": [
+      {
+        "dimensions": {
+          "runtime": "codex-desktop"
+        },
+        "usage": {
+          "cached_input_tokens": {
+            "known_sum": 1600,
+            "reason": null,
+            "state": "derived",
+            "unit": "tokens",
+            "value": 1600
+          },
+          "input_tokens": {
+            "known_sum": 2500,
+            "reason": null,
+            "state": "derived",
+            "unit": "tokens",
+            "value": 2500
+          },
+          "output_tokens": {
+            "known_sum": 270,
+            "reason": null,
+            "state": "derived",
+            "unit": "tokens",
+            "value": 270
+          },
+          "total_tokens": {
+            "known_sum": 2770,
+            "reason": "input_tokens + output_tokens",
+            "state": "derived",
+            "unit": "tokens",
+            "value": 2770
+          }
+        }
+      }
+    ],
+    "canonical_usage": {
+      "cached_input_tokens": {
+        "known_sum": 1600,
+        "reason": null,
+        "state": "derived",
+        "unit": "tokens",
+        "value": 1600
+      },
+      "input_tokens": {
+        "known_sum": 2500,
+        "reason": null,
+        "state": "derived",
+        "unit": "tokens",
+        "value": 2500
+      },
+      "output_tokens": {
+        "known_sum": 270,
+        "reason": null,
+        "state": "derived",
+        "unit": "tokens",
+        "value": 270
+      },
+      "total_tokens": {
+        "known_sum": 2770,
+        "reason": "input_tokens + output_tokens",
+        "state": "derived",
+        "unit": "tokens",
+        "value": 2770
+      }
+    },
+    "estimated_monetary_cost": {
+      "known_sum": null,
+      "reason": "no explicit versioned pricing evidence",
+      "state": "unknown",
+      "unit": "currency",
+      "value": null
+    },
+    "model_capability_annotations": [],
+    "model_switches": [],
+    "observation_plan": {
+      "domains": [
+        {
+          "attributable_dimensions": [
+            "provider",
+            "runtime"
+          ],
+          "attribution_scope": "unknown",
+          "domain_id": "counter/roi-demo/codex/codex-desktop/s1/provider-session-total",
+          "event_ids": [
+            "roi-demo/codex/codex-desktop/s1/m1",
+            "roi-demo/codex/codex-desktop/s1/m2"
+          ],
+          "reasons": [],
+          "selected_event_ids": [
+            "roi-demo/codex/codex-desktop/s1/m1",
+            "roi-demo/codex/codex-desktop/s1/m2"
+          ],
+          "state": "selected",
+          "usage_semantics": [
+            "cumulative_counter"
+          ]
+        },
+        {
+          "attributable_dimensions": [
+            "provider",
+            "runtime",
+            "model_id",
+            "model_version",
+            "agent_role",
+            "stage",
+            "categories"
+          ],
+          "attribution_scope": "event_dimensions",
+          "domain_id": "event/roi-demo/codex/codex-desktop/s2/w1",
+          "event_ids": [
+            "roi-demo/codex/codex-desktop/s2/w1"
+          ],
+          "reasons": [],
+          "selected_event_ids": [
+            "roi-demo/codex/codex-desktop/s2/w1"
+          ],
+          "state": "selected",
+          "usage_semantics": [
+            "event_delta"
+          ]
+        }
+      ],
+      "selected_event_ids": [
+        "roi-demo/codex/codex-desktop/s1/m1",
+        "roi-demo/codex/codex-desktop/s1/m2",
+        "roi-demo/codex/codex-desktop/s2/w1"
+      ]
+    },
+    "unknown_model_usage": {
+      "cached_input_tokens": {
+        "known_sum": 1100,
+        "reason": "model attribution is unknown",
+        "state": "unknown",
+        "unit": "tokens",
+        "value": null
+      },
+      "input_tokens": {
+        "known_sum": 1800,
+        "reason": "model attribution is unknown",
+        "state": "unknown",
+        "unit": "tokens",
+        "value": null
+      },
+      "output_tokens": {
+        "known_sum": 180,
+        "reason": "model attribution is unknown",
+        "state": "unknown",
+        "unit": "tokens",
+        "value": null
+      },
+      "total_tokens": {
+        "known_sum": 1980,
+        "reason": "input or output telemetry is unknown",
+        "state": "unknown",
+        "unit": "tokens",
+        "value": null
+      }
+    }
+  },
+  "authorization_effect": "none",
+  "budget": {
+    "money_currency": "USD",
+    "money_limit": 2.0,
+    "reasons": [
+      "实际 2770 tokens 未超过预算 10000",
+      "真实账单 1.25 USD 未超过预算 2 USD"
+    ],
+    "status": "within",
+    "token_limit": 10000
+  },
+  "business_outcome": {
+    "accepted_business_slice": true,
+    "accepted_slice_id": "slice-1",
+    "basis": "指定 slice 的显式、未过期且一致的验收证据",
+    "state": "measured"
+  },
+  "disclaimers": [
+    "本报告工具没有管理权限，也不会自行安装或启用其他组件。",
+    "provider、runtime、model 与 agent role 是不同维度；provider-specific token 不强行等同。",
+    "cached input 与累计 input 不直接换算真实费用。",
+    "模型能力只展示显式、版本化 capability profile 注释，不评分、不调度、不建议自动替换。",
+    "换新会话是否节省总 Token 尚未证明；单任务数据不能作为经济 A/B。",
+    "报告不调度 Agent，不唤醒模型，不创建或切换任务，不改变 gate、权限、测试、审计或任务终止。"
+  ],
+  "evidence": {
+    "confidence": "high",
+    "confidence_reasons": [
+      "telemetry、账单/预算、验收和四轴证据均完整且无 lineage/reset 歧义"
+    ],
+    "diagnostics": {
+      "billing_overlap_pairs": [],
+      "counter_ambiguities": 0,
+      "counter_resets_detected": 0,
+      "duplicate_bills_ignored": 0,
+      "duplicate_events_ignored": 0,
+      "duplicate_pricing_ignored": 0,
+      "filtered_other_task": {
+        "bills": 0,
+        "capabilities": 0,
+        "events": 0,
+        "pricing": 0,
+        "receipts": 0
+      },
+      "invalid_time_records": [],
+      "rejected_billing_records": [],
+      "rejected_capability_profiles": [],
+      "rejected_missing_task_allocation": {
+        "bills": 0,
+        "capabilities": 0,
+        "events": 0,
+        "pricing": 0,
+        "receipts": 0
+      },
+      "rejected_pricing_records": []
+    },
+    "four_axes": {
+      "business": "accepted",
+      "code": "pass",
+      "runtime": "candidate-only",
+      "tests": "pass"
+    },
+    "four_axis_assessment": {
+      "axes": {
+        "business": "accepted",
+        "code": "pass",
+        "runtime": "candidate-only",
+        "tests": "pass"
+      },
+      "reasons": [],
+      "state": "measured"
+    },
+    "sources": [
+      {
+        "collected_at": "2026-08-11T04:55:42.837364Z",
+        "mtime_ns": 1786422680544826815,
+        "path": "fixture://token-roi-report/complete-telemetry.json",
+        "sha256": "65373aad5c44956a6136bcaae4ecf31ec2f4a8efe8da08ab6f151f883c0fafe8",
+        "size_bytes": 2881
+      }
+    ]
+  },
+  "identity": {
+    "generated_at": "2026-08-10T02:00:00Z",
+    "project": "token-roi-candidate",
+    "stable_task_id": "roi-demo"
+  },
+  "lineage": {
+    "counter_ambiguities": 0,
+    "counter_resets_detected": 0,
+    "economic_ab_eligibility_reasons": [
+      "本报告只观察一个 stable_task_id，不能自行证明真实独立匹配 A/B",
+      "A/B 必须按 stable_task_id 与 accepted business slice 比较，不能按 session/reentry 数量比较"
+    ],
+    "economic_ab_eligible": false,
+    "providers": [
+      "codex"
+    ],
+    "runtimes": [
+      "codex-desktop"
+    ],
+    "sessions": [
+      {
+        "adapter_name": "codex-lifecycle-contract",
+        "adapter_version": "0.3",
+        "agent_role": "manager",
+        "forked_from_id": null,
+        "lineage_type": "root",
+        "model_id": "gpt-example",
+        "model_version": "2026-08",
+        "parent_session_id": null,
+        "provider": "codex",
+        "runtime": "codex-desktop",
+        "session_id": "s1"
+      },
+      {
+        "adapter_name": "codex-lifecycle-contract",
+        "adapter_version": "0.3",
+        "agent_role": "worker",
+        "forked_from_id": null,
+        "lineage_type": "root",
+        "model_id": "gpt-worker",
+        "model_version": "2026-08",
+        "parent_session_id": null,
+        "provider": "codex",
+        "runtime": "codex-desktop",
+        "session_id": "s2"
+      }
+    ],
+    "subagent_or_fork_present": false
+  },
+  "plan": {
+    "model_seats": [
+      {
+        "agent_role": "manager",
+        "model": "gpt-example"
+      },
+      {
+        "agent_role": "worker",
+        "model": "gpt-worker"
+      }
+    ],
+    "size_tier": "small",
+    "stages": [
+      "development",
+      "testing"
+    ]
+  },
+  "recommendations": [
+    "如需接入新的 runtime，先提供版本化 telemetry 样本并通过适配器回归。"
+  ],
+  "report_only": true,
+  "schema_version": "token-roi-report.v0.4"
+}

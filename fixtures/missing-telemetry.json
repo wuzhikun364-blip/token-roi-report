@@ -1,0 +1,6 @@
+[
+  {"report_type":"session-token-report","provider":"codex","task_id":"roi-missing","task_allocation":{"stable_task_id":"roi-missing","method":"explicit-fixture"},"session":{"session_id":"missing-s1","agent_role":"manager"},"runtime":"codex-cli","stage":"development","usage_semantics":"event_delta","usage_attribution_scope":"event_dimensions","occurred_at":"2026-08-10T00:00:00Z","usage":{"input_tokens":1200,"cached_input_tokens":900}},
+  {"schema":"token-roi-lifecycle-evidence.v0.4","provider":"openhands","stable_task_id":"roi-missing","task_allocation":{"stable_task_id":"roi-missing","method":"explicit-fixture"},"runtime":"openhands","agent_role":"worker","session_id":"missing-s2","lineage_type":"root","event_kind":"model_usage","usage_semantics":"event_delta","occurred_at":"2026-08-10T00:01:00Z"},
+  {"evidence_type":"handoff","task_id":"roi-missing","task_allocation":{"stable_task_id":"roi-missing","method":"explicit-fixture"},"session_id":"missing-s1","event_id":"handoff-only","status":"received"},
+  {"evidence_type":"bootstrap","task_id":"roi-missing","task_allocation":{"stable_task_id":"roi-missing","method":"explicit-fixture"},"session_id":"missing-s2","event_id":"bootstrap-only","status":"complete"}
+]

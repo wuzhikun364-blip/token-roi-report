@@ -1,0 +1,47 @@
+name: Bug report
+description: Report a reproducible accounting, rendering, schema, or integrity problem.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Do not upload credentials, private telemetry, real session IDs, or private repository identifiers. Use synthetic evidence only.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: v0.7.0-alpha
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Token accounting
+        - Worktree/session accounting
+        - Report rendering or localization
+        - Schema validation
+        - Archive or report-suite verification
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal synthetic reproduction
+      description: Include the command, synthetic input, expected result, and actual result.
+    validations:
+      required: true
+  - type: textarea
+    id: boundary
+    attributes:
+      label: Evidence and unknown handling
+      description: State which fields were measured, derived, estimated, or unknown.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy confirmation
+      options:
+        - label: I removed credentials, absolute user paths, real session IDs, private repository names, and owner/lease references.
+          required: true

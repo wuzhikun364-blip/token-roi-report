@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "candidate://token-roi-report/schemas/token-roi-input.v0.4.json",
+  "title": "Provider-neutral Token ROI normalized input v0.4",
+  "type": "object",
+  "required": ["schema_version", "report_only", "action_capabilities", "authorization_effect", "identity", "plan", "accepted_slice_id", "evidence_as_of", "events", "receipts", "authoritative_bills", "pricing_records", "capability_profiles", "sources", "diagnostics"],
+  "properties": {
+    "schema_version": {"const": "token-roi-input.v0.4"},
+    "report_only": {"const": true},
+    "action_capabilities": {"type": "array", "maxItems": 0},
+    "authorization_effect": {"const": "none"},
+    "identity": {
+      "type": "object",
+      "required": ["stable_task_id", "project"],
+      "properties": {
+        "stable_task_id": {"type": "string", "minLength": 1},
+        "project": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "plan": {
+      "type": "object",
+      "required": ["size_tier", "stages", "model_seats", "token_budget", "money_budget", "money_budget_currency"],
+      "properties": {
+        "size_tier": {"enum": ["tiny", "small", "medium", "large", "unknown"]},
+        "stages": {"type": "array", "items": {"type": "string"}},
+        "model_seats": {"type": "array", "items": {"$ref": "#/$defs/modelSeat"}},
+        "token_budget": {"type": ["integer", "null"], "minimum": 0},
+        "money_budget": {"type": ["number", "null"], "minimum": 0},
+        "money_budget_currency": {"type": ["string", "null"], "minLength": 1}
+      },
+      "allOf": [{
+        "if": {"properties": {"money_budget": {"type": "number"}}, "required": ["money_budget"]},
+        "then": {"properties": {"money_budget_currency": {"type": "string", "minLength": 1}}}
+      }],
+      "additionalProperties": false
+    },
+    "accepted_slice_id": {"type": ["string", "null"], "minLength": 1},
+    "evidence_as_of": {"type": ["string", "null"], "format": "date-time"},
+    "events": {"type": "array", "items": {"$ref": "#/$defs/event"}},
+    "receipts": {"type": "array", "items": {"$ref": "#/$defs/receipt"}},
+    "authoritative_bills": {"type": "array", "items": {"$ref": "#/$defs/bill"}},
+    "pricing_records": {"type": "array", "items": {"$ref": "#/$defs/price"}},
+    "capability_profiles": {"type": "array", "items": {"$ref": "#/$defs/capability"}},
+    "sources": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/source"}},
+    "diagnostics": {"$ref": "#/$defs/diagnostics"}
+  },
+  "$defs": {
+    "modelSeat": {
+      "type": "object", "required": ["agent_role", "model"],
+      "properties": {"agent_role": {"type": "string", "minLength": 1}, "model": {"type": ["string", "null"]}},
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object", "required": ["path", "size_bytes", "mtime_ns", "sha256", "collected_at"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1}, "size_bytes": {"type": "integer", "minimum": 0},
+        "mtime_ns": {"type": "integer", "minimum": 0}, "sha256": {"type": "string", "pattern": "^[0-9a-fA-F]{64}$"},
+        "collected_at": {"type": "string", "format": "date-time"}
+      }, "additionalProperties": false
+    },
+    "sourceRef": {
+      "type": "object", "required": ["path_or_uri", "sha256", "collected_at"],
+      "properties": {
+        "path_or_uri": {"type": "string", "minLength": 1}, "sha256": {"type": "string", "pattern": "^[0-9a-fA-F]{64}$"},
+        "collected_at": {"type": "string", "format": "date-time"}, "record_index": {"type": "integer", "minimum": 1}
+      }, "additionalProperties": false
+    },
+    "observation": {
+      "type": "object", "required": ["value", "state"],
+      "properties": {
+        "value": {"type": ["integer", "null"], "minimum": 0},
+        "state": {"enum": ["measured", "derived", "estimated", "unknown"]}
+      },
+      "allOf": [{"if": {"properties": {"state": {"const": "unknown"}}}, "then": {"properties": {"value": {"type": "null"}}}}],
+      "additionalProperties": false
+    },
+    "usage": {
+      "type": "object", "required": ["input_tokens", "cached_input_tokens", "output_tokens"],
+      "properties": {
+        "input_tokens": {"$ref": "#/$defs/observation"}, "cached_input_tokens": {"$ref": "#/$defs/observation"},
+        "output_tokens": {"$ref": "#/$defs/observation"}
+      }, "additionalProperties": false
+    },
+    "event": {
+      "type": "object",
+      "required": ["event_id", "model_call_id", "source_event_id", "stable_task_id", "provider", "runtime", "agent_role", "model_id", "model_version", "service_tier", "reasoning_effort", "inference_profile", "endpoint", "batch_mode", "region", "session_id", "parent_session_id", "forked_from_id", "lineage_type", "stage", "event_kind", "categories", "usage_semantics", "usage_attribution_scope", "bucket_semantics", "bucket_semantics_version", "bucket_semantics_source", "usage", "evidence_state", "provider_specific_usage", "counter_sequence", "counter_reset_id", "counter_domain_id", "terminal_snapshot_id", "terminal_snapshot_sequence", "counter_reset_detected", "counter_ambiguity", "occurred_at", "adapter_name", "adapter_version", "adapter_maturity", "source"],
+      "properties": {
+        "event_id": {"type": "string", "minLength": 1}, "model_call_id": {"type": "string", "minLength": 1},
+        "source_event_id": {"type": "string", "minLength": 1}, "stable_task_id": {"type": "string", "minLength": 1},
+        "provider": {"type": "string", "minLength": 1}, "runtime": {"type": "string", "minLength": 1},
+        "agent_role": {"type": "string", "minLength": 1}, "model_id": {"type": "string", "minLength": 1},
+        "model_version": {"type": "string", "minLength": 1}, "service_tier": {"type": "string", "minLength": 1},
+        "reasoning_effort": {"type": "string", "minLength": 1}, "inference_profile": {"type": "string", "minLength": 1},
+        "endpoint": {"type": "string", "minLength": 1}, "batch_mode": {"type": "string", "minLength": 1}, "region": {"type": "string", "minLength": 1},
+        "session_id": {"type": "string", "minLength": 1},
+        "parent_session_id": {"type": ["string", "null"]}, "forked_from_id": {"type": ["string", "null"]},
+        "lineage_type": {"type": "string", "minLength": 1}, "stage": {"type": "string", "minLength": 1},
+        "event_kind": {"type": "string", "minLength": 1},
+        "categories": {"type": "array", "uniqueItems": true, "items": {"enum": ["manager", "worker", "development", "testing", "audit", "verification", "rework", "coordination", "context", "handoff", "bootstrap", "artifact_reread"]}},
+        "usage_semantics": {"enum": ["event_delta", "cumulative_counter", "terminal_total"]},
+        "usage_attribution_scope": {"enum": ["event_dimensions", "counter_domain", "unknown"]},
+        "bucket_semantics": {"enum": ["input_excludes_cached", "input_includes_cached", "unknown"]},
+        "bucket_semantics_version": {"type": "string", "minLength": 1}, "bucket_semantics_source": {"type": "string", "minLength": 1},
+        "usage": {"$ref": "#/$defs/usage"}, "evidence_state": {"enum": ["measured", "derived", "estimated", "unknown"]},
+        "provider_specific_usage": {"type": "object"},
+        "counter_sequence": {"type": ["integer", "null"], "minimum": 0}, "counter_reset_id": {"type": ["string", "null"]},
+        "counter_domain_id": {"type": ["string", "null"]}, "terminal_snapshot_id": {"type": ["string", "null"]},
+        "terminal_snapshot_sequence": {"type": ["integer", "null"], "minimum": 0},
+        "counter_reset_detected": {"type": "boolean"}, "counter_ambiguity": {"type": "boolean"},
+        "occurred_at": {"type": ["string", "null"], "format": "date-time"},
+        "adapter_name": {"type": "string", "minLength": 1}, "adapter_version": {"type": "string", "minLength": 1}, "adapter_maturity": {"const": "generic_contract"},
+        "source": {"$ref": "#/$defs/sourceRef"}
+      },
+      "allOf": [{
+        "if": {"properties": {"usage_semantics": {"const": "terminal_total"}}, "required": ["usage_semantics"]},
+        "then": {
+          "properties": {
+            "counter_domain_id": {"type": "string", "minLength": 1},
+            "terminal_snapshot_id": {"type": "string", "minLength": 1},
+            "terminal_snapshot_sequence": {"type": "integer", "minimum": 0}
+          }
+        }
+      }],
+      "additionalProperties": false
+    },
+    "receipt": {
+      "type": "object", "required": ["kind", "stable_task_id", "status", "evidence_at", "evidence_version", "evidence_hash", "valid_until", "temporal_errors", "source"],
+      "properties": {
+        "kind": {"enum": ["checkpoint", "handoff", "bootstrap", "artifact_read", "artifact_reread", "test", "testing", "audit", "verification", "four_axis", "business_acceptance"]},
+        "stable_task_id": {"type": "string", "minLength": 1}, "status": {}, "source": {"$ref": "#/$defs/sourceRef"},
+        "axes": {"type": "object"}, "accepted": {"type": ["boolean", "null"]}, "slice_id": {"type": ["string", "null"]},
+        "evidence_at": {"type": ["string", "null"], "format": "date-time"}, "evidence_version": {"type": ["string", "null"]},
+        "evidence_hash": {"type": ["string", "null"]}, "valid_until": {"type": ["string", "null"], "format": "date-time"},
+        "temporal_errors": {"type": "array", "items": {"type": "string"}}
+      }, "additionalProperties": false
+    },
+    "bill": {
+      "type": "object", "required": ["bill_id", "stable_task_id", "billing_source", "pricing_version", "period_start", "period_end", "currency", "amount", "state", "allocation_method", "source"],
+      "properties": {
+        "bill_id": {"type": "string", "minLength": 1}, "stable_task_id": {"type": "string", "minLength": 1},
+        "billing_source": {"type": "string", "minLength": 1}, "pricing_version": {"type": "string", "minLength": 1},
+        "period_start": {"type": "string", "format": "date-time"}, "period_end": {"type": "string", "format": "date-time"},
+        "currency": {"type": "string", "minLength": 1}, "amount": {"type": "number", "minimum": 0},
+        "state": {"const": "measured"}, "allocation_method": {"type": "string", "minLength": 1}, "source": {"$ref": "#/$defs/sourceRef"}
+      }, "additionalProperties": false
+    },
+    "price": {
+      "type": "object",
+      "required": ["pricing_id", "stable_task_id", "provider", "model_id", "pricing_version", "effective_start", "effective_end", "currency", "input_price_per_million", "cached_input_price_per_million", "output_price_per_million", "pricing_scope", "pricing_scope_version", "rate_dimensions_complete", "state", "source"],
+      "properties": {
+        "pricing_id": {"type": "string", "minLength": 1}, "stable_task_id": {"type": "string", "minLength": 1},
+        "provider": {"type": "string", "minLength": 1}, "model_id": {"type": "string", "minLength": 1},
+        "pricing_version": {"type": "string", "minLength": 1}, "effective_start": {"type": "string", "format": "date-time"},
+        "effective_end": {"type": ["string", "null"], "format": "date-time"}, "currency": {"type": "string", "minLength": 1},
+        "input_price_per_million": {"type": "number", "minimum": 0}, "cached_input_price_per_million": {"type": "number", "minimum": 0},
+        "output_price_per_million": {"type": "number", "minimum": 0},
+        "pricing_scope": {"type": "object", "required": ["dimensions", "values"], "properties": {"dimensions": {"type": "array", "minItems": 7, "maxItems": 7, "uniqueItems": true, "prefixItems": [{"const":"provider"},{"const":"model_id"},{"const":"model_version"},{"const":"service_tier"},{"const":"endpoint"},{"const":"batch_mode"},{"const":"region"}], "items": false}, "values": {"type": "object", "required":["provider","model_id","model_version","service_tier","endpoint","batch_mode","region"], "properties":{"provider":{"type":"string"},"model_id":{"type":"string"},"model_version":{"type":"string"},"service_tier":{"type":"string"},"endpoint":{"type":"string"},"batch_mode":{"type":"string"},"region":{"type":"string"}}, "additionalProperties": false}}, "additionalProperties": false},
+        "pricing_scope_version": {"type": "string", "minLength": 1}, "rate_dimensions_complete": {"const": true},
+        "state": {"const": "measured"}, "source": {"$ref": "#/$defs/sourceRef"}
+      }, "additionalProperties": false
+    },
+    "capability": {
+      "type": "object", "required": ["stable_task_id", "provider", "model_id", "model_version", "profile_version", "effective_at", "source_reference", "annotations", "state", "source"],
+      "properties": {"stable_task_id": {"type": "string", "minLength": 1}, "provider": {"type": "string", "minLength": 1}, "model_id": {"type": "string", "minLength": 1}, "model_version": {"type": "string", "minLength": 1}, "profile_version": {"type": "string", "minLength": 1}, "effective_at": {"type": "string", "format": "date-time"}, "source_reference": {"type": "string", "minLength": 1}, "annotations": {"type": "object"}, "state": {"const": "measured"}, "source": {"$ref": "#/$defs/sourceRef"}},
+      "additionalProperties": false
+    },
+    "diagnostics": {
+      "type": "object", "required": ["duplicate_events_ignored", "duplicate_bills_ignored", "duplicate_pricing_ignored", "counter_resets_detected", "counter_ambiguities", "billing_overlap_pairs", "rejected_billing_records", "rejected_pricing_records", "rejected_capability_profiles", "rejected_missing_task_allocation", "invalid_time_records", "filtered_other_task"],
+      "properties": {
+        "duplicate_events_ignored": {"type": "integer", "minimum": 0}, "duplicate_bills_ignored": {"type": "integer", "minimum": 0},
+        "duplicate_pricing_ignored": {"type": "integer", "minimum": 0},
+        "counter_resets_detected": {"type": "integer", "minimum": 0}, "counter_ambiguities": {"type": "integer", "minimum": 0},
+        "billing_overlap_pairs": {"type": "array", "items": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "string"}}},
+        "rejected_billing_records": {"type": "array", "items": {"type": "string"}},
+        "rejected_pricing_records": {"type": "array", "items": {"type": "string"}},
+        "rejected_capability_profiles": {"type": "array", "items": {"type": "string"}},
+        "invalid_time_records": {"type": "array", "items": {"type": "string"}},
+        "rejected_missing_task_allocation": {"$ref": "#/$defs/taskCounters"},
+        "filtered_other_task": {
+          "$ref": "#/$defs/taskCounters"
+        }
+      }, "additionalProperties": false
+    },
+    "taskCounters": {
+      "type": "object", "required": ["events", "receipts", "bills", "pricing", "capabilities"],
+      "properties": {"events": {"type": "integer", "minimum": 0}, "receipts": {"type": "integer", "minimum": 0}, "bills": {"type": "integer", "minimum": 0}, "pricing": {"type": "integer", "minimum": 0}, "capabilities": {"type": "integer", "minimum": 0}},
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,59 @@
+{
+  "action_capabilities": [],
+  "authorization_effect": "none",
+  "language": "zh-CN",
+  "normalized_input": {
+    "artifact_name": "normalized-input.json",
+    "sha256": "9ea4a64e274627c60daacfbe6681e29974b8ca63c0812da2aa83bd8ba1b0bf5c",
+    "size_bytes": 4514
+  },
+  "observed_as_of": "2026-08-10T02:30:00Z",
+  "report_family_id": "955dbf89ad2020ac923721267a75a171b3302c85f25c06cffe0b266416459011",
+  "report_only": true,
+  "report_trigger": "stage_exit",
+  "reports": {
+    "full": {
+      "canonical_report_sha256": "7a7c95810a6aae9a65639a259946ce5bd3eccaf0825ffc433ad260a3b9fa15f5",
+      "json": {
+        "artifact_name": "955dbf89ad2020ac923721267a75a171b3302c85f25c06cffe0b266416459011.zh-CN.full.json",
+        "sha256": "59abdc38a5c1de17adc0f657938d194bea289946d4acf40b71e834e6e81b4a98",
+        "size_bytes": 41176
+      },
+      "markdown": {
+        "artifact_name": "955dbf89ad2020ac923721267a75a171b3302c85f25c06cffe0b266416459011.zh-CN.full.md",
+        "sha256": "6e191c31435eb813528f4ed62a40d6bb959ab60c890e907d2df423e280d68dfa",
+        "size_bytes": 3030
+      }
+    },
+    "report_log": {
+      "canonical_report_sha256": "8d101aae2cc04111e6637ec3e78ed202a77225e4117050410fc5e8da248445f8",
+      "json": {
+        "artifact_name": "955dbf89ad2020ac923721267a75a171b3302c85f25c06cffe0b266416459011.zh-CN.report_log.json",
+        "sha256": "92cc18406b158f58ec41aec4295c721e640df352a1aca6f5c8d97710d44bcf65",
+        "size_bytes": 10824
+      },
+      "markdown": {
+        "artifact_name": "955dbf89ad2020ac923721267a75a171b3302c85f25c06cffe0b266416459011.zh-CN.report_log.md",
+        "sha256": "88a073d4031f937a0b86ec2c425c98229fb99bdf0a8400529f11d5831c666630",
+        "size_bytes": 712
+      }
+    },
+    "session_short": {
+      "canonical_report_sha256": "1129ae9ce7468fcbd903590b34e517a64b146ff3fdabaf10ce2dd8691087f3b8",
+      "json": {
+        "artifact_name": "955dbf89ad2020ac923721267a75a171b3302c85f25c06cffe0b266416459011.zh-CN.session_short.json",
+        "sha256": "1d0d295bd93735f50e53ee455a61886bbfec00296000bec03e74554bb179a800",
+        "size_bytes": 10690
+      },
+      "markdown": {
+        "artifact_name": "955dbf89ad2020ac923721267a75a171b3302c85f25c06cffe0b266416459011.zh-CN.session_short.md",
+        "sha256": "27acfe9742935258e5e50c40e859e1ebebc8351b2ab97f7e84823627475169e9",
+        "size_bytes": 1294
+      }
+    }
+  },
+  "schema_version": "worktree-report-suite-index.v0.7",
+  "source_evidence_sha256": "4e39ec24657c1fa9348762325ccc084a48d37c50ed01365057c8264f31d366c8",
+  "stable_task_id": "roi-demo",
+  "token_roi_report_sha256": "06e3f02a3b50a9acb11d13b1ea5c94e965e7654d78304ccde16186d23a6aa4d0"
+}

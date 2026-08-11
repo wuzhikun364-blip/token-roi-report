@@ -1,0 +1,34 @@
+[
+  {
+    "schema_version": "worktree-session-snapshot.v0.5", "snapshot_type": "worktree_session_snapshot",
+    "stable_task_id": "roi-demo", "task_allocation": {"stable_task_id": "roi-demo"}, "snapshot_id": "snap-s1-old", "observed_at": "2026-08-10T01:00:00Z",
+    "task_thread_id": "thread-root-public", "parent_thread_id": null, "session_id": "s1", "provider": "codex", "runtime": "codex-desktop", "model_id": "gpt-5.6-sol", "model_version": "unknown", "service_tier": "priority", "reasoning_effort": "high", "inference_profile": "sol",
+    "agent_id": "agent-manager-public", "agent_role": "manager", "stage": "development", "task_state": "active",
+    "worktree_id": "wt-public-a", "worktree_path": "<redacted>/worktrees/example-a", "repo_root": "<redacted>/repos/example", "branch": "feature/example", "head_sha": "1111111", "dirty": true,
+    "owner_ref": "owner-public-a", "lease_ref": "lease-public-a", "evidence_freshness": {"state": "measured", "valid_until": "2026-08-10T03:00:00Z"}, "adapter_name": "generic-worktree-snapshot", "adapter_version": "0.5"
+  },
+  {
+    "schema_version": "worktree-session-snapshot.v0.5", "snapshot_type": "worktree_session_snapshot",
+    "stable_task_id": "roi-demo", "task_allocation": {"stable_task_id": "roi-demo"}, "snapshot_id": "snap-s1-new", "observed_at": "2026-08-10T02:00:00Z",
+    "task_thread_id": "thread-root-public", "parent_thread_id": null, "session_id": "s1", "provider": "codex", "runtime": "codex-desktop", "model_id": "gpt-5.6-sol", "model_version": "unknown", "service_tier": "priority", "reasoning_effort": "high", "inference_profile": "sol",
+    "agent_id": "agent-manager-public", "agent_role": "manager", "stage": "verification", "task_state": "blocked",
+    "worktree_id": "wt-public-a", "worktree_path": "<redacted>/worktrees/example-a", "repo_root": "<redacted>/repos/example", "branch": "feature/example", "head_sha": "2222222", "dirty": false,
+    "owner_ref": "owner-public-a", "lease_ref": "lease-public-a", "evidence_freshness": {"state": "measured", "valid_until": "2026-08-10T04:00:00Z"}, "adapter_name": "generic-worktree-snapshot", "adapter_version": "0.5"
+  },
+  {
+    "schema_version": "worktree-session-snapshot.v0.5", "snapshot_type": "worktree_session_snapshot",
+    "stable_task_id": "roi-demo", "task_allocation": {"stable_task_id": "roi-demo"}, "snapshot_id": "snap-s2", "observed_at": "2026-08-10T02:10:00Z",
+    "task_thread_id": "thread-child-public", "parent_thread_id": "thread-root-public", "session_id": "s2", "provider": "codex", "runtime": "codex-desktop", "model_id": "gpt-5.6-luna", "model_version": "unknown", "service_tier": "priority", "reasoning_effort": "max", "inference_profile": "luna",
+    "agent_id": "agent-worker-public", "agent_role": "worker", "stage": "testing", "task_state": "completed",
+    "worktree_id": "wt-public-a", "worktree_path": "<redacted>/worktrees/example-a", "repo_root": "<redacted>/repos/example", "branch": "feature/example", "head_sha": "3333333", "dirty": false,
+    "owner_ref": "owner-public-b", "lease_ref": "lease-public-b", "evidence_freshness": {"state": "measured", "valid_until": "2026-08-10T04:00:00Z"}, "adapter_name": "generic-worktree-snapshot", "adapter_version": "0.5"
+  },
+  {
+    "schema_version": "worktree-session-snapshot.v0.5", "snapshot_type": "worktree_session_snapshot",
+    "stable_task_id": "roi-demo", "task_allocation": {"stable_task_id": "roi-demo"}, "snapshot_id": "snap-s3", "observed_at": "2026-08-10T02:20:00Z",
+    "task_thread_id": "thread-child-2-public", "parent_thread_id": "thread-root-public", "session_id": "s3", "provider": "generic", "runtime": "local-runner", "model_id": "unknown", "model_version": "unknown", "service_tier": "unknown", "reasoning_effort": "unknown", "inference_profile": "unknown",
+    "agent_id": null, "agent_role": "worker", "stage": "audit", "task_state": "unknown",
+    "worktree_id": "wt-public-b", "worktree_path": "<redacted>/worktrees/example-b", "repo_root": "<redacted>/repos/example", "branch": null, "head_sha": null, "dirty": null,
+    "owner_ref": null, "lease_ref": null, "evidence_freshness": {"state": "unknown", "valid_until": null}, "adapter_name": "generic-worktree-snapshot", "adapter_version": "0.5"
+  }
+]

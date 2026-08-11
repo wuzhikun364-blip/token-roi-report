@@ -1,0 +1,33 @@
+name: Feature request
+description: Propose a report-only accounting, adapter, schema, or localization improvement.
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem to solve
+      description: Describe the human audit or accounting decision that is currently difficult.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Required evidence contract
+      description: List explicit provider/runtime fields and how missing evidence should remain unknown.
+    validations:
+      required: true
+  - type: textarea
+    id: boundary
+    attributes:
+      label: Report-only boundary
+      description: Explain why the proposal does not require model invocation, agent scheduling, permissions, gates, or background monitoring.
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope confirmation
+      options:
+        - label: This request does not turn the project into an Agent manager or second control plane.
+          required: true

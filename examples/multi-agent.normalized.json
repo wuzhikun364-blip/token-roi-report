@@ -1,0 +1,460 @@
+{
+  "accepted_slice_id": null,
+  "action_capabilities": [],
+  "authoritative_bills": [],
+  "authorization_effect": "none",
+  "capability_profiles": [],
+  "diagnostics": {
+    "billing_overlap_pairs": [],
+    "counter_ambiguities": 0,
+    "counter_resets_detected": 0,
+    "duplicate_bills_ignored": 0,
+    "duplicate_events_ignored": 0,
+    "duplicate_pricing_ignored": 0,
+    "filtered_other_task": {
+      "bills": 0,
+      "capabilities": 0,
+      "events": 0,
+      "pricing": 0,
+      "receipts": 0
+    },
+    "invalid_time_records": [],
+    "rejected_billing_records": [],
+    "rejected_capability_profiles": [],
+    "rejected_missing_task_allocation": {
+      "bills": 0,
+      "capabilities": 0,
+      "events": 0,
+      "pricing": 0,
+      "receipts": 0
+    },
+    "rejected_pricing_records": []
+  },
+  "events": [
+    {
+      "adapter_maturity": "generic_contract",
+      "adapter_name": "generic-json-contract",
+      "adapter_version": "0.3",
+      "agent_role": "manager",
+      "batch_mode": "unknown",
+      "bucket_semantics": "unknown",
+      "bucket_semantics_source": "unknown",
+      "bucket_semantics_version": "unknown",
+      "categories": [
+        "coordination",
+        "manager"
+      ],
+      "counter_ambiguity": false,
+      "counter_domain_id": null,
+      "counter_reset_detected": false,
+      "counter_reset_id": null,
+      "counter_sequence": null,
+      "endpoint": "unknown",
+      "event_id": "g-event",
+      "event_kind": "model_usage",
+      "evidence_state": "measured",
+      "forked_from_id": null,
+      "inference_profile": "unknown",
+      "lineage_type": "root",
+      "model_call_id": "g-event",
+      "model_id": "generic-model",
+      "model_version": "1",
+      "occurred_at": "2026-08-10T00:00:00Z",
+      "parent_session_id": null,
+      "provider": "generic",
+      "provider_specific_usage": {
+        "vendor_aux": 7
+      },
+      "reasoning_effort": "unknown",
+      "region": "unknown",
+      "runtime": "custom-runner",
+      "service_tier": "unknown",
+      "session_id": "g1",
+      "source": {
+        "collected_at": "2026-08-11T04:55:27.489766Z",
+        "path_or_uri": "fixture://token-roi-report/multi-agent.json",
+        "record_index": 1,
+        "sha256": "71d9c6e4f21735e184a06ffcf5c8efe63bb2827650dd13ed5c554d020417ac90"
+      },
+      "source_event_id": "g-event",
+      "stable_task_id": "roi-multi",
+      "stage": "coordination",
+      "terminal_snapshot_id": null,
+      "terminal_snapshot_sequence": null,
+      "usage": {
+        "cached_input_tokens": {
+          "state": "measured",
+          "value": 40
+        },
+        "input_tokens": {
+          "state": "measured",
+          "value": 100
+        },
+        "output_tokens": {
+          "state": "measured",
+          "value": 10
+        }
+      },
+      "usage_attribution_scope": "event_dimensions",
+      "usage_semantics": "event_delta"
+    },
+    {
+      "adapter_maturity": "generic_contract",
+      "adapter_name": "claude-code-contract",
+      "adapter_version": "0.3",
+      "agent_role": "worker",
+      "batch_mode": "unknown",
+      "bucket_semantics": "unknown",
+      "bucket_semantics_source": "unknown",
+      "bucket_semantics_version": "unknown",
+      "categories": [
+        "development",
+        "worker"
+      ],
+      "counter_ambiguity": false,
+      "counter_domain_id": null,
+      "counter_reset_detected": false,
+      "counter_reset_id": null,
+      "counter_sequence": null,
+      "endpoint": "unknown",
+      "event_id": "c-event",
+      "event_kind": "model_usage",
+      "evidence_state": "measured",
+      "forked_from_id": null,
+      "inference_profile": "unknown",
+      "lineage_type": "root",
+      "model_call_id": "c-event",
+      "model_id": "claude-example",
+      "model_version": "1",
+      "occurred_at": "2026-08-10T00:01:00Z",
+      "parent_session_id": null,
+      "provider": "claude",
+      "provider_specific_usage": {
+        "cache_creation_input_tokens": 12
+      },
+      "reasoning_effort": "unknown",
+      "region": "unknown",
+      "runtime": "claude-code",
+      "service_tier": "unknown",
+      "session_id": "c1",
+      "source": {
+        "collected_at": "2026-08-11T04:55:27.489766Z",
+        "path_or_uri": "fixture://token-roi-report/multi-agent.json",
+        "record_index": 2,
+        "sha256": "71d9c6e4f21735e184a06ffcf5c8efe63bb2827650dd13ed5c554d020417ac90"
+      },
+      "source_event_id": "c-event",
+      "stable_task_id": "roi-multi",
+      "stage": "development",
+      "terminal_snapshot_id": null,
+      "terminal_snapshot_sequence": null,
+      "usage": {
+        "cached_input_tokens": {
+          "state": "measured",
+          "value": 100
+        },
+        "input_tokens": {
+          "state": "measured",
+          "value": 200
+        },
+        "output_tokens": {
+          "state": "measured",
+          "value": 20
+        }
+      },
+      "usage_attribution_scope": "event_dimensions",
+      "usage_semantics": "event_delta"
+    },
+    {
+      "adapter_maturity": "generic_contract",
+      "adapter_name": "multica-contract",
+      "adapter_version": "0.3",
+      "agent_role": "worker",
+      "batch_mode": "unknown",
+      "bucket_semantics": "unknown",
+      "bucket_semantics_source": "unknown",
+      "bucket_semantics_version": "unknown",
+      "categories": [
+        "testing",
+        "worker"
+      ],
+      "counter_ambiguity": false,
+      "counter_domain_id": null,
+      "counter_reset_detected": false,
+      "counter_reset_id": null,
+      "counter_sequence": null,
+      "endpoint": "unknown",
+      "event_id": "m-event",
+      "event_kind": "run_usage",
+      "evidence_state": "measured",
+      "forked_from_id": null,
+      "inference_profile": "unknown",
+      "lineage_type": "root",
+      "model_call_id": "m-event",
+      "model_id": "multi-example",
+      "model_version": "1",
+      "occurred_at": "2026-08-10T00:02:00Z",
+      "parent_session_id": null,
+      "provider": "multica",
+      "provider_specific_usage": {
+        "run_compute_units": 2
+      },
+      "reasoning_effort": "unknown",
+      "region": "unknown",
+      "runtime": "multica-runner",
+      "service_tier": "unknown",
+      "session_id": "mrun-1",
+      "source": {
+        "collected_at": "2026-08-11T04:55:27.489766Z",
+        "path_or_uri": "fixture://token-roi-report/multi-agent.json",
+        "record_index": 3,
+        "sha256": "71d9c6e4f21735e184a06ffcf5c8efe63bb2827650dd13ed5c554d020417ac90"
+      },
+      "source_event_id": "m-event",
+      "stable_task_id": "roi-multi",
+      "stage": "testing",
+      "terminal_snapshot_id": null,
+      "terminal_snapshot_sequence": null,
+      "usage": {
+        "cached_input_tokens": {
+          "state": "measured",
+          "value": 150
+        },
+        "input_tokens": {
+          "state": "measured",
+          "value": 300
+        },
+        "output_tokens": {
+          "state": "measured",
+          "value": 30
+        }
+      },
+      "usage_attribution_scope": "event_dimensions",
+      "usage_semantics": "event_delta"
+    },
+    {
+      "adapter_maturity": "generic_contract",
+      "adapter_name": "k3-explicit-contract",
+      "adapter_version": "0.3",
+      "agent_role": "worker",
+      "batch_mode": "unknown",
+      "bucket_semantics": "unknown",
+      "bucket_semantics_source": "unknown",
+      "bucket_semantics_version": "unknown",
+      "categories": [
+        "audit",
+        "worker"
+      ],
+      "counter_ambiguity": false,
+      "counter_domain_id": null,
+      "counter_reset_detected": false,
+      "counter_reset_id": null,
+      "counter_sequence": null,
+      "endpoint": "unknown",
+      "event_id": "k-event",
+      "event_kind": "model_usage",
+      "evidence_state": "unknown",
+      "forked_from_id": null,
+      "inference_profile": "unknown",
+      "lineage_type": "root",
+      "model_call_id": "k-event",
+      "model_id": "k3-example",
+      "model_version": "1",
+      "occurred_at": "2026-08-10T00:03:00Z",
+      "parent_session_id": null,
+      "provider": "k3",
+      "provider_specific_usage": {},
+      "reasoning_effort": "unknown",
+      "region": "unknown",
+      "runtime": "k3-cli",
+      "service_tier": "unknown",
+      "session_id": "k1",
+      "source": {
+        "collected_at": "2026-08-11T04:55:27.489766Z",
+        "path_or_uri": "fixture://token-roi-report/multi-agent.json",
+        "record_index": 4,
+        "sha256": "71d9c6e4f21735e184a06ffcf5c8efe63bb2827650dd13ed5c554d020417ac90"
+      },
+      "source_event_id": "k-event",
+      "stable_task_id": "roi-multi",
+      "stage": "audit",
+      "terminal_snapshot_id": null,
+      "terminal_snapshot_sequence": null,
+      "usage": {
+        "cached_input_tokens": {
+          "state": "unknown",
+          "value": null
+        },
+        "input_tokens": {
+          "state": "unknown",
+          "value": null
+        },
+        "output_tokens": {
+          "state": "unknown",
+          "value": null
+        }
+      },
+      "usage_attribution_scope": "event_dimensions",
+      "usage_semantics": "event_delta"
+    },
+    {
+      "adapter_maturity": "generic_contract",
+      "adapter_name": "mimo-explicit-contract",
+      "adapter_version": "0.3",
+      "agent_role": "worker",
+      "batch_mode": "unknown",
+      "bucket_semantics": "unknown",
+      "bucket_semantics_source": "unknown",
+      "bucket_semantics_version": "unknown",
+      "categories": [
+        "verification",
+        "worker"
+      ],
+      "counter_ambiguity": false,
+      "counter_domain_id": null,
+      "counter_reset_detected": false,
+      "counter_reset_id": null,
+      "counter_sequence": null,
+      "endpoint": "unknown",
+      "event_id": "mi-event",
+      "event_kind": "model_usage",
+      "evidence_state": "unknown",
+      "forked_from_id": null,
+      "inference_profile": "unknown",
+      "lineage_type": "root",
+      "model_call_id": "mi-event",
+      "model_id": "mimo-example",
+      "model_version": "1",
+      "occurred_at": "2026-08-10T00:04:00Z",
+      "parent_session_id": null,
+      "provider": "mimo",
+      "provider_specific_usage": {},
+      "reasoning_effort": "unknown",
+      "region": "unknown",
+      "runtime": "mimo-cli",
+      "service_tier": "unknown",
+      "session_id": "mi1",
+      "source": {
+        "collected_at": "2026-08-11T04:55:27.489766Z",
+        "path_or_uri": "fixture://token-roi-report/multi-agent.json",
+        "record_index": 5,
+        "sha256": "71d9c6e4f21735e184a06ffcf5c8efe63bb2827650dd13ed5c554d020417ac90"
+      },
+      "source_event_id": "mi-event",
+      "stable_task_id": "roi-multi",
+      "stage": "verification",
+      "terminal_snapshot_id": null,
+      "terminal_snapshot_sequence": null,
+      "usage": {
+        "cached_input_tokens": {
+          "state": "unknown",
+          "value": null
+        },
+        "input_tokens": {
+          "state": "estimated",
+          "value": 50
+        },
+        "output_tokens": {
+          "state": "estimated",
+          "value": 5
+        }
+      },
+      "usage_attribution_scope": "event_dimensions",
+      "usage_semantics": "event_delta"
+    },
+    {
+      "adapter_maturity": "generic_contract",
+      "adapter_name": "openhands-explicit-contract",
+      "adapter_version": "0.3",
+      "agent_role": "worker",
+      "batch_mode": "unknown",
+      "bucket_semantics": "unknown",
+      "bucket_semantics_source": "unknown",
+      "bucket_semantics_version": "unknown",
+      "categories": [
+        "development",
+        "worker"
+      ],
+      "counter_ambiguity": false,
+      "counter_domain_id": null,
+      "counter_reset_detected": false,
+      "counter_reset_id": null,
+      "counter_sequence": null,
+      "endpoint": "unknown",
+      "event_id": "o-event",
+      "event_kind": "model_usage",
+      "evidence_state": "measured",
+      "forked_from_id": null,
+      "inference_profile": "unknown",
+      "lineage_type": "root",
+      "model_call_id": "o-event",
+      "model_id": "oh-example",
+      "model_version": "1",
+      "occurred_at": "2026-08-10T00:05:00Z",
+      "parent_session_id": null,
+      "provider": "openhands",
+      "provider_specific_usage": {},
+      "reasoning_effort": "unknown",
+      "region": "unknown",
+      "runtime": "openhands",
+      "service_tier": "unknown",
+      "session_id": "o1",
+      "source": {
+        "collected_at": "2026-08-11T04:55:27.489766Z",
+        "path_or_uri": "fixture://token-roi-report/multi-agent.json",
+        "record_index": 6,
+        "sha256": "71d9c6e4f21735e184a06ffcf5c8efe63bb2827650dd13ed5c554d020417ac90"
+      },
+      "source_event_id": "o-event",
+      "stable_task_id": "roi-multi",
+      "stage": "development",
+      "terminal_snapshot_id": null,
+      "terminal_snapshot_sequence": null,
+      "usage": {
+        "cached_input_tokens": {
+          "state": "measured",
+          "value": 20
+        },
+        "input_tokens": {
+          "state": "measured",
+          "value": 60
+        },
+        "output_tokens": {
+          "state": "measured",
+          "value": 6
+        }
+      },
+      "usage_attribution_scope": "event_dimensions",
+      "usage_semantics": "event_delta"
+    }
+  ],
+  "evidence_as_of": "2026-08-10T02:00:00Z",
+  "identity": {
+    "project": "token-roi-candidate",
+    "stable_task_id": "roi-multi"
+  },
+  "plan": {
+    "model_seats": [],
+    "money_budget": null,
+    "money_budget_currency": null,
+    "size_tier": "medium",
+    "stages": [
+      "development",
+      "audit"
+    ],
+    "token_budget": null
+  },
+  "pricing_records": [],
+  "receipts": [],
+  "report_only": true,
+  "schema_version": "token-roi-input.v0.4",
+  "sources": [
+    {
+      "collected_at": "2026-08-11T04:55:27.489766Z",
+      "mtime_ns": 1786424010406098735,
+      "path": "fixture://token-roi-report/multi-agent.json",
+      "sha256": "71d9c6e4f21735e184a06ffcf5c8efe63bb2827650dd13ed5c554d020417ac90",
+      "size_bytes": 2951
+    }
+  ]
+}

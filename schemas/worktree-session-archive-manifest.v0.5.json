@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "worktree-session-archive-manifest.v0.5.json",
+  "type": "object", "additionalProperties": false,
+  "required": ["archive_schema_version", "artifact_run_id", "stable_task_id", "created_at", "tool_version", "report_only", "action_capabilities", "authorization_effect", "report_form", "language", "report_family_id", "paired_full_report_canonical_sha256", "files", "source_evidence", "token_roi_report_sha256", "raw_snapshots_copied", "manifest_payload_sha256"],
+  "properties": {
+    "archive_schema_version": {"const": "worktree-session-archive-manifest.v0.5"}, "artifact_run_id": {"type": "string", "pattern": "^[A-Za-z0-9._-]+$"}, "stable_task_id": {"type": "string", "pattern": "^[A-Za-z0-9._-]+$"},
+    "created_at": {"type": "string", "format": "date-time"}, "tool_version": {"const": "token-roi-report-candidate.v0.5"}, "report_only": {"const": true}, "action_capabilities": {"type": "array", "maxItems": 0}, "authorization_effect": {"const": "none"},
+    "report_form": {"enum": ["report_log", "full", "session_short"]}, "language": {"enum": ["zh-CN", "en"]},
+    "report_family_id": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "paired_full_report_canonical_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+    "files": {"type": "object", "additionalProperties": false, "required": ["normalized-input.json", "report.json", "report.md", "diagnostics.json"], "properties": {
+      "normalized-input.json": {"$ref": "#/$defs/file"}, "report.json": {"$ref": "#/$defs/file"}, "report.md": {"$ref": "#/$defs/file"}, "diagnostics.json": {"$ref": "#/$defs/file"}
+    }},
+    "source_evidence": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["source_ref", "sha256", "size_bytes"], "properties": {"source_ref": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "size_bytes": {"type": "integer", "minimum": 0}}}},
+    "token_roi_report_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"}, "raw_snapshots_copied": {"const": false}, "manifest_payload_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  },
+  "$defs": {"file": {"type": "object", "additionalProperties": false, "required": ["sha256", "size_bytes"], "properties": {"sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "size_bytes": {"type": "integer", "minimum": 0}}}}
+}

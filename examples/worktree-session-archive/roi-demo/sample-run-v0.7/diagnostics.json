@@ -1,0 +1,10 @@
+{
+  "accepted_rows": 4,
+  "ambiguous_latest_sessions": [],
+  "conflicting_snapshot_ids": [],
+  "duplicate_snapshots": 0,
+  "input_rows": 4,
+  "rejected_invalid": 0,
+  "rejected_wrong_task": 0,
+  "selected_snapshots": 3
+}

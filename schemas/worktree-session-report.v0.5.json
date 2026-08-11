@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "worktree-session-report.v0.5.json",
+  "$defs": {
+    "metric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "known_sum", "state", "unit", "reason"],
+      "properties": {
+        "value": {"type": ["integer", "null"], "minimum": 0},
+        "known_sum": {"type": "integer", "minimum": 0},
+        "state": {"enum": ["derived", "unknown"]},
+        "unit": {"const": "count"},
+        "reason": {"type": ["string", "null"]}
+      }
+    },
+    "tokenMetric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "known_sum", "state", "unit", "reason"],
+      "properties": {
+        "value": {"type": ["number", "null"]},
+        "known_sum": {"type": ["number", "null"]},
+        "state": {"enum": ["measured", "derived", "estimated", "unknown"]},
+        "unit": {"type": "string"},
+        "reason": {"type": ["string", "null"]}
+      }
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "report_only", "action_capabilities", "authorization_effect", "identity", "presentation", "audit_index", "summary", "latest_sessions", "head_divergences", "token_roi_binding", "diagnostics", "disclaimers"],
+  "properties": {
+    "schema_version": {"const": "worktree-session-report.v0.5"},
+    "report_only": {"const": true},
+    "action_capabilities": {"type": "array", "maxItems": 0},
+    "authorization_effect": {"const": "none"},
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stable_task_id", "observed_as_of"],
+      "properties": {
+        "stable_task_id": {"type": "string"},
+        "observed_as_of": {"type": "string", "format": "date-time"}
+      }
+    },
+    "presentation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["report_form", "language"],
+      "properties": {
+        "report_form": {"enum": ["report_log", "full", "session_short"]},
+        "language": {"enum": ["zh-CN", "en"]}
+      }
+    },
+    "audit_index": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["report_family_id", "paired_full_report_canonical_sha256", "source_evidence_sha256"],
+      "properties": {
+        "report_family_id": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "paired_full_report_canonical_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+        "source_evidence_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["session_count", "root_session_count", "child_session_count", "agent_count", "provider_count", "runtime_count", "model_count", "states", "worktree_count", "dirty_worktree_count", "unknown_dirty_worktree_count", "owner_missing_session_count", "lease_missing_session_count", "stale_snapshot_count", "unknown_freshness_snapshot_count", "unknown_head_worktree_count"],
+      "properties": {
+        "session_count": {"$ref": "#/$defs/metric"},
+        "root_session_count": {"$ref": "#/$defs/metric"},
+        "child_session_count": {"$ref": "#/$defs/metric"},
+        "agent_count": {"$ref": "#/$defs/metric"},
+        "provider_count": {"$ref": "#/$defs/metric"},
+        "runtime_count": {"$ref": "#/$defs/metric"},
+        "model_count": {"$ref": "#/$defs/metric"},
+        "worktree_count": {"$ref": "#/$defs/metric"},
+        "dirty_worktree_count": {"$ref": "#/$defs/metric"},
+        "unknown_dirty_worktree_count": {"$ref": "#/$defs/metric"},
+        "owner_missing_session_count": {"$ref": "#/$defs/metric"},
+        "lease_missing_session_count": {"$ref": "#/$defs/metric"},
+        "stale_snapshot_count": {"$ref": "#/$defs/metric"},
+        "unknown_freshness_snapshot_count": {"$ref": "#/$defs/metric"},
+        "unknown_head_worktree_count": {"$ref": "#/$defs/metric"},
+        "states": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["active", "blocked", "completed", "unknown"],
+          "properties": {
+            "active": {"$ref": "#/$defs/metric"},
+            "blocked": {"$ref": "#/$defs/metric"},
+            "completed": {"$ref": "#/$defs/metric"},
+            "unknown": {"$ref": "#/$defs/metric"}
+          }
+        }
+      }
+    },
+    "latest_sessions": {
+      "type": "array",
+      "items": {"$ref": "worktree-session-snapshot.v0.5.json"}
+    },
+    "head_divergences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["worktree_id", "head_shas", "sessions"],
+        "properties": {
+          "worktree_id": {"type": "string"},
+          "head_shas": {"type": "array", "minItems": 2, "uniqueItems": true, "items": {"type": "string"}},
+          "sessions": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+        }
+      }
+    },
+    "token_roi_binding": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["report_sha256", "canonical_token_usage", "accepted_business_slice", "report_session_count", "matched_session_count", "missing_worktree_snapshot_sessions", "bound_full_report"],
+          "properties": {
+            "report_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "canonical_token_usage": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["input_tokens", "cached_input_tokens", "output_tokens", "total_tokens"],
+              "properties": {
+                "input_tokens": {"$ref": "#/$defs/tokenMetric"},
+                "cached_input_tokens": {"$ref": "#/$defs/tokenMetric"},
+                "output_tokens": {"$ref": "#/$defs/tokenMetric"},
+                "total_tokens": {"$ref": "#/$defs/tokenMetric"}
+              }
+            },
+            "accepted_business_slice": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["state", "accepted_slice_id", "accepted"],
+              "properties": {
+                "state": {"enum": ["measured", "unknown"]},
+                "accepted_slice_id": {"type": ["string", "null"]},
+                "accepted": {"type": ["boolean", "null"]}
+              }
+            },
+            "report_session_count": {"type": "integer", "minimum": 0},
+            "matched_session_count": {"type": "integer", "minimum": 0},
+            "missing_worktree_snapshot_sessions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["provider", "runtime", "session_id"],
+                "properties": {
+                  "provider": {"type": "string"},
+                  "runtime": {"type": "string"},
+                  "session_id": {"type": "string"}
+                }
+              }
+            },
+            "bound_full_report": {"oneOf": [{"type": "null"}, {"$ref": "token-roi-report.v0.4.json"}]}
+          }
+        }
+      ]
+    },
+    "diagnostics": {"type": "object"},
+    "disclaimers": {"type": "array", "minItems": 3, "items": {"type": "string"}}
+  }
+}

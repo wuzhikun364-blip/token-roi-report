@@ -1,0 +1,45 @@
+{
+  "action_capabilities": [],
+  "archive_schema_version": "worktree-session-archive-manifest.v0.7",
+  "artifact_run_id": "sample-run-v0.7",
+  "authorization_effect": "none",
+  "created_at": "2026-08-11T00:00:00Z",
+  "current_artifact_name": "955dbf89ad2020ac923721267a75a171b3302c85f25c06cffe0b266416459011.zh-CN.full.json",
+  "files": {
+    "diagnostics.json": {
+      "sha256": "1d858a72603f2ee771fcb7e711a3935d17dcb0fcad21928ada4c4239b240e427",
+      "size_bytes": 221
+    },
+    "normalized-input.json": {
+      "sha256": "9ea4a64e274627c60daacfbe6681e29974b8ca63c0812da2aa83bd8ba1b0bf5c",
+      "size_bytes": 4514
+    },
+    "report.json": {
+      "sha256": "59abdc38a5c1de17adc0f657938d194bea289946d4acf40b71e834e6e81b4a98",
+      "size_bytes": 41176
+    },
+    "report.md": {
+      "sha256": "6e191c31435eb813528f4ed62a40d6bb959ab60c890e907d2df423e280d68dfa",
+      "size_bytes": 3030
+    }
+  },
+  "language": "zh-CN",
+  "manifest_payload_sha256": "68e75171568160bea1aefe19e9eca67ac67ee58a3b030d6e4dab71b8f204a009",
+  "paired_full_report_artifact_name": null,
+  "paired_full_report_canonical_sha256": null,
+  "raw_snapshots_copied": false,
+  "report_family_id": "955dbf89ad2020ac923721267a75a171b3302c85f25c06cffe0b266416459011",
+  "report_form": "full",
+  "report_only": true,
+  "report_trigger": "stage_exit",
+  "source_evidence": [
+    {
+      "sha256": "c053dc1865c4cc39290e0b7992bbb5feebc80a7bd74aac50aa4e368bc1aba5c1",
+      "size_bytes": 4227,
+      "source_ref": "fixture://token-roi-report/worktree-session-snapshots.json"
+    }
+  ],
+  "stable_task_id": "roi-demo",
+  "token_roi_report_sha256": "06e3f02a3b50a9acb11d13b1ea5c94e965e7654d78304ccde16186d23a6aa4d0",
+  "tool_version": "token-roi-report-candidate.v0.7"
+}

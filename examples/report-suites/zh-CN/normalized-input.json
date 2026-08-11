@@ -1,0 +1,143 @@
+{
+  "action_capabilities": [],
+  "authorization_effect": "none",
+  "diagnostics": {
+    "accepted_rows": 4,
+    "ambiguous_latest_sessions": [],
+    "conflicting_snapshot_ids": [],
+    "duplicate_snapshots": 0,
+    "input_rows": 4,
+    "rejected_invalid": 0,
+    "rejected_wrong_task": 0,
+    "selected_snapshots": 3
+  },
+  "identity": {
+    "observed_as_of": "2026-08-10T02:30:00Z",
+    "stable_task_id": "roi-demo"
+  },
+  "report_only": true,
+  "schema_version": "worktree-session-input.v0.5",
+  "snapshots": [
+    {
+      "adapter_name": "generic-worktree-snapshot",
+      "adapter_version": "0.5",
+      "agent_id": "agent-manager-public",
+      "agent_role": "manager",
+      "branch": "feature/example",
+      "dirty": false,
+      "evidence_freshness": {
+        "state": "measured",
+        "valid_until": "2026-08-10T04:00:00Z"
+      },
+      "head_sha": "2222222",
+      "inference_profile": "sol",
+      "lease_ref": "lease-public-a",
+      "model_id": "gpt-5.6-sol",
+      "model_version": "unknown",
+      "observed_at": "2026-08-10T02:00:00Z",
+      "owner_ref": "owner-public-a",
+      "parent_thread_id": null,
+      "provider": "codex",
+      "reasoning_effort": "high",
+      "repo_root": "<redacted>/repos/example",
+      "runtime": "codex-desktop",
+      "schema_version": "worktree-session-snapshot.v0.5",
+      "service_tier": "priority",
+      "session_id": "s1",
+      "snapshot_id": "snap-s1-new",
+      "snapshot_type": "worktree_session_snapshot",
+      "stable_task_id": "roi-demo",
+      "stage": "verification",
+      "task_allocation": {
+        "stable_task_id": "roi-demo"
+      },
+      "task_state": "blocked",
+      "task_thread_id": "thread-root-public",
+      "worktree_id": "wt-public-a",
+      "worktree_path": "<redacted>/worktrees/example-a"
+    },
+    {
+      "adapter_name": "generic-worktree-snapshot",
+      "adapter_version": "0.5",
+      "agent_id": "agent-worker-public",
+      "agent_role": "worker",
+      "branch": "feature/example",
+      "dirty": false,
+      "evidence_freshness": {
+        "state": "measured",
+        "valid_until": "2026-08-10T04:00:00Z"
+      },
+      "head_sha": "3333333",
+      "inference_profile": "luna",
+      "lease_ref": "lease-public-b",
+      "model_id": "gpt-5.6-luna",
+      "model_version": "unknown",
+      "observed_at": "2026-08-10T02:10:00Z",
+      "owner_ref": "owner-public-b",
+      "parent_thread_id": "thread-root-public",
+      "provider": "codex",
+      "reasoning_effort": "max",
+      "repo_root": "<redacted>/repos/example",
+      "runtime": "codex-desktop",
+      "schema_version": "worktree-session-snapshot.v0.5",
+      "service_tier": "priority",
+      "session_id": "s2",
+      "snapshot_id": "snap-s2",
+      "snapshot_type": "worktree_session_snapshot",
+      "stable_task_id": "roi-demo",
+      "stage": "testing",
+      "task_allocation": {
+        "stable_task_id": "roi-demo"
+      },
+      "task_state": "completed",
+      "task_thread_id": "thread-child-public",
+      "worktree_id": "wt-public-a",
+      "worktree_path": "<redacted>/worktrees/example-a"
+    },
+    {
+      "adapter_name": "generic-worktree-snapshot",
+      "adapter_version": "0.5",
+      "agent_id": null,
+      "agent_role": "worker",
+      "branch": null,
+      "dirty": null,
+      "evidence_freshness": {
+        "state": "unknown",
+        "valid_until": null
+      },
+      "head_sha": null,
+      "inference_profile": "unknown",
+      "lease_ref": null,
+      "model_id": "unknown",
+      "model_version": "unknown",
+      "observed_at": "2026-08-10T02:20:00Z",
+      "owner_ref": null,
+      "parent_thread_id": "thread-root-public",
+      "provider": "generic",
+      "reasoning_effort": "unknown",
+      "repo_root": "<redacted>/repos/example",
+      "runtime": "local-runner",
+      "schema_version": "worktree-session-snapshot.v0.5",
+      "service_tier": "unknown",
+      "session_id": "s3",
+      "snapshot_id": "snap-s3",
+      "snapshot_type": "worktree_session_snapshot",
+      "stable_task_id": "roi-demo",
+      "stage": "audit",
+      "task_allocation": {
+        "stable_task_id": "roi-demo"
+      },
+      "task_state": "unknown",
+      "task_thread_id": "thread-child-2-public",
+      "worktree_id": "wt-public-b",
+      "worktree_path": "<redacted>/worktrees/example-b"
+    }
+  ],
+  "sources": [
+    {
+      "sha256": "c053dc1865c4cc39290e0b7992bbb5feebc80a7bd74aac50aa4e368bc1aba5c1",
+      "size_bytes": 4227,
+      "source_ref": "fixture://token-roi-report/worktree-session-snapshots.json"
+    }
+  ]
+}
