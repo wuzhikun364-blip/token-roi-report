@@ -113,9 +113,9 @@ def archive(args: argparse.Namespace) -> tuple[Path, str]:
     adapters = sorted({(event.get("adapter_name", "unknown"), event.get("adapter_version", "unknown")) for event in normalized.get("events", [])})
     models = sorted({(event.get("provider", "unknown"), event.get("runtime", "unknown"), event.get("model_id", "unknown"), event.get("model_version", "unknown")) for event in normalized.get("events", [])})
     manifest: dict[str, Any] = {
-        "archive_schema_version": "token-roi-archive-manifest.v0.4",
+        "archive_schema_version": "token-roi-archive-manifest.v0.8",
         "report_run_id": args.report_run_id, "stable_task_id": task_id, "created_at": created_at,
-        "tool_version": "token-roi-report-candidate.v0.4",
+        "tool_version": "token-roi-report-candidate.v0.8",
         "report_only": True, "action_capabilities": [], "authorization_effect": "none",
         "files": {name: {"sha256": sha256_file(target / name), "size_bytes": (target / name).stat().st_size} for name in ARCHIVE_FILES},
         "source_evidence": [
@@ -131,7 +131,7 @@ def archive(args: argparse.Namespace) -> tuple[Path, str]:
         "raw_telemetry_copied": False,
     }
     manifest["manifest_payload_sha256"] = canonical_hash(manifest)
-    renderer.validate_schema(manifest, "token-roi-archive-manifest.v0.4.json")
+    renderer.validate_schema(manifest, "token-roi-archive-manifest.v0.8.json")
     manifest_bytes = json_bytes(manifest)
     (target / "manifest.json").write_bytes(manifest_bytes)
     return target, sha256_bytes(manifest_bytes)

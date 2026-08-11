@@ -86,7 +86,7 @@ class WorktreeSessionTests(unittest.TestCase):
             text = path.read_text().lower(); self.assertFalse([word for word in forbidden if word in text], path)
 
     def test_deterministic_json_markdown_and_schema(self):
-        data = self.collect(); a = RENDER.render(data, TOKEN_REPORT); b = RENDER.render(data, TOKEN_REPORT); self.assertEqual(a, b); self.assertEqual(RENDER.markdown(a), RENDER.markdown(b)); RENDER.CORE.validate(a, "worktree-session-report.v0.7.json")
+        data = self.collect(); a = RENDER.render(data, TOKEN_REPORT); b = RENDER.render(data, TOKEN_REPORT); self.assertEqual(a, b); self.assertEqual(RENDER.markdown(a), RENDER.markdown(b)); RENDER.CORE.validate(a, "worktree-session-report.v0.8.json")
 
     def test_three_report_forms_in_chinese_and_english(self):
         expected_titles = {
@@ -94,7 +94,7 @@ class WorktreeSessionTests(unittest.TestCase):
             ("report_log", "en"): "# Report log",
             ("full", "zh-CN"): "# 任务资源投入与执行复盘",
             ("full", "en"): "# Task resource and execution retrospective",
-            ("session_short", "zh-CN"): "# 本次会话 Token 效益简报",
+            ("session_short", "zh-CN"): "# 本次会话 Token 剖析简报",
             ("session_short", "en"): "# Session brief",
         }
         data = self.collect()
@@ -104,7 +104,7 @@ class WorktreeSessionTests(unittest.TestCase):
                 self.assertEqual(report_form, report["presentation"]["report_form"])
                 self.assertEqual(language, report["presentation"]["language"])
                 self.assertTrue(RENDER.markdown(report).startswith(title))
-                RENDER.CORE.validate(report, "worktree-session-report.v0.7.json")
+                RENDER.CORE.validate(report, "worktree-session-report.v0.8.json")
 
     def test_model_identity_keeps_id_version_and_runtime_profile_separate(self):
         report = RENDER.render(self.collect(), report_form="session_short")
@@ -135,39 +135,39 @@ class WorktreeSessionTests(unittest.TestCase):
         self.assertIn("模型身份未记录（服务提供方：未记录；运行环境：未记录）", rendered)
         self.assertNotIn("unknown", rendered)
 
-    def test_session_short_leads_with_token_budget_efficiency_and_financial_roi_boundary(self):
+    def test_session_short_leads_with_token_analysis_and_financial_roi_boundary(self):
         report = RENDER.render(self.collect(), TOKEN_REPORT, "session_short", "zh-CN")
-        economics = report["token_roi_binding"]["token_economics"]
-        self.assertEqual(27.7, economics["token_budget_utilization_percent"]["value"])
-        self.assertEqual(361.01, economics["token_budget_efficiency_index"]["value"])
-        self.assertEqual("economical", economics["token_economic_assessment"])
-        self.assertIsNone(economics["financial_roi"]["value"])
+        summary = report["token_roi_binding"]["token_analysis_summary"]
+        self.assertEqual(27.7, summary["token_budget_utilization_percent"]["value"])
+        self.assertEqual(7230, summary["remaining_tokens"]["value"])
+        self.assertEqual("within", summary["token_budget_status"])
+        self.assertIsNone(summary["financial_roi"]["value"])
         rendered = RENDER.markdown(report)
         self.assertLess(rendered.index("Token 消耗"), rendered.index("会话数"))
         self.assertIn("总量 2770（推导）", rendered)
         self.assertIn("Token 预算使用率：27.7%（推导）", rendered)
-        self.assertIn("Token 预算效益指数：361.01（推导）", rendered)
-        self.assertIn("经济性（Token 预算口径）：经济", rendered)
+        self.assertIn("预算状态：预算内", rendered)
+        self.assertIn("缓存输入占比", rendered)
         self.assertIn("财务 ROI：无法计算", rendered)
+        self.assertNotIn("效益指数", rendered)
+        self.assertNotIn("经济性", rendered)
+        self.assertNotIn("建议", rendered)
 
     def test_short_report_without_token_binding_is_explicitly_unknown(self):
         report = RENDER.render(self.collect(), report_form="session_short", language="zh-CN")
         rendered = RENDER.markdown(report)
         self.assertIn("Token 消耗：无法判断", rendered)
-        self.assertIn("Token 预算使用率：无法判断", rendered)
-        self.assertIn("Token 预算效益指数：无法判断", rendered)
-        self.assertNotIn("经济性（Token 预算口径）：经济", rendered)
+        self.assertIn("Token 预算使用率 / 执行状态：无法判断", rendered)
+        self.assertNotIn("经济性", rendered)
 
-    def test_token_efficiency_unknown_without_measured_acceptance_or_budget(self):
+    def test_budget_metrics_reject_estimated_usage_and_missing_budget(self):
         report = copy.deepcopy(json.loads(TOKEN_REPORT.read_text()))
-        report["business_outcome"]["state"] = "unknown"
-        report["business_outcome"]["accepted_business_slice"] = None
-        report["business_outcome"]["accepted_slice_id"] = None
-        result = RENDER.token_economics(report)
-        self.assertIsNone(result["token_budget_efficiency_index"]["value"])
-        self.assertEqual("unknown", result["token_economic_assessment"])
+        report["actual"]["canonical_usage"]["total_tokens"]["state"] = "estimated"
+        result = RENDER.token_accounting_summary(report)
+        self.assertIsNone(result["token_budget_utilization_percent"]["value"])
+        self.assertEqual("unknown", result["token_budget_status"])
         report["budget"]["token_limit"] = None
-        result = RENDER.token_economics(report)
+        result = RENDER.token_accounting_summary(report)
         self.assertEqual("not_configured", result["token_budget_status"])
         self.assertIsNone(result["token_budget_utilization_percent"]["value"])
 
@@ -177,7 +177,7 @@ class WorktreeSessionTests(unittest.TestCase):
         self.assertNotIn("| codex | unknown | unknown | unknown | unknown |", rendered)
         self.assertNotIn("unknown@unknown", rendered)
         self.assertIn("另有 1980 Token 的已知部分无法归属到具体模型", rendered)
-        self.assertIn("## Token 投入产出摘要", rendered)
+        self.assertIn("## Token 剖析与 ROI 证据", rendered)
         self.assertNotIn("canonical total tokens", rendered)
         self.assertNotIn("accepted business slice", rendered)
 
@@ -211,7 +211,7 @@ class WorktreeSessionTests(unittest.TestCase):
         bad_short = copy.deepcopy(short); bad_short["audit_index"]["paired_full_report_artifact_name"] = log["audit_index"]["paired_full_report_artifact_name"]
         for value in (bad_log, bad_full, bad_short):
             with self.assertRaises(ValueError):
-                RENDER.CORE.validate(value, "worktree-session-report.v0.7.json")
+                RENDER.CORE.validate(value, "worktree-session-report.v0.8.json")
 
     def test_report_trigger_is_explicit_and_indexed(self):
         data = self.collect()

@@ -8,52 +8,52 @@
     "size_bytes": 4514
   },
   "observed_as_of": "2026-08-10T02:30:00Z",
-  "report_family_id": "955dbf89ad2020ac923721267a75a171b3302c85f25c06cffe0b266416459011",
+  "report_family_id": "0619c480480081dae0ec4d08735a6e69bb678d0b31b001087480993c923e1835",
   "report_only": true,
   "report_trigger": "stage_exit",
   "reports": {
     "full": {
-      "canonical_report_sha256": "d8709cbfdae0a8f485f97ad3ac210de67f74dadd8cdc9d17f2ed9b9235300e89",
+      "canonical_report_sha256": "6a1f83d1822c8ba364d4b18d9423708c8eff20924794280f5d1a7bc18518a449",
       "json": {
-        "artifact_name": "955dbf89ad2020ac923721267a75a171b3302c85f25c06cffe0b266416459011.en.full.json",
-        "sha256": "4f58a601510145ecd24a75e52d011a5b007f4d1fe0bd26dc62f06f238cf43017",
-        "size_bytes": 41214
+        "artifact_name": "0619c480480081dae0ec4d08735a6e69bb678d0b31b001087480993c923e1835.en.full.json",
+        "sha256": "300a3dfd5e9011b67b69283a2584a4c6f01cf3eea3ba1b68c69f217307e7286f",
+        "size_bytes": 46109
       },
       "markdown": {
-        "artifact_name": "955dbf89ad2020ac923721267a75a171b3302c85f25c06cffe0b266416459011.en.full.md",
-        "sha256": "9c20b99d39eb9e707380aaf767d1521805805a7bc9c75f5cf021783d27eefaf6",
-        "size_bytes": 2385
+        "artifact_name": "0619c480480081dae0ec4d08735a6e69bb678d0b31b001087480993c923e1835.en.full.md",
+        "sha256": "395c9fef11c20c22041d8fc4dafd34ccacb2acb43a1b98a287e16c7ba841e71a",
+        "size_bytes": 2402
       }
     },
     "report_log": {
-      "canonical_report_sha256": "d24cd462bf9a8bfc21fdc8d8ec9e6865aa0d78d6637e3fb67bc624cffc96e790",
+      "canonical_report_sha256": "fcb86f965879fa40b99ac82db52897f1e57f0aaaf7328648228d2fca71ba808e",
       "json": {
-        "artifact_name": "955dbf89ad2020ac923721267a75a171b3302c85f25c06cffe0b266416459011.en.report_log.json",
-        "sha256": "3bf817f80e71fae57e52314639980c91f35bfaf11982cc58bd0c17c7f1bb751c",
-        "size_bytes": 10859
+        "artifact_name": "0619c480480081dae0ec4d08735a6e69bb678d0b31b001087480993c923e1835.en.report_log.json",
+        "sha256": "a304e98c89eb6f9985adbebfdea48351c2de514f9abd0493c284b5295dbf800a",
+        "size_bytes": 12445
       },
       "markdown": {
-        "artifact_name": "955dbf89ad2020ac923721267a75a171b3302c85f25c06cffe0b266416459011.en.report_log.md",
-        "sha256": "ca2488ab4ab2debed341f641a4ddfd7bcd9ed0d64cbedbe84ccda0db76d2fff7",
+        "artifact_name": "0619c480480081dae0ec4d08735a6e69bb678d0b31b001087480993c923e1835.en.report_log.md",
+        "sha256": "d1c9bae8d0e4266d451515a195e5381390ad4d8b56aa85b24cdaa4b122971c66",
         "size_bytes": 656
       }
     },
     "session_short": {
-      "canonical_report_sha256": "d85ebbb6e56f7b92e71e5fa184f48c0eb5675adc44a41221ac016d4c7f5a7668",
+      "canonical_report_sha256": "5fca6ff99b69b6d5fb9b238a9366c5a85c4711a3434d69487a258b94855a61c6",
       "json": {
-        "artifact_name": "955dbf89ad2020ac923721267a75a171b3302c85f25c06cffe0b266416459011.en.session_short.json",
-        "sha256": "a5e6fd1dfa9cfe7b125c023b8f33a1b3ebc5bf877d0da2844bfadece5947e809",
-        "size_bytes": 10728
+        "artifact_name": "0619c480480081dae0ec4d08735a6e69bb678d0b31b001087480993c923e1835.en.session_short.json",
+        "sha256": "2e696b057ce1171b29cc55308931a799184ff3e853c689205086e5752d361e04",
+        "size_bytes": 12314
       },
       "markdown": {
-        "artifact_name": "955dbf89ad2020ac923721267a75a171b3302c85f25c06cffe0b266416459011.en.session_short.md",
-        "sha256": "e309c298bdeef0130ac212710751de851836d6f1f90edcf46f9f50bccd050fde",
-        "size_bytes": 938
+        "artifact_name": "0619c480480081dae0ec4d08735a6e69bb678d0b31b001087480993c923e1835.en.session_short.md",
+        "sha256": "b5223779c0a0a338dec4d7e2f4ff8d13e2120dd621ac2517b054793de408e015",
+        "size_bytes": 891
       }
     }
   },
-  "schema_version": "worktree-report-suite-index.v0.7",
+  "schema_version": "worktree-report-suite-index.v0.8",
   "source_evidence_sha256": "4e39ec24657c1fa9348762325ccc084a48d37c50ed01365057c8264f31d366c8",
   "stable_task_id": "roi-demo",
-  "token_roi_report_sha256": "06e3f02a3b50a9acb11d13b1ea5c94e965e7654d78304ccde16186d23a6aa4d0"
+  "token_roi_report_sha256": "e340b50518bf2cd386e2577005db270079f3baf469ba9124ba74f08d3676dbeb"
 }

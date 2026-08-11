@@ -33,7 +33,7 @@ def manifest_errors(manifest: Any) -> list[str]:
     errors: list[str] = []
     if set(manifest) != required:
         errors.append(f"manifest keys mismatch: {sorted(set(manifest) ^ required)}")
-    if manifest.get("archive_schema_version") != "token-roi-archive-manifest.v0.4" or manifest.get("tool_version") != "token-roi-report-candidate.v0.4":
+    if manifest.get("archive_schema_version") != "token-roi-archive-manifest.v0.8" or manifest.get("tool_version") != "token-roi-report-candidate.v0.8":
         errors.append("manifest schema/tool version mismatch")
     if manifest.get("report_only") is not True or manifest.get("action_capabilities") != [] or manifest.get("authorization_effect") != "none" or manifest.get("raw_telemetry_copied") is not False:
         errors.append("manifest report-only boundary mismatch")
@@ -105,7 +105,7 @@ def verify(path: Path, expected_manifest_sha256: str | None) -> dict[str, Any]:
         return {"valid": False, "errors": [f"manifest unreadable: {exc}"]}
     renderer = renderer_module()
     try:
-        renderer.validate_schema(manifest, "token-roi-archive-manifest.v0.4.json")
+        renderer.validate_schema(manifest, "token-roi-archive-manifest.v0.8.json")
     except (OSError, json.JSONDecodeError, ValueError, TypeError, RuntimeError) as exc:
         errors.append(f"manifest schema validation failed: {exc}")
     if not isinstance(manifest, dict):

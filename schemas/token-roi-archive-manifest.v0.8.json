@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "candidate://token-roi-report/schemas/token-roi-archive-manifest.v0.8.json",
+  "title": "Task Token analysis report-only archive manifest v0.8",
+  "type": "object",
+  "required": ["archive_schema_version", "report_run_id", "stable_task_id", "created_at", "tool_version", "report_only", "action_capabilities", "authorization_effect", "files", "source_evidence", "adapters", "lineage_summary", "completeness_unknown_conflict_diagnostics", "raw_telemetry_copied", "manifest_payload_sha256"],
+  "properties": {
+    "archive_schema_version": {"const": "token-roi-archive-manifest.v0.8"},
+    "report_run_id": {"type": "string", "pattern": "^[A-Za-z0-9._-]+$"},
+    "stable_task_id": {"type": "string", "pattern": "^[A-Za-z0-9._-]+$"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "tool_version": {"const": "token-roi-report-candidate.v0.8"},
+    "report_only": {"const": true},
+    "action_capabilities": {"type": "array", "maxItems": 0},
+    "authorization_effect": {"const": "none"},
+    "files": {
+      "type": "object",
+      "required": ["normalized-input.json", "report.json", "report.md", "diagnostics.json"],
+      "properties": {
+        "normalized-input.json": {"$ref": "#/$defs/file"},
+        "report.json": {"$ref": "#/$defs/file"},
+        "report.md": {"$ref": "#/$defs/file"},
+        "diagnostics.json": {"$ref": "#/$defs/file"}
+      },
+      "additionalProperties": false
+    },
+    "source_evidence": {"type": "array", "items": {"$ref": "#/$defs/source"}},
+    "adapters": {"type": "array", "items": {"$ref": "#/$defs/adapter"}},
+    "lineage_summary": {"type": "array", "items": {"$ref": "#/$defs/lineage"}},
+    "completeness_unknown_conflict_diagnostics": {"type": "object"},
+    "raw_telemetry_copied": {"const": false},
+    "manifest_payload_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  },
+  "$defs": {
+    "file": {
+      "type": "object",
+      "required": ["sha256", "size_bytes"],
+      "properties": {
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "size_bytes": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "required": ["path", "sha256", "size_bytes", "mtime_ns", "collected_at"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "size_bytes": {"type": "integer", "minimum": 0},
+        "mtime_ns": {"type": "integer", "minimum": 0},
+        "collected_at": {"type": "string", "format": "date-time"}
+      },
+      "additionalProperties": false
+    },
+    "adapter": {
+      "type": "object",
+      "required": ["adapter_name", "adapter_version"],
+      "properties": {
+        "adapter_name": {"type": "string", "minLength": 1},
+        "adapter_version": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "lineage": {
+      "type": "object",
+      "required": ["provider", "runtime", "model_id", "model_version"],
+      "properties": {
+        "provider": {"type": "string", "minLength": 1},
+        "runtime": {"type": "string", "minLength": 1},
+        "model_id": {"type": "string", "minLength": 1},
+        "model_version": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

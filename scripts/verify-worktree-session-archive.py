@@ -29,7 +29,7 @@ def verify(path: Path, anchor: str, token_path: Path | None) -> dict:
     if not re.fullmatch(r"[0-9a-f]{64}", anchor or ""): errors.append("external manifest SHA256 anchor is required")
     elif (path / "manifest.json").is_file() and CORE.sha256_file(path / "manifest.json") != anchor: errors.append("manifest external anchor mismatch")
     try:
-        manifest = CORE.strict_load(path / "manifest.json"); CORE.validate(manifest, "worktree-session-archive-manifest.v0.7.json")
+        manifest = CORE.strict_load(path / "manifest.json"); CORE.validate(manifest, "worktree-session-archive-manifest.v0.8.json")
         payload = dict(manifest); stored = payload.pop("manifest_payload_sha256")
         if stored != CORE.canonical_hash(payload): errors.append("manifest payload hash mismatch")
         if set(manifest["files"]) != MEMBERS: errors.append("manifest file set mismatch")

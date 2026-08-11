@@ -1,13 +1,14 @@
 # 更新记录
 
+## 0.8.0-alpha - 2026-08-11
+
+- 将产品主轴明确为“任务 Token 剖析”，ROI 改为基于基础事实的第二层汇报。
+- 新增 `report_contract`、缓存使用分析、任务形态观察和 `roi_summary`。
+- 会话短报显示输入、缓存输入、输出、总 Token、预算使用率、剩余/偏差和财务 ROI 证据边界。
+- 删除报告中的 `recommendations` 和“建议”章节；报告器不生成下一步、继续/暂停或模型替换建议。
+- 删除误导性的“Token 预算效益指数”和“经济/不经济”文案，改为预算执行事实。
+- 三种中英文报告、suite index 和 worktree archive 升级为 v0.8，保留独立 v0.7 候选供回滚。
+
 ## 0.7.0-alpha - 2026-08-11
 
-- 提供 `report_log`、`full`、`session_short` 三种互相配套的报告形式。
-- 增加完整中文与英文 Markdown；机器 JSON 字段保持稳定。
-- 会话短报增加 Token 消耗、预算使用率、非财务预算效益指数和财务 ROI 缺证边界。
-- 分离 provider、runtime、model ID、model version、service tier、reasoning effort 和 inference profile。
-- 增加任务—会话—Agent—Git worktree 快照统计、latest-wins、HEAD divergence 和覆盖缺口诊断。
-- 增加固定成员归档、三报告审计套件、外部 hash 信任锚和篡改验证。
-- 保留 Token ROI v0.4 archive 与 worktree v0.5/v0.6 Schema 的历史验证能力。
-
-这是 alpha 候选，不代表厂商认证的原生 adapter，也不提供自动调度、模型推荐或财务判断。
+- 提供三种配套报告、完整中英文展示、模型身份拆分和 worktree/session 统计。

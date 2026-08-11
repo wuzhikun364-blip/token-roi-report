@@ -181,11 +181,11 @@ def validate_normalized(data: Any) -> None:
 
 
 def validate_report(report: Any) -> None:
-    validate_schema(report, "token-roi-report.v0.4.json")
+    validate_schema(report, "token-roi-report.v0.8.json")
     if not isinstance(report, dict):
         raise ValueError("report must be an object")
-    required = {"schema_version", "report_only", "action_capabilities", "authorization_effect", "identity", "plan", "actual", "budget", "lineage", "business_outcome", "evidence", "recommendations", "disclaimers"}
-    if set(report) != required or report.get("schema_version") != "token-roi-report.v0.4":
+    required = {"schema_version", "report_only", "action_capabilities", "authorization_effect", "report_contract", "identity", "plan", "actual", "budget", "roi_summary", "lineage", "business_outcome", "evidence", "disclaimers"}
+    if set(report) != required or report.get("schema_version") != "token-roi-report.v0.8":
         raise ValueError("report schema/keys mismatch")
     if report.get("report_only") is not True or report.get("action_capabilities") != [] or report.get("authorization_effect") != "none":
         raise ValueError("report capability boundary mismatch")
@@ -348,6 +348,105 @@ def aggregate_plan(plan: dict[str, Any]) -> dict[str, Any]:
     return aggregate_selected(plan["selected_events"], reasons)
 
 
+def cache_analysis(plan: dict[str, Any]) -> dict[str, Any]:
+    """Derive cache use only when every selected event declares bucket semantics."""
+    reasons = [reason for domain in plan["domains"] if domain["state"] == "unknown" for reason in domain["reasons"]]
+    uncached = 0
+    cached = 0
+    states: list[str] = []
+    for event in plan["selected_events"]:
+        semantics = event.get("bucket_semantics")
+        input_observation = event["usage"]["input_tokens"]
+        cached_observation = event["usage"]["cached_input_tokens"]
+        if semantics == "unknown" or input_observation["value"] is None or cached_observation["value"] is None:
+            reasons.append("cache bucket semantics or input telemetry is unknown")
+            continue
+        if semantics == "input_includes_cached":
+            if cached_observation["value"] > input_observation["value"]:
+                reasons.append("cached input exceeds inclusive input bucket")
+                continue
+            uncached += input_observation["value"] - cached_observation["value"]
+        else:
+            uncached += input_observation["value"]
+        cached += cached_observation["value"]
+        states.extend([input_observation["state"], cached_observation["state"]])
+    reasons = sorted(set(reasons))
+    known_total = uncached + cached
+    if reasons or not plan["selected_events"]:
+        reason = "; ".join(reasons) if reasons else "no selected usage events"
+        return {
+            "uncached_input_tokens": metric(None, uncached, "unknown", "tokens", reason),
+            "cached_input_tokens": metric(None, cached, "unknown", "tokens", reason),
+            "cache_share_percent": metric(None, None, "unknown", "percent", reason),
+        }
+    state = combined_state(states, derived=True)
+    share = round(cached / known_total * 100, 2) if known_total > 0 else None
+    return {
+        "uncached_input_tokens": metric(uncached, uncached, state, "tokens", "normalized by explicit bucket semantics"),
+        "cached_input_tokens": metric(cached, cached, state, "tokens", "explicit cached-input bucket"),
+        "cache_share_percent": metric(share, share, state if share is not None else "unknown", "percent", "cached / (uncached + cached)" if share is not None else "input total is zero"),
+    }
+
+
+def task_shape(events: list[dict[str, Any]], lineage_present: bool, diagnostics: dict[str, Any]) -> dict[str, Any]:
+    sessions = {(event["provider"], event["runtime"], event["session_id"]) for event in events}
+    models = {(event["provider"], event["model_id"], event["model_version"]) for event in events if event["model_id"] != "unknown"}
+    timestamps = [parse_time(event.get("occurred_at")) for event in events]
+    known_times = [item for item in timestamps if item is not None]
+    span = None
+    span_state = "unknown"
+    span_reason = "event timestamps are missing or invalid"
+    if events and len(known_times) == len(events):
+        span = int((max(known_times) - min(known_times)).total_seconds())
+        span_state = "derived"
+        span_reason = "latest event time minus earliest event time"
+    return {
+        "event_count": len(events),
+        "session_count": len(sessions),
+        "provider_count": len({event["provider"] for event in events}),
+        "runtime_count": len({event["runtime"] for event in events}),
+        "known_model_count": len(models),
+        "model_switch_count": None,
+        "multi_session": len(sessions) > 1,
+        "subagent_or_fork_present": lineage_present,
+        "counter_reset_count": int(diagnostics.get("counter_resets_detected", 0)),
+        "observed_span_seconds": metric(span, span, span_state, "seconds", span_reason),
+    }
+
+
+def roi_summary(plan: dict[str, Any], canonical: dict[str, Any], monetary: dict[str, Any], outcome: dict[str, Any]) -> dict[str, Any]:
+    """Report factual budget execution and ROI evidence; never infer value or advice."""
+    limit = plan.get("token_budget")
+    total = canonical["total_tokens"]
+    utilization = metric(None, None, "unknown", "percent", "Token budget or canonical total is unavailable")
+    remaining = metric(None, None, "unknown", "tokens", "Token budget or canonical total is unavailable")
+    variance = metric(None, None, "unknown", "tokens", "Token budget or canonical total is unavailable")
+    status = "not_configured" if limit is None else "unknown"
+    if limit is not None and limit > 0 and total["value"] is not None and total["state"] in {"measured", "derived"}:
+        utilization = metric(round(total["value"] / limit * 100, 2), None, "derived", "percent", "canonical total / Token budget")
+        remaining_value = limit - total["value"]
+        remaining = {"value": remaining_value, "known_sum": remaining_value, "state": "derived", "unit": "tokens", "reason": "Token budget - canonical total"}
+        variance_value = total["value"] - limit
+        variance = {"value": variance_value, "known_sum": variance_value, "state": "derived", "unit": "tokens", "reason": "canonical total - Token budget"}
+        status = "within" if total["value"] <= limit else "over"
+    elif limit == 0:
+        status = "unknown"
+        utilization["reason"] = "Token budget must be greater than zero"
+    return {
+        "token_budget_execution": {
+            "token_limit": limit,
+            "status": status,
+            "utilization_percent": utilization,
+            "remaining_tokens": remaining,
+            "variance_tokens": variance,
+        },
+        "accepted_output": outcome,
+        "authoritative_cost": monetary,
+        "financial_roi": metric(None, None, "unknown", "percent", "missing realized benefit evidence for the same task, accepted slice, period, and currency"),
+        "comparability": {"state": "unknown", "reason": "no matched cohort evidence; this report does not rank tasks or models"},
+    }
+
+
 def money(data: dict[str, Any]) -> dict[str, Any]:
     bills = data["authoritative_bills"]
     diagnostics = data["diagnostics"]
@@ -424,10 +523,11 @@ def budget_status(plan: dict[str, Any], usage: dict[str, Any], monetary: dict[st
         return {"status": "not_set", "token_limit": None, "money_limit": None, "money_currency": None, "reasons": ["未设置预算上限"]}
     decisions: list[str] = []
     reasons: list[str] = []
-    total = usage["total_tokens"]["value"]
+    total_metric = usage["total_tokens"]
+    total = total_metric["value"]
     if token_limit is not None:
-        if total is None:
-            decisions.append("unknown"); reasons.append("Token telemetry 不完整，不能判断 Token 预算")
+        if total is None or total_metric["state"] not in {"measured", "derived"}:
+            decisions.append("unknown"); reasons.append("Token telemetry 不完整或仅为估算，不能判断 Token 预算")
         elif total > token_limit:
             decisions.append("over"); reasons.append(f"实际 {total} tokens 超过预算 {token_limit}")
         else:
@@ -668,17 +768,18 @@ def render(data: dict[str, Any]) -> dict[str, Any]:
         eligibility_reasons.append("canonical telemetry 不完整")
     if outcome["accepted_business_slice"] is not True:
         eligibility_reasons.append("accepted business slice 未得到明确一致确认")
-    recommendations: list[str] = []
-    if canonical["total_tokens"]["value"] is None:
-        recommendations.append("补齐对应 provider/runtime 的 usage；缺失值继续保留 unknown。")
-    if monetary["value"] is None:
-        recommendations.append("如需货币 ROI，提供去重、非重叠且明确分配到 stable task 的真实账单。")
-    if outcome["accepted_business_slice"] is not True:
-        recommendations.append("人工指定 slice ID，并提供带时间、版本和 hash 的一致业务验收证据。")
-    recommendations.append("如需接入新的 runtime，先提供版本化 telemetry 样本并通过适配器回归。")
+    cache = cache_analysis(observation_plan)
+    shape = task_shape(events, lineage_present, data["diagnostics"])
+    switches = model_switches(events, observation_plan)
+    shape["model_switch_count"] = len(switches)
     report = {
-        "schema_version": "token-roi-report.v0.4",
+        "schema_version": "token-roi-report.v0.8",
         "report_only": True, "action_capabilities": [], "authorization_effect": "none",
+        "report_contract": {
+            "purpose": "task_token_analysis_with_roi_summary",
+            "model_calls": 0, "network_calls": 0, "recommendations_generated": False,
+            "analysis_layer": "actual", "roi_layer": "roi_summary",
+        },
         "identity": {**data["identity"], "generated_at": data["evidence_as_of"]},
         "plan": {k: data["plan"][k] for k in ("size_tier", "stages", "model_seats")},
         "actual": {
@@ -688,15 +789,17 @@ def render(data: dict[str, Any]) -> dict[str, Any]:
             "by_model": by_model,
             "by_model_and_role": by_model_and_role,
             "by_model_and_stage": by_model_and_stage,
+            "cache_analysis": cache, "task_shape": shape,
             "unknown_model_usage": aggregate_selected(
                 [event for domain in observation_plan["domains"] for event in domain["selected_events"] if event["model_id"] == "unknown" or "model_id" not in domain["attributable_dimensions"]],
                 ["model attribution is unknown"] if any("model_id" not in domain["attributable_dimensions"] and domain["selected_events"] for domain in observation_plan["domains"]) else [],
             ),
-            "model_switches": model_switches(events, observation_plan),
+            "model_switches": switches,
             "model_capability_annotations": data["capability_profiles"],
             "authoritative_monetary_cost": monetary, "estimated_monetary_cost": estimated_monetary,
         },
         "budget": budget,
+        "roi_summary": roi_summary(data["plan"], canonical, monetary, outcome),
         "lineage": {
             "sessions": list(sessions.values()), "providers": sorted(providers), "runtimes": sorted(runtimes),
             "counter_resets_detected": data["diagnostics"].get("counter_resets_detected", 0),
@@ -709,7 +812,6 @@ def render(data: dict[str, Any]) -> dict[str, Any]:
             "confidence": conf, "confidence_reasons": conf_reasons, "sources": data["sources"],
             "four_axes": axes_assessment["axes"], "four_axis_assessment": axes_assessment, "diagnostics": data["diagnostics"],
         },
-        "recommendations": recommendations,
         "disclaimers": [
             "本报告工具没有管理权限，也不会自行安装或启用其他组件。",
             "provider、runtime、model 与 agent role 是不同维度；provider-specific token 不强行等同。",
@@ -717,6 +819,7 @@ def render(data: dict[str, Any]) -> dict[str, Any]:
             "模型能力只展示显式、版本化 capability profile 注释，不评分、不调度、不建议自动替换。",
             "换新会话是否节省总 Token 尚未证明；单任务数据不能作为经济 A/B。",
             "报告不调度 Agent，不唤醒模型，不创建或切换任务，不改变 gate、权限、测试、审计或任务终止。",
+            "本工具只输出事实、证据状态与 ROI 证据边界，不生成开发建议、继续/暂停判断或模型替换建议。",
         ],
     }
     validate_report(report)
@@ -725,56 +828,117 @@ def render(data: dict[str, Any]) -> dict[str, Any]:
 
 def show(value: Any) -> str:
     if value is None:
-        return "unknown"
+        return "无法判断"
     if isinstance(value, bool):
-        return "true" if value else "false"
+        return "是" if value else "否"
     return f"{value:,}" if isinstance(value, int) else str(value)
+
+
+def zh_state(value: Any) -> str:
+    return {
+        "measured": "实测", "derived": "推导", "estimated": "估算", "unknown": "无法判断",
+        "within": "预算内", "over": "超预算", "not_set": "未设置", "not_configured": "未设置",
+        "high": "高", "medium": "中", "low": "低",
+    }.get(str(value), str(value))
+
+
+def zh_identity(value: Any) -> str:
+    return "未记录" if value in (None, "", "unknown") else str(value)
+
+
+def zh_unit(value: Any) -> str:
+    return "币种未记录" if value in (None, "", "unknown", "currency") else str(value)
+
+
+def zh_percent(metric_value: Any) -> str:
+    return "无法判断" if metric_value is None else f"{show(metric_value)}%"
+
+
+def zh_money(value: Any, unit: Any) -> str:
+    return "无法判断" if value is None else f"{show(value)} {zh_unit(unit)}"
+
+
+ZH_CATEGORY = {
+    "manager": "管理",
+    "worker": "执行",
+    "development": "开发",
+    "testing": "测试",
+    "audit": "审计",
+    "verification": "验证",
+    "rework": "返工",
+    "coordination": "协调",
+    "context": "上下文",
+    "handoff": "交接",
+    "bootstrap": "启动恢复",
+    "artifact_reread": "产物重读",
+}
+
+
+def zh_category(value: Any) -> str:
+    return ZH_CATEGORY.get(str(value), zh_identity(value))
+
+
+def zh_reason(value: Any) -> str:
+    translations = {
+        "missing realized benefit evidence for the same task, accepted slice, period, and currency":
+            "缺少同一任务、同一验收切片、同一期间和币种的已实现收益证据",
+        "no matched cohort evidence; this report does not rank tasks or models":
+            "缺少匹配的对照组证据；本报告不对任务或模型排名",
+    }
+    return translations.get(str(value), str(value).replace(" tokens", " Token"))
 
 
 def markdown(report: dict[str, Any]) -> str:
     canonical = report["actual"]["canonical_usage"]
     monetary = report["actual"]["authoritative_monetary_cost"]
     estimated_monetary = report["actual"]["estimated_monetary_cost"]
-    seats = "、".join(f"{seat.get('agent_role')}:{seat.get('model')}" for seat in report["plan"]["model_seats"]) or "未提供"
-    stages = "、".join(report["plan"]["stages"]) or "未提供"
+    seats = "、".join(f"{zh_category(seat.get('agent_role'))} Agent：{zh_identity(seat.get('model'))}" for seat in report["plan"]["model_seats"]) or "未提供"
+    stages = "、".join(zh_category(stage) for stage in report["plan"]["stages"]) or "未提供"
+    size_tier = {"tiny": "微型", "small": "小型", "medium": "中型", "large": "大型", "unknown": "未记录"}.get(report["plan"]["size_tier"], report["plan"]["size_tier"])
     lines = [
-        "# Token ROI 预算参考与复盘", "",
+        "# 任务 Token 剖析与 ROI 汇报", "",
         f"- 任务：`{report['identity']['stable_task_id']}`（{report['identity']['project']}）",
-        f"- 规模档位：{report['plan']['size_tier']}", f"- 计划阶段：{stages}", f"- 计划模型席位：{seats}",
-        f"- 预算状态：**{report['budget']['status']}**", f"- 证据置信度：**{report['evidence']['confidence']}**", "",
-        "## 实际成本", "",
-        f"唯一汇总口径：input={show(canonical['input_tokens']['value'])}，cached input={show(canonical['cached_input_tokens']['value'])}，output={show(canonical['output_tokens']['value'])}，total={show(canonical['total_tokens']['value'])} tokens。",
-        f"真实账单成本：{show(monetary['value'])} {monetary['unit']}（{monetary['state']}）。",
-        f"显式价格证据估算：{show(estimated_monetary['value'])} {estimated_monetary['unit']}（{estimated_monetary['state']}，不替代真实账单）。", "",
-        "分类成本是重叠诊断视图，不能彼此相加：", "", "| 分类 | total tokens | 状态 |", "|---|---:|---|",
+        f"- 规模档位：{size_tier}", f"- 计划阶段：{stages}", f"- 计划模型席位：{seats}",
+        f"- 预算状态：**{zh_state(report['budget']['status'])}**", f"- 证据置信度：**{zh_state(report['evidence']['confidence'])}**", "",
+        "## Token 消耗明细", "",
+        f"唯一汇总口径：输入={show(canonical['input_tokens']['value'])}，缓存输入={show(canonical['cached_input_tokens']['value'])}，输出={show(canonical['output_tokens']['value'])}，总计={show(canonical['total_tokens']['value'])} Token。",
+        f"真实账单成本：{zh_money(monetary['value'], monetary['unit'])}（{zh_state(monetary['state'])}）。",
+        f"显式价格证据估算：{zh_money(estimated_monetary['value'], estimated_monetary['unit'])}（{zh_state(estimated_monetary['state'])}，不替代真实账单）。", "",
+        f"缓存输入占比：{zh_percent(report['actual']['cache_analysis']['cache_share_percent']['value'])}（{zh_state(report['actual']['cache_analysis']['cache_share_percent']['state'])}）。",
+        f"任务观测：{report['actual']['task_shape']['session_count']} 个会话，{report['actual']['task_shape']['model_switch_count']} 次模型切换，观测跨度 {show(report['actual']['task_shape']['observed_span_seconds']['value'])} 秒。", "",
+        "分类成本是重叠诊断视图，不能彼此相加：", "", "| 分类 | 总 Token | 状态 |", "|---|---:|---|",
     ]
     for name, usage in report["actual"]["by_category"].items():
-        lines.append(f"| {name} | {show(usage['total_tokens']['value'])} | {usage['total_tokens']['state']} |")
-    lines.extend(["", "## 模型维度分析", "", "| provider | model_id | version | total tokens | 状态 |", "|---|---|---|---:|---|"])
+        lines.append(f"| {zh_category(name)} | {show(usage['total_tokens']['value'])} | {zh_state(usage['total_tokens']['state'])} |")
+    lines.extend(["", "## 模型维度分析", "", "| 服务提供方 | 模型标识 | 模型版本 | 总 Token | 状态 |", "|---|---|---|---:|---|"])
     for group in report["actual"]["by_model"]:
         dimensions = group["dimensions"]; total = group["usage"]["total_tokens"]
-        lines.append(f"| {dimensions['provider']} | {dimensions['model_id']} | {dimensions['model_version']} | {show(total['value'])} | {total['state']} |")
-    lines.extend(["", "按模型 × Agent role：", "", "| model_id | version | role | total tokens | 状态 |", "|---|---|---|---:|---|"])
+        lines.append(f"| {zh_identity(dimensions['provider'])} | {zh_identity(dimensions['model_id'])} | {zh_identity(dimensions['model_version'])} | {show(total['value'])} | {zh_state(total['state'])} |")
+    lines.extend(["", "按模型 × Agent 角色：", "", "| 模型标识 | 模型版本 | Agent 角色 | 总 Token | 状态 |", "|---|---|---|---:|---|"])
     for group in report["actual"]["by_model_and_role"]:
         dimensions = group["dimensions"]; total = group["usage"]["total_tokens"]
-        lines.append(f"| {dimensions['model_id']} | {dimensions['model_version']} | {dimensions['agent_role']} | {show(total['value'])} | {total['state']} |")
-    lines.extend(["", "按模型 × Stage：", "", "| model_id | version | stage | total tokens | 状态 |", "|---|---|---|---:|---|"])
+        lines.append(f"| {zh_identity(dimensions['model_id'])} | {zh_identity(dimensions['model_version'])} | {zh_category(dimensions['agent_role'])} | {show(total['value'])} | {zh_state(total['state'])} |")
+    lines.extend(["", "按模型 × 阶段：", "", "| 模型标识 | 模型版本 | 阶段 | 总 Token | 状态 |", "|---|---|---|---:|---|"])
     for group in report["actual"]["by_model_and_stage"]:
         dimensions = group["dimensions"]; total = group["usage"]["total_tokens"]
-        lines.append(f"| {dimensions['model_id']} | {dimensions['model_version']} | {dimensions['stage']} | {show(total['value'])} | {total['state']} |")
-    lines.append(f"\nunknown-model usage：{show(report['actual']['unknown_model_usage']['total_tokens']['value'])} tokens（{report['actual']['unknown_model_usage']['total_tokens']['state']}）。")
+        lines.append(f"| {zh_identity(dimensions['model_id'])} | {zh_identity(dimensions['model_version'])} | {zh_category(dimensions['stage'])} | {show(total['value'])} | {zh_state(total['state'])} |")
+    lines.append(f"\n模型身份未记录的用量：{show(report['actual']['unknown_model_usage']['total_tokens']['value'])} Token（{zh_state(report['actual']['unknown_model_usage']['total_tokens']['state'])}）。")
     if report["actual"]["model_switches"]:
         lines.append("\n模型切换：")
         for switch in report["actual"]["model_switches"]:
-            lines.append(f"- {show(switch['occurred_at'])} · {switch['runtime']}/{switch['session_id']}：{switch['from']['model_id']} → {switch['to']['model_id']}。")
-    lines.extend(["", "## 判断", ""])
-    lines.extend(f"- {reason}" for reason in report["budget"]["reasons"])
+            lines.append(f"- {show(switch['occurred_at'])} · {zh_identity(switch['runtime'])}/{zh_identity(switch['session_id'])}：{zh_identity(switch['from']['model_id'])} → {zh_identity(switch['to']['model_id'])}。")
+    roi = report["roi_summary"]
+    execution = roi["token_budget_execution"]
+    lines.extend(["", "## ROI 汇报层", ""])
+    lines.append(f"- Token 预算执行：{zh_state(execution['status'])}；使用率 {zh_percent(execution['utilization_percent']['value'])}；剩余 {show(execution['remaining_tokens']['value'])} Token。")
+    lines.append(f"- 财务 ROI：{show(roi['financial_roi']['value'])}（{zh_state(roi['financial_roi']['state'])}；{zh_reason(roi['financial_roi']['reason'])}）。")
+    lines.append("- 本节只汇报预算执行与 ROI 证据是否齐备，不把预算内、验收通过或低 Token 等同于收益。")
+    lines.extend(["", "## 证据判断", ""])
+    lines.extend(f"- {zh_reason(reason)}" for reason in report["budget"]["reasons"])
     outcome = report["business_outcome"]
-    lines.append(f"- Accepted business slice：{show(outcome['accepted_business_slice'])}；slice={show(outcome['accepted_slice_id'])}；依据：{outcome['basis']}。")
-    lines.append(f"- Counter reset：{report['lineage']['counter_resets_detected']}；counter ambiguity：{report['lineage']['counter_ambiguities']}；fork/subagent：{report['lineage']['subagent_or_fork_present']}。")
-    lines.append("- Economic A/B eligible：false。原因：" + "；".join(report["lineage"]["economic_ab_eligibility_reasons"]) + "。")
-    lines.extend(["", "## 建议", ""])
-    lines.extend(f"- {item}" for item in report["recommendations"])
+    lines.append(f"- 已验收业务切片：{show(outcome['accepted_business_slice'])}；切片={show(outcome['accepted_slice_id'])}；依据：{outcome['basis']}。")
+    lines.append(f"- 计数器重置：{report['lineage']['counter_resets_detected']}；计数器歧义：{report['lineage']['counter_ambiguities']}；分支/子 Agent：{show(report['lineage']['subagent_or_fork_present'])}。")
+    lines.append("- 经济 A/B 资格：不具备。原因：" + "；".join(report["lineage"]["economic_ab_eligibility_reasons"]) + "。")
     lines.extend(["", "## 边界声明", ""])
     lines.extend(f"- {item}" for item in report["disclaimers"])
     return "\n".join(lines) + "\n"

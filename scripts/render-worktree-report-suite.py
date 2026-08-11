@@ -67,7 +67,7 @@ def create_suite(args: argparse.Namespace) -> tuple[Path, str]:
         }
     binding = reports["full"].get("token_roi_binding")
     index = {
-        "schema_version": "worktree-report-suite-index.v0.7",
+        "schema_version": "worktree-report-suite-index.v0.8",
         "stable_task_id": normalized["identity"]["stable_task_id"],
         "observed_as_of": normalized["identity"]["observed_as_of"],
         "language": args.language,
@@ -81,7 +81,7 @@ def create_suite(args: argparse.Namespace) -> tuple[Path, str]:
         "token_roi_report_sha256": binding["report_sha256"] if binding else None,
         "reports": report_records,
     }
-    CORE.validate(index, "worktree-report-suite-index.v0.7.json")
+    CORE.validate(index, "worktree-report-suite-index.v0.8.json")
     index_path = target / "audit-index.json"
     index_path.write_bytes(CORE.json_bytes(index))
     return target, CORE.sha256_file(index_path)

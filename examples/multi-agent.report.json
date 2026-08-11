@@ -1478,6 +1478,29 @@
         }
       }
     ],
+    "cache_analysis": {
+      "cache_share_percent": {
+        "known_sum": null,
+        "reason": "cache bucket semantics or input telemetry is unknown",
+        "state": "unknown",
+        "unit": "percent",
+        "value": null
+      },
+      "cached_input_tokens": {
+        "known_sum": 0,
+        "reason": "cache bucket semantics or input telemetry is unknown",
+        "state": "unknown",
+        "unit": "tokens",
+        "value": null
+      },
+      "uncached_input_tokens": {
+        "known_sum": 0,
+        "reason": "cache bucket semantics or input telemetry is unknown",
+        "state": "unknown",
+        "unit": "tokens",
+        "value": null
+      }
+    },
     "canonical_usage": {
       "cached_input_tokens": {
         "known_sum": 310,
@@ -1673,6 +1696,24 @@
         "roi-multi/openhands/openhands/o1/o-event"
       ]
     },
+    "task_shape": {
+      "counter_reset_count": 0,
+      "event_count": 6,
+      "known_model_count": 6,
+      "model_switch_count": 0,
+      "multi_session": true,
+      "observed_span_seconds": {
+        "known_sum": 300,
+        "reason": "latest event time minus earliest event time",
+        "state": "derived",
+        "unit": "seconds",
+        "value": 300
+      },
+      "provider_count": 6,
+      "runtime_count": 6,
+      "session_count": 6,
+      "subagent_or_fork_present": false
+    },
     "unknown_model_usage": {
       "cached_input_tokens": {
         "known_sum": 0,
@@ -1726,7 +1767,8 @@
     "cached input 与累计 input 不直接换算真实费用。",
     "模型能力只展示显式、版本化 capability profile 注释，不评分、不调度、不建议自动替换。",
     "换新会话是否节省总 Token 尚未证明；单任务数据不能作为经济 A/B。",
-    "报告不调度 Agent，不唤醒模型，不创建或切换任务，不改变 gate、权限、测试、审计或任务终止。"
+    "报告不调度 Agent，不唤醒模型，不创建或切换任务，不改变 gate、权限、测试、审计或任务终止。",
+    "本工具只输出事实、证据状态与 ROI 证据边界，不生成开发建议、继续/暂停判断或模型替换建议。"
   ],
   "evidence": {
     "confidence": "low",
@@ -1898,12 +1940,65 @@
       "audit"
     ]
   },
-  "recommendations": [
-    "补齐对应 provider/runtime 的 usage；缺失值继续保留 unknown。",
-    "如需货币 ROI，提供去重、非重叠且明确分配到 stable task 的真实账单。",
-    "人工指定 slice ID，并提供带时间、版本和 hash 的一致业务验收证据。",
-    "如需接入新的 runtime，先提供版本化 telemetry 样本并通过适配器回归。"
-  ],
+  "report_contract": {
+    "analysis_layer": "actual",
+    "model_calls": 0,
+    "network_calls": 0,
+    "purpose": "task_token_analysis_with_roi_summary",
+    "recommendations_generated": false,
+    "roi_layer": "roi_summary"
+  },
   "report_only": true,
-  "schema_version": "token-roi-report.v0.4"
+  "roi_summary": {
+    "accepted_output": {
+      "accepted_business_slice": null,
+      "accepted_slice_id": null,
+      "basis": "缺少显式 business_acceptance 证据",
+      "state": "unknown"
+    },
+    "authoritative_cost": {
+      "known_sum": null,
+      "reason": "no authoritative billing source with identity, allocation, version, and time range",
+      "state": "unknown",
+      "unit": "currency",
+      "value": null
+    },
+    "comparability": {
+      "reason": "no matched cohort evidence; this report does not rank tasks or models",
+      "state": "unknown"
+    },
+    "financial_roi": {
+      "known_sum": null,
+      "reason": "missing realized benefit evidence for the same task, accepted slice, period, and currency",
+      "state": "unknown",
+      "unit": "percent",
+      "value": null
+    },
+    "token_budget_execution": {
+      "remaining_tokens": {
+        "known_sum": null,
+        "reason": "Token budget or canonical total is unavailable",
+        "state": "unknown",
+        "unit": "tokens",
+        "value": null
+      },
+      "status": "not_configured",
+      "token_limit": null,
+      "utilization_percent": {
+        "known_sum": null,
+        "reason": "Token budget or canonical total is unavailable",
+        "state": "unknown",
+        "unit": "percent",
+        "value": null
+      },
+      "variance_tokens": {
+        "known_sum": null,
+        "reason": "Token budget or canonical total is unavailable",
+        "state": "unknown",
+        "unit": "tokens",
+        "value": null
+      }
+    }
+  },
+  "schema_version": "token-roi-report.v0.8"
 }
