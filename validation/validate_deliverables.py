@@ -32,10 +32,13 @@ def validate(schema_name: str, paths: list[Path]) -> None:
 
 def main() -> int:
     validate("token-roi-input.v0.4.json", sorted(path for path in (ROOT / "examples").glob("*.normalized.json") if not path.name.startswith("worktree-")))
-    validate("token-roi-report.v0.4.json", sorted(path for path in (ROOT / "examples").glob("*.report.json") if not path.name.startswith("worktree-")))
+    validate("token-roi-report.v0.8.json", sorted(path for path in (ROOT / "examples").glob("*.report.json") if not path.name.startswith("worktree-")))
     manifests = sorted((ROOT / "examples" / "archive").glob("*/*/manifest.json"))
     if manifests:
-        validate("token-roi-archive-manifest.v0.4.json", manifests)
+        validate("token-roi-archive-manifest.v0.8.json", manifests)
+    legacy_manifests = sorted((ROOT / "examples" / "legacy-token-archive").glob("*/*/manifest.json"))
+    if legacy_manifests:
+        validate("token-roi-archive-manifest.v0.4.json", legacy_manifests)
     worktree_normalized = ROOT / "examples" / "worktree-session.normalized.json"
     if worktree_normalized.exists():
         validate("worktree-session-input.v0.5.json", [worktree_normalized])
@@ -44,20 +47,20 @@ def main() -> int:
         if path.name != "worktree-session.normalized.json"
     )
     if worktree_reports:
-        validate("worktree-session-report.v0.7.json", worktree_reports)
+        validate("worktree-session-report.v0.8.json", worktree_reports)
     suite_indexes = sorted((ROOT / "examples" / "report-suites").glob("*/audit-index.json"))
     if suite_indexes:
-        validate("worktree-report-suite-index.v0.7.json", suite_indexes)
+        validate("worktree-report-suite-index.v0.8.json", suite_indexes)
     suite_reports = sorted((ROOT / "examples" / "report-suites").glob("*/*.json"))
     suite_reports = [path for path in suite_reports if path.name not in {"audit-index.json", "normalized-input.json"}]
     if suite_reports:
-        validate("worktree-session-report.v0.7.json", suite_reports)
+        validate("worktree-session-report.v0.8.json", suite_reports)
     suite_inputs = sorted((ROOT / "examples" / "report-suites").glob("*/normalized-input.json"))
     if suite_inputs:
         validate("worktree-session-input.v0.5.json", suite_inputs)
     worktree_manifests = sorted((ROOT / "examples" / "worktree-session-archive").glob("*/*/manifest.json"))
     if worktree_manifests:
-        validate("worktree-session-archive-manifest.v0.7.json", worktree_manifests)
+        validate("worktree-session-archive-manifest.v0.8.json", worktree_manifests)
     return 0
 
 

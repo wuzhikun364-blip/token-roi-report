@@ -24,7 +24,7 @@ def archive(args: argparse.Namespace) -> tuple[Path, str]:
     if not CORE.SAFE_ID.fullmatch(args.artifact_run_id): raise ValueError("unsafe artifact_run_id")
     normalized = CORE.strict_load(Path(args.normalized_input).expanduser().resolve(strict=True))
     report = CORE.strict_load(Path(args.report_json).expanduser().resolve(strict=True))
-    CORE.validate(report, "worktree-session-report.v0.7.json")
+    CORE.validate(report, "worktree-session-report.v0.8.json")
     token_path = Path(args.token_roi_report) if args.token_roi_report else None
     presentation = report["presentation"]
     expected = RENDERER.render(normalized, token_path, presentation["report_form"], presentation["language"], presentation["report_trigger"])
@@ -43,8 +43,8 @@ def archive(args: argparse.Namespace) -> tuple[Path, str]:
     for name, payload in payloads.items(): (target / name).write_bytes(payload)
     binding = report.get("token_roi_binding")
     manifest = {
-        "archive_schema_version": "worktree-session-archive-manifest.v0.7", "artifact_run_id": args.artifact_run_id,
-        "stable_task_id": task_id, "created_at": created_at, "tool_version": "token-roi-report-candidate.v0.7",
+        "archive_schema_version": "worktree-session-archive-manifest.v0.8", "artifact_run_id": args.artifact_run_id,
+        "stable_task_id": task_id, "created_at": created_at, "tool_version": "token-roi-report-candidate.v0.8",
         "report_only": True, "action_capabilities": [], "authorization_effect": "none",
         "report_form": presentation["report_form"], "language": presentation["language"], "report_trigger": presentation["report_trigger"],
         "report_family_id": report["audit_index"]["report_family_id"],
@@ -56,7 +56,7 @@ def archive(args: argparse.Namespace) -> tuple[Path, str]:
         "raw_snapshots_copied": False,
     }
     manifest["manifest_payload_sha256"] = CORE.canonical_hash(manifest)
-    CORE.validate(manifest, "worktree-session-archive-manifest.v0.7.json")
+    CORE.validate(manifest, "worktree-session-archive-manifest.v0.8.json")
     payload = CORE.json_bytes(manifest); (target / "manifest.json").write_bytes(payload)
     return target, CORE.sha256_bytes(payload)
 

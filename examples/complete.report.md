@@ -1,69 +1,74 @@
-# Token ROI 预算参考与复盘
+# 任务 Token 剖析与 ROI 汇报
 
 - 任务：`roi-demo`（token-roi-candidate）
-- 规模档位：small
-- 计划阶段：development、testing
-- 计划模型席位：manager:gpt-example、worker:gpt-worker
-- 预算状态：**within**
-- 证据置信度：**high**
+- 规模档位：小型
+- 计划阶段：开发、测试
+- 计划模型席位：管理 Agent：gpt-example、执行 Agent：gpt-worker
+- 预算状态：**预算内**
+- 证据置信度：**高**
 
-## 实际成本
+## Token 消耗明细
 
-唯一汇总口径：input=2,500，cached input=1,600，output=270，total=2,770 tokens。
-真实账单成本：1.25 USD（measured）。
-显式价格证据估算：unknown currency（unknown，不替代真实账单）。
+唯一汇总口径：输入=2,500，缓存输入=1,600，输出=270，总计=2,770 Token。
+真实账单成本：1.25 USD（实测）。
+显式价格证据估算：无法判断（无法判断，不替代真实账单）。
+
+缓存输入占比：无法判断（无法判断）。
+任务观测：2 个会话，0 次模型切换，观测跨度 180 秒。
 
 分类成本是重叠诊断视图，不能彼此相加：
 
-| 分类 | total tokens | 状态 |
+| 分类 | 总 Token | 状态 |
 |---|---:|---|
-| manager | unknown | unknown |
-| worker | 790 | derived |
-| development | unknown | unknown |
-| testing | 790 | derived |
-| audit | unknown | unknown |
-| verification | unknown | unknown |
-| rework | unknown | unknown |
-| coordination | unknown | unknown |
-| context | unknown | unknown |
-| handoff | unknown | unknown |
-| bootstrap | unknown | unknown |
-| artifact_reread | unknown | unknown |
+| 管理 | 无法判断 | 无法判断 |
+| 执行 | 790 | 推导 |
+| 开发 | 无法判断 | 无法判断 |
+| 测试 | 790 | 推导 |
+| 审计 | 无法判断 | 无法判断 |
+| 验证 | 无法判断 | 无法判断 |
+| 返工 | 无法判断 | 无法判断 |
+| 协调 | 无法判断 | 无法判断 |
+| 上下文 | 无法判断 | 无法判断 |
+| 交接 | 无法判断 | 无法判断 |
+| 启动恢复 | 无法判断 | 无法判断 |
+| 产物重读 | 无法判断 | 无法判断 |
 
 ## 模型维度分析
 
-| provider | model_id | version | total tokens | 状态 |
+| 服务提供方 | 模型标识 | 模型版本 | 总 Token | 状态 |
 |---|---|---|---:|---|
-| codex | gpt-worker | 2026-08 | 790 | derived |
-| codex | unknown | unknown | unknown | unknown |
+| codex | gpt-worker | 2026-08 | 790 | 推导 |
+| codex | 未记录 | 未记录 | 无法判断 | 无法判断 |
 
-按模型 × Agent role：
+按模型 × Agent 角色：
 
-| model_id | version | role | total tokens | 状态 |
+| 模型标识 | 模型版本 | Agent 角色 | 总 Token | 状态 |
 |---|---|---|---:|---|
-| gpt-worker | 2026-08 | worker | 790 | derived |
-| unknown | unknown | unknown | unknown | unknown |
+| gpt-worker | 2026-08 | 执行 | 790 | 推导 |
+| 未记录 | 未记录 | 未记录 | 无法判断 | 无法判断 |
 
-按模型 × Stage：
+按模型 × 阶段：
 
-| model_id | version | stage | total tokens | 状态 |
+| 模型标识 | 模型版本 | 阶段 | 总 Token | 状态 |
 |---|---|---|---:|---|
-| gpt-worker | 2026-08 | testing | 790 | derived |
-| unknown | unknown | unknown | unknown | unknown |
+| gpt-worker | 2026-08 | 测试 | 790 | 推导 |
+| 未记录 | 未记录 | 未记录 | 无法判断 | 无法判断 |
 
-unknown-model usage：unknown tokens（unknown）。
+模型身份未记录的用量：无法判断 Token（无法判断）。
 
-## 判断
+## ROI 汇报层
 
-- 实际 2770 tokens 未超过预算 10000
+- Token 预算执行：预算内；使用率 27.7%；剩余 7,230 Token。
+- 财务 ROI：无法判断（无法判断；缺少同一任务、同一验收切片、同一期间和币种的已实现收益证据）。
+- 本节只汇报预算执行与 ROI 证据是否齐备，不把预算内、验收通过或低 Token 等同于收益。
+
+## 证据判断
+
+- 实际 2770 Token 未超过预算 10000
 - 真实账单 1.25 USD 未超过预算 2 USD
-- Accepted business slice：true；slice=slice-1；依据：指定 slice 的显式、未过期且一致的验收证据。
-- Counter reset：0；counter ambiguity：0；fork/subagent：False。
-- Economic A/B eligible：false。原因：本报告只观察一个 stable_task_id，不能自行证明真实独立匹配 A/B；A/B 必须按 stable_task_id 与 accepted business slice 比较，不能按 session/reentry 数量比较。
-
-## 建议
-
-- 如需接入新的 runtime，先提供版本化 telemetry 样本并通过适配器回归。
+- 已验收业务切片：是；切片=slice-1；依据：指定 slice 的显式、未过期且一致的验收证据。
+- 计数器重置：0；计数器歧义：0；分支/子 Agent：否。
+- 经济 A/B 资格：不具备。原因：本报告只观察一个 stable_task_id，不能自行证明真实独立匹配 A/B；A/B 必须按 stable_task_id 与 accepted business slice 比较，不能按 session/reentry 数量比较。
 
 ## 边界声明
 
@@ -73,3 +78,4 @@ unknown-model usage：unknown tokens（unknown）。
 - 模型能力只展示显式、版本化 capability profile 注释，不评分、不调度、不建议自动替换。
 - 换新会话是否节省总 Token 尚未证明；单任务数据不能作为经济 A/B。
 - 报告不调度 Agent，不唤醒模型，不创建或切换任务，不改变 gate、权限、测试、审计或任务终止。
+- 本工具只输出事实、证据状态与 ROI 证据边界，不生成开发建议、继续/暂停判断或模型替换建议。

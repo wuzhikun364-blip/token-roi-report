@@ -97,6 +97,27 @@ class TokenRoiReportTests(unittest.TestCase):
         self.assertFalse(report["lineage"]["economic_ab_eligible"])
         self.assertTrue(report["lineage"]["economic_ab_eligibility_reasons"])
 
+    def test_v08_is_task_token_analysis_with_fact_only_roi_layer(self) -> None:
+        data = COLLECTOR.collect(args_for(ROOT / "fixtures" / "complete-telemetry.json", "roi-demo"))
+        report = RENDERER.render(data)
+        self.assertEqual("token-roi-report.v0.8", report["schema_version"])
+        self.assertEqual("task_token_analysis_with_roi_summary", report["report_contract"]["purpose"])
+        self.assertEqual(0, report["report_contract"]["model_calls"])
+        self.assertFalse(report["report_contract"]["recommendations_generated"])
+        self.assertIn("cache_analysis", report["actual"])
+        self.assertIn("task_shape", report["actual"])
+        self.assertNotIn("recommendations", report)
+        rendered = RENDERER.markdown(report)
+        self.assertIn("# 任务 Token 剖析与 ROI 汇报", rendered)
+        self.assertIn("## Token 消耗明细", rendered)
+        self.assertIn("## ROI 汇报层", rendered)
+        self.assertNotIn("## 建议", rendered)
+        for forbidden in ("recommendations", "next_step", "next_check"):
+            mutated = copy.deepcopy(report)
+            mutated[forbidden] = []
+            with self.assertRaises(ValueError):
+                RENDERER.validate_report(mutated)
+
     def test_mixed_known_and_wholly_missing_usage_propagates_unknown(self) -> None:
         data = COLLECTOR.collect(args_for(ROOT / "fixtures" / "missing-telemetry.json", "roi-missing", money_budget=None, money_budget_currency=None, accepted_slice_id=None))
         self.assertEqual(2, len(data["events"]))
@@ -167,6 +188,22 @@ class TokenRoiReportTests(unittest.TestCase):
         report = RENDERER.render(self.collect_rows(rows, money_budget=None, money_budget_currency=None, accepted_slice_id=None))
         self.assertEqual("estimated", report["actual"]["canonical_usage"]["input_tokens"]["state"])
         self.assertEqual("estimated", report["actual"]["canonical_usage"]["total_tokens"]["state"])
+        self.assertEqual("unknown", report["budget"]["status"])
+        execution = report["roi_summary"]["token_budget_execution"]
+        self.assertEqual("unknown", execution["status"])
+        self.assertIsNone(execution["utilization_percent"]["value"])
+
+    def test_chinese_model_unknown_is_human_readable_without_guessing(self) -> None:
+        rows = [{
+            "type":"model_usage", "task_id":"task-1", "event_id":"unknown-model",
+            "provider":"codex", "runtime":"codex", "model_id":"unknown", "model_version":"unknown",
+            "usage":{"input_tokens":10,"cached_input_tokens":2,"output_tokens":1},
+        }]
+        report = RENDERER.render(self.collect_rows(rows, money_budget=None, money_budget_currency=None, accepted_slice_id=None))
+        rendered = RENDERER.markdown(report)
+        self.assertIn("| codex | 未记录 | 未记录 |", rendered)
+        self.assertNotIn("unknown@unknown", rendered)
+        self.assertNotIn("| codex | unknown | unknown |", rendered)
 
     def test_generic_metric_level_state_is_preserved(self) -> None:
         rows = [{
@@ -608,7 +645,7 @@ class TokenRoiReportTests(unittest.TestCase):
             subprocess.run(command,check=True); archive=root/"a"/"task-1"/"run"; manifest_path=archive/"manifest.json"
             manifest=json.loads(manifest_path.read_text()); manifest["files"].pop("report.md"); manifest.pop("manifest_payload_sha256"); manifest["manifest_payload_sha256"]=__import__("hashlib").sha256(json.dumps(manifest,ensure_ascii=False,sort_keys=True,separators=(",",":" )).encode()).hexdigest(); manifest_path.write_text(json.dumps(manifest))
             self.assertNotEqual(0,subprocess.run(verify_command(archive),capture_output=True).returncode)
-            fabricated=copy.deepcopy(report); fabricated["recommendations"].append("fabricated"); j.write_text(json.dumps(fabricated));
+            fabricated=copy.deepcopy(report); fabricated["disclaimers"].append("fabricated"); j.write_text(json.dumps(fabricated));
             bad_command=[sys.executable,str(ARCHIVER_PATH),"--normalized-input",str(n),"--report-json",str(j),"--report-markdown",str(m),"--archive-dir",str(root/"b"),"--report-run-id","run","--created-at","2026-01-01T00:00:00Z"]
             bad=subprocess.run(bad_command,capture_output=True)
             self.assertNotEqual(0,bad.returncode)
@@ -618,7 +655,7 @@ class TokenRoiReportTests(unittest.TestCase):
             j.write_text(json.dumps(report)); m.write_text(RENDERER.markdown(report))
             derive_command=[sys.executable,str(ARCHIVER_PATH),"--normalized-input",str(n),"--report-json",str(j),"--report-markdown",str(m),"--archive-dir",str(root/"c"),"--report-run-id","run","--created-at","2026-01-01T00:00:00Z"]
             subprocess.run(derive_command,check=True); derive_archive=root/"c"/"task-1"/"run"; derive_report=derive_archive/"report.json"; derive_manifest_path=derive_archive/"manifest.json"
-            derive_fabricated=copy.deepcopy(report); derive_fabricated["recommendations"].append("fabricated"); derive_report.write_text(json.dumps(derive_fabricated,ensure_ascii=False,sort_keys=True,indent=2)+"\n")
+            derive_fabricated=copy.deepcopy(report); derive_fabricated["disclaimers"].append("fabricated"); derive_report.write_text(json.dumps(derive_fabricated,ensure_ascii=False,sort_keys=True,indent=2)+"\n")
             derive_manifest=json.loads(derive_manifest_path.read_text()); payload=derive_report.read_bytes(); derive_manifest["files"]["report.json"]={"sha256":__import__("hashlib").sha256(payload).hexdigest(),"size_bytes":len(payload)}; derive_manifest.pop("manifest_payload_sha256"); derive_manifest["manifest_payload_sha256"]=__import__("hashlib").sha256(json.dumps(derive_manifest,ensure_ascii=False,sort_keys=True,separators=(",",":" )).encode()).hexdigest(); derive_manifest_path.write_text(json.dumps(derive_manifest))
             self.assertNotEqual(0,subprocess.run(verify_command(derive_archive),capture_output=True).returncode)
 

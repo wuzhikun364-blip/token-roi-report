@@ -34,7 +34,7 @@ def verify(path: Path, anchor: str, token_path: Path | None) -> dict:
         elif not index_path.is_file() or CORE.sha256_file(index_path) != anchor:
             errors.append("audit index external anchor mismatch")
         index = CORE.strict_load(index_path)
-        CORE.validate(index, "worktree-report-suite-index.v0.7.json")
+        CORE.validate(index, "worktree-report-suite-index.v0.8.json")
         expected_names = {"audit-index.json", index["normalized_input"]["artifact_name"]}
         for record in index["reports"].values():
             expected_names.add(record["json"]["artifact_name"])
@@ -62,7 +62,7 @@ def verify(path: Path, anchor: str, token_path: Path | None) -> dict:
                 if not member_path.is_file() or member_path.is_symlink() or CORE.sha256_file(member_path) != member_record["sha256"] or member_path.stat().st_size != member_record["size_bytes"]:
                     errors.append(f"member hash/size mismatch: {member_path.name}")
             report = CORE.strict_load(json_path)
-            CORE.validate(report, "worktree-session-report.v0.7.json")
+            CORE.validate(report, "worktree-session-report.v0.8.json")
             declared_json_name = report["audit_index"]["current_artifact_name"]
             declared_markdown_name = Path(declared_json_name).with_suffix(".md").name
             if record["json"]["artifact_name"] != declared_json_name:

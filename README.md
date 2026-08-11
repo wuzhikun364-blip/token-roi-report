@@ -2,83 +2,67 @@
 
 [English](README.en.md) · 中文
 
-> 当前版本：`v0.7.0-alpha`。这是可运行、可测试的开源候选，不是 Agent 管理器、财务系统或业务验收系统。
+> 当前版本：`v0.8.0-alpha`。核心是任务 Token 剖析；ROI 是基于剖析事实的第二层汇报。
 
-一个本地、确定性、report-only 的多 Agent 记账候选工具。它把显式提供的生命周期、Token、账单、业务验收、会话和 Git worktree 快照归一化为 JSON，并生成中文或英文业务 Markdown。
+这是一个本地、确定性、report-only 的任务记账工具。它把外部显式提供的 Token、缓存、模型、运行环境、阶段、会话、Agent、Git worktree、账单和验收证据归一化，回答两类问题：
 
-它不会调用模型或网络，不会发现或调度 Agent，不会创建/切换会话或 worktree，也不会改变权限、gate、测试、审计、业务验收或任务终止。所有输出路径由调用者显式指定。
+1. **任务实际怎么消耗 Token**：输入、缓存输入、输出、模型、运行环境、角色、阶段、类别、会话和长任务链路分别发生了什么；
+2. **这些事实能支持什么 ROI 汇报**：Token 预算执行、权威成本和财务 ROI 的证据是否齐备。缺证据即 `unknown`，不会制造结论。
 
-## 三种阅读形式
+工具本身调用 **0 个模型**，不联网，不生成建议，不推荐模型，不决定继续或暂停任务，也不调度 Agent。JSON 固定包含 `report_only=true`、`action_capabilities=[]`、`authorization_effect=none`。
 
-- `report_log`：最短审计索引。记录 task、证据截止时间、诊断数、`report_family_id` 和配套完整报告 canonical SHA256。
-- `full`：完整复盘。包含 Token 投入产出、会话、执行角色、运行环境、精确模型证据、Git 工作树、未提交改动、负责人/租约、新鲜度和提交版本分叉。
-- `session_short`：会话 Token 效益简报。首屏显示 Token 消耗、预算使用率、非财务预算效益指数、经济性和财务 ROI 证据边界，再显示最新会话与异常。
+## 三种配套报告
 
-三种形式共用同一 canonical 数据口径。日志版和完整复盘版由同一个 `report_family_id` 关联，日志版保存完整报告的确定性文件名与 canonical SHA256。推荐用三报告套件一次生成并校验三者；单独一个哈希只能做索引，不能充当真实性凭证。报告日志是一次一条的不可变 artifact；脚本不会自动追加、轮转或清理日志。
+- `report_log`：最短审计日志，用于快速索引同一报告族和配套完整报告；
+- `full`：完整任务 Token 剖析与 ROI 汇报，适合阶段或项目复盘；
+- `session_short`：可嵌入 AI 会话任务报告的短报，首屏展示 Token 总量、输入/缓存/输出、预算执行、缓存占比、财务 ROI 证据边界和最新会话。
 
-`--language zh-CN|en` 控制 Markdown 语言，JSON 字段名保持稳定，便于跨语言审计。公开样例见 `examples/worktree-session.*.zh-CN.md` 与 `examples/worktree-session.*.en.md`。输入 fixture 使用虚构标识和占位路径，不包含本机绝对路径、真实会话 ID、owner/lease 或私人仓库名。
+三种报告共享 `report_family_id`。审计套件使用外部保存的 index SHA256，同时校验日志、完整报告、短报、文件名和 canonical hash，避免日志索引与完整报告断链。
 
-## 适合谁
+## 模型与运行时
 
-- 需要比较多个 Agent、模型、会话和 Git worktree 投入的研发负责人；
-- 需要保留可复核 Token 预算证据的个人开发者或团队；
-- 需要中文/英文三种报告，但不希望引入新的调度或监控控制面的项目。
+契约不是 Codex 专用。`provider`、`runtime`、`model_id`、`model_version`、`service_tier`、`reasoning_effort` 和 `inference_profile` 分开保存。运行时明确提供 `gpt-5.6-sol`、`gpt-5.6-luna`、Claude、K3、MiMo、Multica 或 OpenHands 模型标识时可原样记录；缺少权威字段时显示“模型身份未记录”，不会猜成默认模型，也不会把 `max` 误拼进 model ID。
 
-## 安装与运行
+## 安装与快速验证
 
-要求 Python 3.11+，依赖 `jsonschema>=4.18` 与 `referencing>=0.30`。本项目无需网络服务或后台进程。
+要求 Python 3.11+，依赖 `jsonschema>=4.18` 与 `referencing>=0.30`。
 
 ```bash
 git clone https://github.com/wuzhikun364-blip/token-roi-report.git
 cd token-roi-report
 python3 -m pip install -r requirements.txt
 python3 -m unittest discover -s tests -v
+python3 validation/validate_deliverables.py
 ```
 
-如果要作为 Agent Skill 使用，再由使用者人工复制或链接到对应运行时的 Skill 目录。仓库本身不会自动安装、启用或修改任何 Agent 配置。
+生成 Token 剖析报告：
 
 ```bash
-python3 scripts/collect-worktree-session-snapshots.py \
-  --stable-task-id roi-demo \
-  --observed-as-of 2026-08-10T02:30:00Z \
-  --input fixtures/worktree-session-snapshots.json \
-  --output /explicit/output/worktree.normalized.json
+python3 scripts/collect-token-roi-inputs.py \
+  --stable-task-id TASK-1 --project PROJECT --size-tier small \
+  --planned-stage development --planned-seat worker:gpt-5.6-sol \
+  --input evidence.json --output normalized.json
 
-python3 scripts/render-worktree-session-report.py \
-  --input /explicit/output/worktree.normalized.json \
-  --token-roi-report examples/complete.report.json \
-  --report-form full \
-  --language zh-CN \
-  --report-trigger stage_exit \
-  --output-json /explicit/output/worktree.report.json \
-  --output-markdown /explicit/output/worktree.report.md
-
-SUITE_RESULT="$(python3 scripts/render-worktree-report-suite.py \
-  --normalized-input /explicit/output/worktree.normalized.json \
-  --token-roi-report examples/complete.report.json \
-  --output-dir /explicit/output/report-suite \
-  --language zh-CN \
-  --report-trigger stage_exit)"
-
-EXPECTED_INDEX_SHA256="$(printf '%s' "$SUITE_RESULT" | \
-  python3 -c 'import json,sys; print(json.load(sys.stdin)["audit_index_sha256"])')"
-
-python3 scripts/verify-worktree-report-suite.py \
-  --report-suite /explicit/output/report-suite \
-  --token-roi-report examples/complete.report.json \
-  --expected-index-sha256 "$EXPECTED_INDEX_SHA256"
+python3 scripts/render-token-roi-report.py \
+  --input normalized.json --output-json report.json --output-markdown report.md
 ```
 
-将 `--report-form` 改为 `report_log` 或 `session_short` 即可生成另外两种形式；将 `--language` 改为 `en` 生成英文版。
+生成可嵌入会话的三报告套件：
 
-模型不会被拼成一个含糊展示名。每条快照分别保存 `provider`、`runtime`、`model_id`、`model_version`、`service_tier`、`reasoning_effort` 与 `inference_profile`。例如可明确表达 `model_id=gpt-5.6-luna` 且 `reasoning_effort=max`；不能自行改写成 `gpt-5.6-luna-max`。契约可接收任意 provider 的权威模型 ID，因此不只支持 Codex；但它不是联网模型目录，无法从缺失 telemetry 猜出模型。JSON 的缺失值仍为 `unknown`，中文报告会改写为“模型身份未记录”，不会显示成一整行 `unknown`。
+```bash
+python3 scripts/render-worktree-report-suite.py \
+  --normalized-input worktree-normalized.json \
+  --token-roi-report report.json \
+  --output-dir report-suite --language zh-CN --report-trigger stage_exit
+```
 
-Token 预算效益指数以 100 为预算基准，计算式为 `Token 预算 / Token 实际消耗 × 100`，且只在 Token 总量、正数预算和明确实测的已验收成果都存在时计算。它是预算执行指标，不是财务收益率。真正财务 ROI 需要同一任务和验收成果的明确收益证据与权威成本；缺任一项就显示“无法计算”。
+所有输入、输出目录都必须显式指定。归档与套件均拒绝覆盖、额外成员和 symlink/path 逃逸。
 
-只需低成本心跳时运行 collector 即可；完整 renderer/archive 由外部流程在阶段出口、超预算或异常时显式调用。统计本身消耗 0 模型 Token。
+## 指标边界
 
-## 开源与安全
+- canonical Token 总量只按已证明语义计算；`cached_input_tokens` 单列，不盲目再次计入总量；
+- Token 预算只显示使用率、剩余、偏差和 `within|over|unknown|not_configured`，不再称为“经济性”或“效益指数”；
+- 财务 ROI 只有在同一任务、同一验收成果、同一时间范围和币种下同时存在真实收益与权威成本时才允许计算；当前缺收益证据时必须为 `unknown`；
+- 报告只给事实、归因、证据状态和审计链接，不给开发建议。生产 AI 可以另行读取报告生成建议，并单独记账。
 
-代码采用 [MIT License](LICENSE)。架构、安全、隐私、兼容与迁移说明见 `docs/`；公开能力与限制见 [公开说明](docs/PUBLIC_NOTICE.md)；开源维护方案见 [开源方案](docs/OPEN_SOURCE_PLAN.md)。提交修改前请阅读 [贡献指南](CONTRIBUTING.md) 和 [安全策略](SECURITY.md)。
-
-中文与英文完整三报告样例分别位于 `examples/report-suites/zh-CN/` 和 `examples/report-suites/en/`。所有公开 fixture 使用合成标识和占位路径，不应包含本机路径、真实会话 ID、私人仓库信息或凭证值。
+完整中文样例见 [会话短报](examples/worktree-session.session_short.zh-CN.md) 和 [完整复盘](examples/worktree-session.full.zh-CN.md)。架构、安全、隐私、迁移与公开边界见 `docs/`。代码采用 [MIT License](LICENSE)。

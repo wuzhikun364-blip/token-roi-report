@@ -19,16 +19,16 @@
 
 - worktree `wt-public-a` has multiple HEADs: 2222222, 3333333
 
-## Token ROI binding
+## Token analysis and ROI evidence
 
-- Report SHA256: `06e3f02a3b50a9acb11d13b1ea5c94e965e7654d78304ccde16186d23a6aa4d0`
+- Report SHA256: `e340b50518bf2cd386e2577005db270079f3baf469ba9124ba74f08d3676dbeb`
 - Canonical total tokens: 2770 (derived)
 - Accepted business slice: measured / `slice-1`
 - Report-session coverage: 2/2; missing snapshots 0
-- Token budget utilization / efficiency index: 27.7% / 361.01
-- Economic assessment: economical (Token-budget basis); financial ROI unknown
+- Token budget status / utilization / remaining: within / 27.7% / 7230 tokens
+- Cache share: unknown%; financial ROI unknown (unknown)
 
-## Full Token ROI retrospective
+## Full Token analysis and ROI evidence
 
 - Size / stages: small / development, testing
 - Budget: within · token limit 10000 · money limit 2.0 USD

@@ -94,7 +94,7 @@ def bind_token_report(path: Path | None, stable_task_id: str, snapshots: list[di
         for row in token_report["lineage"]["sessions"]
     }
     missing = sorted(report_sessions - snapshot_sessions)
-    economics = token_economics(token_report)
+    accounting = token_accounting_summary(token_report)
     return {
         "report_sha256": CORE.sha256_file(resolved),
         "canonical_token_usage": token_report["actual"]["canonical_usage"],
@@ -109,7 +109,7 @@ def bind_token_report(path: Path | None, stable_task_id: str, snapshots: list[di
             {"provider": provider, "runtime": runtime, "session_id": session_id}
             for provider, runtime, session_id in missing
         ],
-        "token_economics": economics,
+        "token_analysis_summary": accounting,
         "bound_full_report": token_report if include_full else None,
     }
 
@@ -118,60 +118,33 @@ def token_metric(value: float | int | None, state: str, unit: str, reason: str |
     return {"value": value, "known_sum": value, "state": state, "unit": unit, "reason": reason}
 
 
-def token_economics(token_report: dict[str, Any]) -> dict[str, Any]:
-    """Build a conservative, non-financial Token budget assessment.
-
-    This never treats acceptance as money, estimated price as a bill, or a budget
-    ratio as financial ROI. Financial ROI stays unknown until explicit benefit
-    evidence exists in a future versioned contract.
-    """
-    total = token_report["actual"]["canonical_usage"]["total_tokens"]
-    budget = token_report["budget"]
-    outcome = token_report["business_outcome"]
-    token_limit = budget.get("token_limit")
-    measured_cost = token_report["actual"]["authoritative_monetary_cost"]
-
-    utilization = token_metric(None, "unknown", "percent", "missing or ambiguous canonical Token total")
-    efficiency = token_metric(None, "unknown", "index_100", "missing accepted slice or Token budget evidence")
-    assessment = "unknown"
-    basis = "none"
-    budget_status = "unknown"
-
-    total_value = total.get("value")
-    if token_limit is None:
-        budget_status = "not_configured"
-        utilization = token_metric(None, "unknown", "percent", "Token budget is not configured")
-        efficiency = token_metric(None, "unknown", "index_100", "Token budget is not configured")
-        assessment = "not_configured"
-    elif not isinstance(token_limit, (int, float)) or token_limit <= 0:
-        utilization = token_metric(None, "unknown", "percent", "Token budget must be greater than zero")
-        efficiency = token_metric(None, "unknown", "index_100", "Token budget must be greater than zero")
-    elif not isinstance(total_value, (int, float)):
-        utilization = token_metric(None, "unknown", "percent", "canonical Token total is unknown")
-    else:
-        utilization = token_metric(round(total_value / token_limit * 100, 2), "derived", "percent")
-        budget_status = "within" if total_value <= token_limit else "over"
-        if outcome.get("accepted_business_slice") is True and outcome.get("state") == "measured":
-            if total_value > 0:
-                efficiency = token_metric(round(token_limit / total_value * 100, 2), "derived", "index_100")
-                assessment = "economical" if total_value <= token_limit else "not_economical"
-                basis = "accepted_slice_and_token_budget"
-            else:
-                efficiency = token_metric(None, "unknown", "index_100", "canonical Token total must be greater than zero")
-        else:
-            efficiency = token_metric(None, "unknown", "index_100", "no explicitly measured accepted business slice")
-
+def token_accounting_summary(token_report: dict[str, Any]) -> dict[str, Any]:
+    """Copy factual Token analysis and ROI evidence without producing advice."""
+    execution = {**token_report["roi_summary"]["token_budget_execution"]}
+    execution["token_limit"] = token_report["budget"].get("token_limit")
+    total_state = token_report["actual"]["canonical_usage"]["total_tokens"]["state"]
+    if total_state not in {"measured", "derived"}:
+        reason = "canonical total is not measured or derived"
+        execution = {
+            **execution,
+            "status": "unknown" if execution["token_limit"] is not None else "not_configured",
+            "utilization_percent": token_metric(None, "unknown", "%", reason),
+            "remaining_tokens": token_metric(None, "unknown", "tokens", reason),
+            "variance_tokens": token_metric(None, "unknown", "tokens", reason),
+        }
     return {
-        "token_limit": token_limit,
-        "token_budget_status": budget_status,
-        "token_budget_utilization_percent": utilization,
-        "token_budget_efficiency_index": efficiency,
-        "token_economic_assessment": assessment,
-        "assessment_basis": basis,
-        "authoritative_monetary_cost": measured_cost,
-        "money_limit": budget.get("money_limit"),
-        "money_currency": budget.get("money_currency"),
-        "financial_roi": token_metric(None, "unknown", "percent", "explicit benefit evidence is not available"),
+        "token_limit": execution["token_limit"],
+        "token_budget_status": execution["status"],
+        "token_budget_utilization_percent": execution["utilization_percent"],
+        "remaining_tokens": execution["remaining_tokens"],
+        "variance_tokens": execution["variance_tokens"],
+        "cache_analysis": token_report["actual"]["cache_analysis"],
+        "task_shape": token_report["actual"]["task_shape"],
+        "authoritative_monetary_cost": token_report["roi_summary"]["authoritative_cost"],
+        "money_limit": token_report["budget"].get("money_limit"),
+        "money_currency": token_report["budget"].get("money_currency"),
+        "financial_roi": token_report["roi_summary"]["financial_roi"],
+        "comparability": token_report["roi_summary"]["comparability"],
     }
 
 
@@ -214,7 +187,7 @@ def render(
     summary = {**base, **worktree_summary}
     binding = bind_token_report(token_report_path, data["identity"]["stable_task_id"], snapshots, report_form == "full")
     family_payload = {
-        "contract": "worktree-session-report-family.v0.7",
+        "contract": "worktree-session-report-family.v0.8",
         "stable_task_id": data["identity"]["stable_task_id"],
         "observed_as_of": data["identity"]["observed_as_of"],
         "report_trigger": report_trigger,
@@ -224,7 +197,7 @@ def render(
     family_id = CORE.canonical_hash(family_payload)
     artifact_name = f"{family_id}.{language}.{report_form}.json"
     report = {
-        "schema_version": "worktree-session-report.v0.7", "report_only": True,
+        "schema_version": "worktree-session-report.v0.8", "report_only": True,
         "action_capabilities": [], "authorization_effect": "none",
         "identity": data["identity"],
         "presentation": {"report_form": report_form, "language": language, "report_trigger": report_trigger},
@@ -252,7 +225,7 @@ def render(
         paired_full = render(data, token_report_path, "full", language, report_trigger)
         report["audit_index"]["paired_full_report_artifact_name"] = f"{family_id}.{language}.full.json"
         report["audit_index"]["paired_full_report_canonical_sha256"] = CORE.canonical_hash(paired_full)
-    CORE.validate(report, "worktree-session-report.v0.7.json")
+    CORE.validate(report, "worktree-session-report.v0.8.json")
     return report
 
 
@@ -291,7 +264,6 @@ def zh_state(value: str) -> str:
         "active": "运行中", "blocked": "已阻塞", "completed": "已完成", "unknown": "无法判断",
         "measured": "实测", "derived": "推导", "estimated": "估算",
         "within": "预算内", "over": "已超预算", "not_configured": "未设置",
-        "economical": "经济", "not_economical": "不经济",
         "high": "高", "medium": "中", "low": "低",
     }.get(value, value)
 
@@ -417,19 +389,19 @@ def short_markdown(report: dict[str, Any], language: str) -> str:
         if binding is None:
             lines.extend([
                 "- Token consumption: unknown (no Token ROI report was explicitly bound)",
-                "- Token budget utilization: unknown",
-                "- Token budget efficiency index: unknown (non-financial)",
-                "- Economic assessment: unknown; financial ROI cannot be calculated",
+                "- Token budget utilization / execution: unknown",
+                "- Cache use: unknown",
+                "- Financial ROI: unavailable (no realized-benefit and authoritative-cost evidence for the same output)",
             ])
         else:
             usage = binding["canonical_token_usage"]
-            econ = binding["token_economics"]
+            econ = binding["token_analysis_summary"]
             lines.extend([
                 f"- Token consumption: total {fmt(usage['total_tokens'])}; input {fmt(usage['input_tokens'])}; cached input {fmt(usage['cached_input_tokens'])}; output {fmt(usage['output_tokens'])}",
                 f"- Token budget utilization: {fmt(econ['token_budget_utilization_percent'])}% ({econ['token_budget_status']})",
-                f"- Token budget efficiency index: {fmt(econ['token_budget_efficiency_index'])} (100 = budget benchmark; non-financial)",
-                f"- Economic assessment: {econ['token_economic_assessment']} (Token-budget basis)",
-                "- Financial ROI: unknown (explicit benefit evidence is unavailable)",
+                f"- Token budget remaining / variance: {fmt(econ['remaining_tokens'])} / {fmt(econ['variance_tokens'])} tokens",
+                f"- Cache share: {fmt(econ['cache_analysis']['cache_share_percent'])}%",
+                f"- Financial ROI: {fmt(econ['financial_roi'])} ({econ['financial_roi']['state']}; no inference from budget or acceptance)",
             ])
         lines.extend([
             f"- Sessions: {fmt(summary['session_count'])} (root {fmt(summary['root_session_count'])} / child {fmt(summary['child_session_count'])})",
@@ -439,25 +411,25 @@ def short_markdown(report: dict[str, Any], language: str) -> str:
         ])
     else:
         lines = [
-            "# 本次会话 Token 效益简报", "",
+            "# 本次会话 Token 剖析简报", "",
             f"- 任务：`{report['identity']['stable_task_id']}` · 证据截止：`{report['identity']['observed_as_of']}`",
         ]
         if binding is None:
             lines.extend([
-                "- Token 消耗：无法判断（未显式绑定 Token 投入产出报告）",
-                "- Token 预算使用率：无法判断",
-                "- Token 预算效益指数：无法判断（非财务 ROI）",
-                "- 经济性：无法判断；财务 ROI 无法计算",
+                "- Token 消耗：无法判断（未显式绑定 Token 剖析报告）",
+                "- Token 预算使用率 / 执行状态：无法判断",
+                "- 缓存使用：无法判断",
+                "- 财务 ROI：无法计算（缺少同一成果的真实收益与权威成本证据）",
             ])
         else:
             usage = binding["canonical_token_usage"]
-            econ = binding["token_economics"]
+            econ = binding["token_analysis_summary"]
             lines.extend([
                 f"- Token 消耗：总量 {zh_metric(usage['total_tokens'])}；输入 {zh_metric(usage['input_tokens'])}；缓存输入 {zh_metric(usage['cached_input_tokens'])}；输出 {zh_metric(usage['output_tokens'])}",
                 f"- Token 预算使用率：{zh_metric(econ['token_budget_utilization_percent'], '%')}；预算状态：{zh_state(econ['token_budget_status'])}",
-                f"- Token 预算效益指数：{zh_metric(econ['token_budget_efficiency_index'])}；100 为预算基准，非财务 ROI",
-                f"- 经济性（Token 预算口径）：{zh_state(econ['token_economic_assessment'])}",
-                "- 财务 ROI：无法计算（缺少与本任务、同一验收成果绑定的明确收益证据）",
+                f"- Token 预算剩余 / 偏差：{zh_metric(econ['remaining_tokens'])} / {zh_metric(econ['variance_tokens'])}",
+                f"- 缓存输入占比：{zh_metric(econ['cache_analysis']['cache_share_percent'], '%')}",
+                "- 财务 ROI：无法计算（缺少与本任务、同一验收成果绑定的真实收益证据；不会从预算或验收推断）",
             ])
         lines.extend([
             f"- 会话数：{zh_count(summary['session_count'])}（根会话 {zh_count(summary['root_session_count'])} / 子会话 {zh_count(summary['child_session_count'])}）",
@@ -524,20 +496,20 @@ def full_markdown(report: dict[str, Any], language: str) -> str:
                 lines.append(f"- Git 工作树 `{item['worktree_id']}` 出现多个提交版本：{', '.join(item['head_shas'])}")
     else:
         lines.append("- No provable HEAD divergence in one worktree." if language == "en" else "- 未发现同一 Git 工作树存在可证明的提交版本分叉。")
-    lines.extend(["", "## Token ROI binding" if language == "en" else "## Token 投入产出摘要", ""])
+    lines.extend(["", "## Token analysis and ROI evidence" if language == "en" else "## Token 剖析与 ROI 证据", ""])
     binding = report["token_roi_binding"]
     if binding is None:
-        lines.append("- No Token ROI report was bound explicitly." if language == "en" else "- 未显式绑定 Token 投入产出报告，Token 消耗、预算效益和财务 ROI 均无法判断。")
+        lines.append("- No Token analysis report was bound explicitly." if language == "en" else "- 未显式绑定 Token 剖析报告，Token 消耗、缓存使用、预算执行和财务 ROI 均无法判断。")
     else:
         total = binding["canonical_token_usage"]["total_tokens"]
-        econ = binding["token_economics"]
+        econ = binding["token_analysis_summary"]
         if language == "en":
             lines.append(f"- Report SHA256: `{binding['report_sha256']}`")
             lines.append(f"- Canonical total tokens: {total['value'] if total['value'] is not None else 'unknown'} ({total['state']})")
             lines.append(f"- Accepted business slice: {binding['accepted_business_slice']['state']} / `{binding['accepted_business_slice']['accepted_slice_id'] or 'unknown'}`")
             lines.append(f"- Report-session coverage: {binding['matched_session_count']}/{binding['report_session_count']}; missing snapshots {len(binding['missing_worktree_snapshot_sessions'])}")
-            lines.append(f"- Token budget utilization / efficiency index: {fmt(econ['token_budget_utilization_percent'])}% / {fmt(econ['token_budget_efficiency_index'])}")
-            lines.append(f"- Economic assessment: {econ['token_economic_assessment']} (Token-budget basis); financial ROI unknown")
+            lines.append(f"- Token budget status / utilization / remaining: {econ['token_budget_status']} / {fmt(econ['token_budget_utilization_percent'])}% / {fmt(econ['remaining_tokens'])} tokens")
+            lines.append(f"- Cache share: {fmt(econ['cache_analysis']['cache_share_percent'])}%; financial ROI {fmt(econ['financial_roi'])} ({econ['financial_roi']['state']})")
         else:
             acceptance = binding["accepted_business_slice"]
             accepted_text = zh_bool(acceptance["accepted"], "已验收", "未验收")
@@ -545,8 +517,8 @@ def full_markdown(report: dict[str, Any], language: str) -> str:
             lines.append(f"- 可核算 Token 总量：{zh_metric(total)}")
             lines.append(f"- 业务成果：{accepted_text}；验收切片 `{zh_optional(acceptance['accepted_slice_id'])}`；证据状态 {zh_state(acceptance['state'])}")
             lines.append(f"- 会话覆盖：Token 报告记录 {binding['report_session_count']} 个会话，其中 {binding['matched_session_count']} 个有工作树快照，缺少 {len(binding['missing_worktree_snapshot_sessions'])} 个")
-            lines.append(f"- Token 预算使用率：{zh_metric(econ['token_budget_utilization_percent'], '%')}；预算效益指数：{zh_metric(econ['token_budget_efficiency_index'])}")
-            lines.append(f"- 经济性（Token 预算口径）：{zh_state(econ['token_economic_assessment'])}；财务 ROI：无法计算（缺少明确收益证据）")
+            lines.append(f"- Token 预算执行：{zh_state(econ['token_budget_status'])}；使用率 {zh_metric(econ['token_budget_utilization_percent'], '%')}；剩余 {zh_metric(econ['remaining_tokens'])}")
+            lines.append(f"- 缓存输入占比：{zh_metric(econ['cache_analysis']['cache_share_percent'], '%')}；财务 ROI：无法计算（缺少明确收益证据）")
         bound = binding["bound_full_report"]
         if bound is not None:
             budget = bound["budget"]
@@ -554,7 +526,7 @@ def full_markdown(report: dict[str, Any], language: str) -> str:
             estimated_money = bound["actual"]["estimated_monetary_cost"]
             if language == "en":
                 lines.extend([
-                    "", "## Full Token ROI retrospective", "",
+                    "", "## Full Token analysis and ROI evidence", "",
                     f"- Size / stages: {bound['plan']['size_tier']} / {', '.join(bound['plan']['stages'])}",
                     f"- Budget: {budget['status']} · token limit {budget['token_limit'] if budget['token_limit'] is not None else 'unknown'} · money limit {budget['money_limit'] if budget['money_limit'] is not None else 'unknown'} {budget['money_currency'] or 'unknown'}",
                     f"- Authoritative bill: {measured_money['value'] if measured_money['value'] is not None else 'unknown'} {measured_money['unit']} ({measured_money['state']})",
@@ -566,7 +538,7 @@ def full_markdown(report: dict[str, Any], language: str) -> str:
                 ])
             else:
                 lines.extend([
-                    "", "## 完整 Token 投入产出复盘", "",
+                    "", "## 完整 Token 剖析与 ROI 汇报", "",
                     f"- 任务规模 / 阶段：{zh_size(bound['plan']['size_tier'])} / {'、'.join(zh_stage(item) for item in bound['plan']['stages'])}",
                     f"- 预算：{zh_state(budget['status'])}；Token 上限 {zh_optional(budget['token_limit'], '未设置')}；金额上限 {zh_optional(budget['money_limit'], '未设置')} {zh_optional(budget['money_currency'], '')}",
                     f"- 权威账单：{zh_metric(measured_money, ' ' + measured_money['unit'])}",

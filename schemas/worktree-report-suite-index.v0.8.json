@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "worktree-report-suite-index.v0.8.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "stable_task_id", "observed_as_of", "language",
+    "report_trigger", "report_family_id", "report_only", "action_capabilities",
+    "authorization_effect", "normalized_input", "source_evidence_sha256",
+    "token_roi_report_sha256", "reports"
+  ],
+  "properties": {
+    "schema_version": {"const": "worktree-report-suite-index.v0.8"},
+    "stable_task_id": {"type": "string", "pattern": "^[A-Za-z0-9._-]+$"},
+    "observed_as_of": {"type": "string", "format": "date-time"},
+    "language": {"enum": ["zh-CN", "en"]},
+    "report_trigger": {"enum": ["heartbeat", "stage_exit", "budget_alert", "anomaly", "manual"]},
+    "report_family_id": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "report_only": {"const": true},
+    "action_capabilities": {"type": "array", "maxItems": 0},
+    "authorization_effect": {"const": "none"},
+    "normalized_input": {"$ref": "#/$defs/file"},
+    "source_evidence_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "token_roi_report_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+    "reports": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["report_log", "full", "session_short"],
+      "properties": {
+        "report_log": {"$ref": "#/$defs/report"},
+        "full": {"$ref": "#/$defs/report"},
+        "session_short": {"$ref": "#/$defs/report"}
+      }
+    }
+  },
+  "$defs": {
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["artifact_name", "sha256", "size_bytes"],
+      "properties": {
+        "artifact_name": {"type": "string"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "size_bytes": {"type": "integer", "minimum": 0}
+      }
+    },
+    "report": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["json", "markdown", "canonical_report_sha256"],
+      "properties": {
+        "json": {"$ref": "#/$defs/file"},
+        "markdown": {"$ref": "#/$defs/file"},
+        "canonical_report_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    }
+  }
+}

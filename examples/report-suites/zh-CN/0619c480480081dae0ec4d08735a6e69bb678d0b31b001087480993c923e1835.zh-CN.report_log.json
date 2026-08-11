@@ -1,10 +1,10 @@
 {
   "action_capabilities": [],
   "audit_index": {
-    "current_artifact_name": "955dbf89ad2020ac923721267a75a171b3302c85f25c06cffe0b266416459011.en.report_log.json",
-    "paired_full_report_artifact_name": "955dbf89ad2020ac923721267a75a171b3302c85f25c06cffe0b266416459011.en.full.json",
-    "paired_full_report_canonical_sha256": "d8709cbfdae0a8f485f97ad3ac210de67f74dadd8cdc9d17f2ed9b9235300e89",
-    "report_family_id": "955dbf89ad2020ac923721267a75a171b3302c85f25c06cffe0b266416459011",
+    "current_artifact_name": "0619c480480081dae0ec4d08735a6e69bb678d0b31b001087480993c923e1835.zh-CN.report_log.json",
+    "paired_full_report_artifact_name": "0619c480480081dae0ec4d08735a6e69bb678d0b31b001087480993c923e1835.zh-CN.full.json",
+    "paired_full_report_canonical_sha256": "34e40d58bf72b5ae5d86894413baad5db821f4541192b183a611173dbb9219cf",
+    "report_family_id": "0619c480480081dae0ec4d08735a6e69bb678d0b31b001087480993c923e1835",
     "source_evidence_sha256": "4e39ec24657c1fa9348762325ccc084a48d37c50ed01365057c8264f31d366c8"
   },
   "authorization_effect": "none",
@@ -19,9 +19,9 @@
     "selected_snapshots": 3
   },
   "disclaimers": [
-    "This local report-only statistic is not authorization, completion, business acceptance, or original billing evidence.",
-    "The scripts do not discover, create, or switch sessions or worktrees; snapshots must be supplied explicitly.",
-    "Local normalization, reporting, and archiving use zero model tokens; external model-assisted collection must be accounted separately."
+    "这是本地只读运行统计，不是授权、完成、业务验收或原始账单证据。",
+    "脚本不发现、不创建、不切换会话或 Git 工作树；快照只能由外部工程闭环显式传入。",
+    "本地归一化、统计和存档本身调用 0 个模型；外部采集若调用模型必须另行记账。"
   ],
   "head_divergences": [
     {
@@ -157,12 +157,12 @@
     }
   ],
   "presentation": {
-    "language": "en",
+    "language": "zh-CN",
     "report_form": "report_log",
     "report_trigger": "stage_exit"
   },
   "report_only": true,
-  "schema_version": "worktree-session-report.v0.7",
+  "schema_version": "worktree-session-report.v0.8",
   "summary": {
     "agent_count": {
       "known_sum": 2,
@@ -340,9 +340,8 @@
     "matched_session_count": 2,
     "missing_worktree_snapshot_sessions": [],
     "report_session_count": 2,
-    "report_sha256": "06e3f02a3b50a9acb11d13b1ea5c94e965e7654d78304ccde16186d23a6aa4d0",
-    "token_economics": {
-      "assessment_basis": "accepted_slice_and_token_budget",
+    "report_sha256": "e340b50518bf2cd386e2577005db270079f3baf469ba9124ba74f08d3676dbeb",
+    "token_analysis_summary": {
       "authoritative_monetary_cost": {
         "known_sum": 1.25,
         "reason": "deduplicated, non-overlapping authoritative task allocations",
@@ -350,32 +349,83 @@
         "unit": "USD",
         "value": 1.25
       },
+      "cache_analysis": {
+        "cache_share_percent": {
+          "known_sum": null,
+          "reason": "cache bucket semantics or input telemetry is unknown",
+          "state": "unknown",
+          "unit": "percent",
+          "value": null
+        },
+        "cached_input_tokens": {
+          "known_sum": 0,
+          "reason": "cache bucket semantics or input telemetry is unknown",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        },
+        "uncached_input_tokens": {
+          "known_sum": 0,
+          "reason": "cache bucket semantics or input telemetry is unknown",
+          "state": "unknown",
+          "unit": "tokens",
+          "value": null
+        }
+      },
+      "comparability": {
+        "reason": "no matched cohort evidence; this report does not rank tasks or models",
+        "state": "unknown"
+      },
       "financial_roi": {
         "known_sum": null,
-        "reason": "explicit benefit evidence is not available",
+        "reason": "missing realized benefit evidence for the same task, accepted slice, period, and currency",
         "state": "unknown",
         "unit": "percent",
         "value": null
       },
       "money_currency": "USD",
       "money_limit": 2.0,
-      "token_budget_efficiency_index": {
-        "known_sum": 361.01,
-        "reason": null,
+      "remaining_tokens": {
+        "known_sum": 7230,
+        "reason": "Token budget - canonical total",
         "state": "derived",
-        "unit": "index_100",
-        "value": 361.01
+        "unit": "tokens",
+        "value": 7230
+      },
+      "task_shape": {
+        "counter_reset_count": 0,
+        "event_count": 3,
+        "known_model_count": 2,
+        "model_switch_count": 0,
+        "multi_session": true,
+        "observed_span_seconds": {
+          "known_sum": 180,
+          "reason": "latest event time minus earliest event time",
+          "state": "derived",
+          "unit": "seconds",
+          "value": 180
+        },
+        "provider_count": 1,
+        "runtime_count": 1,
+        "session_count": 2,
+        "subagent_or_fork_present": false
       },
       "token_budget_status": "within",
       "token_budget_utilization_percent": {
-        "known_sum": 27.7,
-        "reason": null,
+        "known_sum": null,
+        "reason": "canonical total / Token budget",
         "state": "derived",
         "unit": "percent",
         "value": 27.7
       },
-      "token_economic_assessment": "economical",
-      "token_limit": 10000
+      "token_limit": 10000,
+      "variance_tokens": {
+        "known_sum": -7230,
+        "reason": "canonical total - Token budget",
+        "state": "derived",
+        "unit": "tokens",
+        "value": -7230
+      }
     }
   }
 }
